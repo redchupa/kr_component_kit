@@ -2,30 +2,46 @@
 from __future__ import annotations
 import logging
 import voluptuous as vol
-import aiohttp
 from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse
-from ..const import DOMAIN
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from ..const import DOMAIN, ENTRY_AIRKOREA
 from .api import fetch_uv_index, fetch_air_stagnation
 from . import SIDO_AREA_CODE
 
 _LOGGER = logging.getLogger(__name__)
+SERVICE_LIVING_FORECAST = "get_living_index_forecast"
+
+
+def _active_airkorea_config(hass: HomeAssistant) -> tuple[str, str, str] | None:
+    """Return (api_key, living_key, sido) from an active AirKorea entry."""
+    for store in (hass.data.get(DOMAIN) or {}).values():
+        if isinstance(store, dict) and store.get("_entry_type") == ENTRY_AIRKOREA:
+            return (
+                store.get("api_key", ""),
+                store.get("living_api_key", "") or store.get("api_key", ""),
+                store.get("sido", "서울"),
+            )
+    return None
 
 
 def async_register_airkorea_services(hass: HomeAssistant, api_key: str,
                                       living_key: str, sido: str) -> None:
-    default_area = SIDO_AREA_CODE.get(sido, "1100000000")
-
     async def handle_living_forecast(call: ServiceCall) -> ServiceResponse:
+        cfg = _active_airkorea_config(hass)
+        if cfg is None:
+            return {"error": "AirKorea integration is not loaded", "forecasts": []}
+        cur_api_key, cur_living_key, cur_sido = cfg
+        default_area = SIDO_AREA_CODE.get(cur_sido, "1100000000")
         index_type = call.data.get("index_type", "uv")
         region = call.data.get("region", "")
         area_code = SIDO_AREA_CODE.get(region, default_area) if region else default_area
 
-        async with aiohttp.ClientSession() as session:
-            key = living_key or api_key
-            if index_type == "uv":
-                data = await fetch_uv_index(session, key, area_code)
-            else:
-                data = await fetch_air_stagnation(session, key, area_code)
+        session = async_get_clientsession(hass)
+        key = cur_living_key or cur_api_key
+        if index_type == "uv":
+            data = await fetch_uv_index(session, key, area_code)
+        else:
+            data = await fetch_air_stagnation(session, key, area_code)
 
         if not data:
             return {"error": "No data available", "forecasts": []}
@@ -52,7 +68,7 @@ def async_register_airkorea_services(hass: HomeAssistant, api_key: str,
                         "grade": grade,
                     })
 
-        region_name = region or sido
+        region_name = region or cur_sido
         return {
             "index_type": "자외선지수" if index_type == "uv" else "대기정체지수",
             "region": region_name,
@@ -61,9 +77,9 @@ def async_register_airkorea_services(hass: HomeAssistant, api_key: str,
             "forecasts": forecasts,
         }
 
-    if not hass.services.has_service(DOMAIN, "get_living_index_forecast"):
+    if not hass.services.has_service(DOMAIN, SERVICE_LIVING_FORECAST):
         hass.services.async_register(
-            DOMAIN, "get_living_index_forecast", handle_living_forecast,
+            DOMAIN, SERVICE_LIVING_FORECAST, handle_living_forecast,
             schema=vol.Schema({
                 vol.Required("index_type", default="uv"): vol.In(
                     {"uv": "자외선지수", "stagnation": "대기정체지수"}),
@@ -71,3 +87,9 @@ def async_register_airkorea_services(hass: HomeAssistant, api_key: str,
             }),
             supports_response=SupportsResponse.ONLY,
         )
+
+
+def async_unregister_airkorea_services(hass: HomeAssistant) -> None:
+    """Remove AirKorea action if no AirKorea entries remain loaded."""
+    if _active_airkorea_config(hass) is None and hass.services.has_service(DOMAIN, SERVICE_LIVING_FORECAST):
+        hass.services.async_remove(DOMAIN, SERVICE_LIVING_FORECAST)

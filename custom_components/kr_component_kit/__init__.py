@@ -179,7 +179,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             bus_coords[stop["stop_id"]] = bc
         store = {"subway_coords": sc, "bus_coords": bus_coords,
                  "subway_items": entry.data.get("subway_items", []),
-                 "bus_stops": entry.data.get("bus_stops", [])}
+                 "bus_stops": entry.data.get("bus_stops", []),
+                 "bus_api_key": bus_key}
         if bus_key:
             async_register_services(hass, bus_key)
 
@@ -281,7 +282,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         c = PharmacyCoordinator(hass, api_key,
                                  entry.data["q0"], entry.data.get("q1", ""))
         await c.async_config_entry_first_refresh()
-        store = {"coordinator": c}
+        store = {"coordinator": c, "api_key": api_key}
         async_register_pharmacy_service(hass, api_key)
 
     elif etype == ENTRY_AIRKOREA:
@@ -293,7 +294,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         c = AirKoreaCoordinator(hass, api_key, stations,
                                  living_api_key=living_key, sido=sido)
         await c.async_config_entry_first_refresh()
-        store = {"coordinator": c, "stations": stations}
+        store = {"coordinator": c, "stations": stations,
+                 "api_key": api_key, "living_api_key": living_key, "sido": sido}
         from .airkorea.services import async_register_airkorea_services
         async_register_airkorea_services(hass, api_key, living_key, sido)
 
@@ -363,6 +365,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             kbus_coords[stop["stop_id"]] = c
         store = {"coordinators": kbus_coords, "stops": stops}
 
+    store["_entry_type"] = etype
     hass.data[DOMAIN][entry.entry_id] = store
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORM_MAP.get(etype, []))
 
@@ -399,4 +402,13 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     async_cleanup_llm_api(store.get("unregister_llm"))
     if unload_ok := await hass.config_entries.async_unload_platforms(entry, PLATFORM_MAP.get(etype, [])):
         hass.data[DOMAIN].pop(entry.entry_id, None)
+        if etype == ENTRY_AIRKOREA:
+            from .airkorea.services import async_unregister_airkorea_services
+            async_unregister_airkorea_services(hass)
+        elif etype == ENTRY_PHARMACY:
+            from .pharmacy.services import async_unregister_pharmacy_service
+            async_unregister_pharmacy_service(hass)
+        elif etype == ENTRY_TRANSIT:
+            from .transit.services import async_unregister_services
+            async_unregister_services(hass)
     return unload_ok

@@ -219,3 +219,47 @@ class FrenckReviewV4916Tests(IsolatedAsyncioTestCase):
             res = await flow.async_step_reauth_confirm({"password": "new"})
         self.assertEqual(res, "aborted")
         probe.async_close.assert_awaited_once()
+
+    async def test_pharmacy_service_uses_live_key_and_unregisters_on_last_unload(self):
+        from custom_components.kr_component_kit.const import ENTRY_PHARMACY
+        from custom_components.kr_component_kit.pharmacy.services import (
+            SERVICE_SEARCH_PHARMACY,
+            async_register_pharmacy_service,
+            async_unregister_pharmacy_service,
+        )
+
+        registered = {}
+
+        class _FakeServices:
+            def has_service(self, domain, name):
+                return (domain, name) in registered
+
+            def async_register(self, domain, name, handler, **kwargs):
+                registered[(domain, name)] = handler
+
+            def async_remove(self, domain, name):
+                registered.pop((domain, name), None)
+
+        hass = SimpleNamespace(
+            data={DOMAIN: {"e1": {"_entry_type": ENTRY_PHARMACY, "api_key": "KEY_1"}}},
+            services=_FakeServices(),
+        )
+        async_register_pharmacy_service(hass, "KEY_1")
+        self.assertTrue(hass.services.has_service(DOMAIN, SERVICE_SEARCH_PHARMACY))
+
+        # Updating entry key dynamically takes effect without re-registering
+        hass.data[DOMAIN]["e1"]["api_key"] = "KEY_UPDATED"
+        handler = registered[(DOMAIN, SERVICE_SEARCH_PHARMACY)]
+        with patch(
+            "custom_components.kr_component_kit.pharmacy.services.fetch_pharmacies",
+            new_callable=AsyncMock,
+            return_value=[{"name": "행복약국"}],
+        ) as mock_fetch:
+            res = await handler(SimpleNamespace(data={"region": "경기도", "district": "시흥시", "count": 5}))
+        mock_fetch.assert_awaited_once_with("KEY_UPDATED", "경기도", "시흥시", num=5)
+        self.assertEqual(res["count"], 1)
+
+        # Unloading last entry removes the service
+        hass.data[DOMAIN].pop("e1")
+        async_unregister_pharmacy_service(hass)
+        self.assertFalse(hass.services.has_service(DOMAIN, SERVICE_SEARCH_PHARMACY))

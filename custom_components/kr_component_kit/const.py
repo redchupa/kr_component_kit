@@ -27,5 +27,5 @@ ENTRY_KOREA_BUS = "korea_bus"
 # Shared device metadata for KR Component Kit service devices.
 DONATION_MANUFACTURER = "KR Component Kit"
 DONATION_MODEL = "Korean Public Data Service"
-DONATION_SW_VERSION = "4.9.16"
+DONATION_SW_VERSION = "4.9.17"
 
