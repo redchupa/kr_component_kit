@@ -11,6 +11,8 @@ Use Korean transit, weather, utility and school data in Home Assistant. Bus arri
 3. To try a service without an API key, choose **안전알림 (Safety Alert)** and select your region. Look for **최신 안전알림** in **Developer tools → States**.
 4. Add other services from the same menu. See the [API key guide](#api-key-guide) for each provider's requirements.
 
+> **Security notice**: Seoul Subway (`swopenAPI.seoul.go.kr`) and Seoul Bus (`ws.bus.go.kr`) APIs do not support HTTPS on the provider side, so their service keys are sent over plain HTTP.
+
 ## Supported services
 
 | Service | Category | API key | Notes |

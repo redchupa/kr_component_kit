@@ -42,3 +42,13 @@ class KepcoCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return {"recent_usage": recent, "usage_info": usage}
         except Exception as e:
             raise UpdateFailed(f"KEPCO error: {e}") from e
+
+    async def async_close(self) -> None:
+        """Close the underlying curl_cffi AsyncSession if initialized."""
+        session = self._session
+        self._session = None
+        self._client = None
+        if session is not None:
+            close = getattr(session, "close", None)
+            if close is not None:
+                await close()

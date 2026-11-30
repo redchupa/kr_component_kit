@@ -3,8 +3,8 @@ from __future__ import annotations
 import logging
 from datetime import timedelta
 from typing import Any
-import aiohttp
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from . import SCAN_INTERVAL, SIDO_AREA_CODE
 from .api import fetch_realtime, fetch_forecast, fetch_uv_index, fetch_air_stagnation
@@ -23,27 +23,27 @@ class AirKoreaCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     async def _async_update_data(self):
         result = {"stations": {}, "forecast": [], "uv": {}, "stagnation": {}}
-        async with aiohttp.ClientSession() as session:
-            for st in self._stations:
-                name = st["stationName"]
-                try:
-                    result["stations"][name] = await fetch_realtime(
-                        session, self._api_key, name)
-                except Exception as e:
-                    _LOGGER.warning("AirKorea realtime %s: %s", name, e)
+        session = async_get_clientsession(self.hass)
+        for st in self._stations:
+            name = st["stationName"]
             try:
-                result["forecast"] = await fetch_forecast(session, self._api_key)
+                result["stations"][name] = await fetch_realtime(
+                    session, self._api_key, name)
             except Exception as e:
-                _LOGGER.warning("AirKorea forecast: %s", e)
-            # Living indices - shared for the region
-            try:
-                result["uv"] = await fetch_uv_index(
-                    session, self._living_key, self._area_code)
-            except Exception:
-                pass
-            try:
-                result["stagnation"] = await fetch_air_stagnation(
-                    session, self._living_key, self._area_code)
-            except Exception:
-                pass
+                _LOGGER.warning("AirKorea realtime %s: %s", name, e)
+        try:
+            result["forecast"] = await fetch_forecast(session, self._api_key)
+        except Exception as e:
+            _LOGGER.warning("AirKorea forecast: %s", e)
+        # Living indices - shared for the region
+        try:
+            result["uv"] = await fetch_uv_index(
+                session, self._living_key, self._area_code)
+        except Exception:
+            pass
+        try:
+            result["stagnation"] = await fetch_air_stagnation(
+                session, self._living_key, self._area_code)
+        except Exception:
+            pass
         return result

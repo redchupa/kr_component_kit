@@ -41,7 +41,6 @@ class ArisuSensor(CoordinatorEntity, SensorEntity):
         if self._key == "total_amount":
             return {
                 "billing_month": data.get("billing_month", ""),
-                "customer_info": data.get("customer_info", {}),
                 "arrears_info": data.get("arrears_info", {}),
             }
         return {}

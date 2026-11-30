@@ -143,7 +143,7 @@ class GetWaterBillTool(BaseKRTool):
             return self.error("아리수 데이터가 아직 준비되지 않았습니다.")
 
         d = coord.data or {}
-        usage = d.get("current_usage")
+        usage = (d.get("usage_info") or {}).get("current_usage")
         amount = _fmt_krw(d.get("total_amount"))
         featured = svg_card(
             "아리수 수도 요금",

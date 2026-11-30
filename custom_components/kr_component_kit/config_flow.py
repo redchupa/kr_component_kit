@@ -18,6 +18,17 @@ _SECRET_FIELDS = frozenset({
     "api_key", "seoul_api_key", "bus_api_key",
     "living_api_key", "password", "token",
 })
+_SAFETY_ALERT_SIDO_MAP = {
+    "1100000000": "서울특별시", "2600000000": "부산광역시",
+    "2700000000": "대구광역시", "2800000000": "인천광역시",
+    "2900000000": "광주광역시", "3000000000": "대전광역시",
+    "3100000000": "울산광역시", "3600000000": "세종특별자치시",
+    "4100000000": "경기도", "5100000000": "강원특별자치도",
+    "4300000000": "충청북도", "4400000000": "충청남도",
+    "4500000000": "전북특별자치도", "4600000000": "전라남도",
+    "4700000000": "경상북도", "4800000000": "경상남도",
+    "5000000000": "제주특별자치도",
+}
 from .const import *
 
 _LOGGER = logging.getLogger(__name__)
@@ -510,9 +521,9 @@ class KRPublicDataConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             from .kepco.coordinator import KepcoCoordinator
             username = user_input["username"]
             password = user_input["password"]
+            probe = KepcoCoordinator(self.hass, username, password)
             try:
                 # Reuse the coordinator's session-init logic for the probe.
-                probe = KepcoCoordinator(self.hass, username, password)
                 logged_in = await probe.async_login()
             except Exception as e:  # noqa: BLE001
                 _LOGGER.warning("KEPCO validation error: %s", e)
@@ -528,6 +539,10 @@ class KRPublicDataConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         data={CONF_ENTRY_TYPE: ENTRY_KEPCO,
                               "username": username,
                               "password": password})
+            finally:
+                close = getattr(probe, "async_close", None)
+                if close is not None:
+                    await close()
         return self.async_show_form(step_id="kepco", data_schema=vol.Schema({
             vol.Required("username"): str,
             vol.Required("password"): _PASSWORD_SELECTOR,
@@ -546,9 +561,9 @@ class KRPublicDataConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             from .kepco.coordinator import KepcoCoordinator
             password = user_input["password"]
+            probe = KepcoCoordinator(self.hass, username, password)
             try:
-                logged_in = await KepcoCoordinator(
-                    self.hass, username, password).async_login()
+                logged_in = await probe.async_login()
             except Exception as e:  # noqa: BLE001
                 _LOGGER.warning("KEPCO reauth validation error: %s", e)
                 errors["base"] = "cannot_connect"
@@ -557,6 +572,10 @@ class KRPublicDataConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     return self.async_update_reload_and_abort(
                         entry, data={**entry.data, "password": password})
                 errors["base"] = "invalid_auth"
+            finally:
+                close = getattr(probe, "async_close", None)
+                if close is not None:
+                    await close()
         return self.async_show_form(
             step_id="reauth_confirm",
             data_schema=vol.Schema({vol.Required("password"): _PASSWORD_SELECTOR}),
@@ -779,7 +798,7 @@ class KRPublicDataConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         sido_opts = [SelectOptionDict(value=k, label=k) for k in SIDO_LIST.keys()]
         return self.async_show_form(step_id="kma_weather", data_schema=vol.Schema({
             vol.Required("api_key"): _PASSWORD_SELECTOR,
-            vol.Required("sido_code"): SelectSelector(
+            vol.Required("sido"): SelectSelector(
                 SelectSelectorConfig(options=sido_opts,
                                      mode=SelectSelectorMode.DROPDOWN)),
         }), errors=errors)
@@ -1122,20 +1141,54 @@ class KRPublicDataOptionsFlow(config_entries.OptionsFlow):
             )
 
         # Other entry types: classic schema-based flow.
+        errors: dict[str, str] = {}
         if user_input is not None:
             new_data = {**self._entry.data}
             for key, value in user_input.items():
                 if key in _SECRET_FIELDS and not (isinstance(value, str) and value.strip()):
                     continue
                 new_data[key] = value
-            self.hass.config_entries.async_update_entry(
-                self._entry, data=new_data)
-            return self.async_create_entry(title="", data={})
+
+            if etype == ENTRY_FUEL:
+                sidos = user_input.get("sido_codes") or []
+                fuels = user_input.get("fuel_codes") or []
+                if not sidos or not fuels:
+                    errors["base"] = "no_selection"
+                else:
+                    new_data["configs"] = [
+                        {"sido_code": s, "fuel_code": f}
+                        for s in sidos for f in fuels
+                    ]
+                    new_data.pop("sido_codes", None)
+                    new_data.pop("fuel_codes", None)
+            elif etype == ENTRY_SAFETY_ALERT:
+                area_codes = user_input.get("area_codes") or []
+                if not area_codes:
+                    errors["base"] = "no_selection"
+                else:
+                    existing_by_code = {
+                        r["code"]: r
+                        for r in self._entry.data.get("regions", [])
+                        if isinstance(r, dict) and r.get("code")
+                    }
+                    new_data["regions"] = [
+                        existing_by_code.get(
+                            code,
+                            {"code": code, "name": _SAFETY_ALERT_SIDO_MAP.get(code, code)},
+                        )
+                        for code in area_codes
+                    ]
+                    new_data.pop("area_codes", None)
+
+            if not errors:
+                self.hass.config_entries.async_update_entry(
+                    self._entry, data=new_data)
+                return self.async_create_entry(title="", data={})
 
         schema = self._build_schema(etype)
         if schema is None:
             return self.async_abort(reason="no_options")
-        return self.async_show_form(step_id="init", data_schema=schema)
+        return self.async_show_form(step_id="init", data_schema=schema, errors=errors)
 
     # ─────────────────────────── 서울버스 옵션 ───────────────────────────
 
@@ -1550,19 +1603,8 @@ class KRPublicDataOptionsFlow(config_entries.OptionsFlow):
             })
 
         elif etype == ENTRY_SAFETY_ALERT:
-            sido_map = {
-                "1100000000": "서울특별시", "2600000000": "부산광역시",
-                "2700000000": "대구광역시", "2800000000": "인천광역시",
-                "2900000000": "광주광역시", "3000000000": "대전광역시",
-                "3100000000": "울산광역시", "3600000000": "세종특별자치시",
-                "4100000000": "경기도", "5100000000": "강원특별자치도",
-                "4300000000": "충청북도", "4400000000": "충청남도",
-                "4500000000": "전북특별자치도", "4600000000": "전라남도",
-                "4700000000": "경상북도", "4800000000": "경상남도",
-                "5000000000": "제주특별자치도",
-            }
             cur_codes = [r["code"] for r in d.get("regions", [])]
-            opts = [SelectOptionDict(value=k, label=v) for k, v in sido_map.items()]
+            opts = [SelectOptionDict(value=k, label=v) for k, v in _SAFETY_ALERT_SIDO_MAP.items()]
             return vol.Schema({
                 vol.Required("area_codes", default=cur_codes): SelectSelector(
                     SelectSelectorConfig(options=opts, multiple=True,

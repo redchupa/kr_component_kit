@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 from datetime import timedelta
 from typing import Any
-import aiohttp
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from . import SCAN_INTERVAL
 from .api import fetch_earthquakes
@@ -18,7 +18,7 @@ class EarthquakeCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
 
     async def _async_update_data(self):
         try:
-            async with aiohttp.ClientSession() as session:
-                return await fetch_earthquakes(session, self._api_key)
+            session = async_get_clientsession(self.hass)
+            return await fetch_earthquakes(session, self._api_key)
         except Exception as e:
             raise UpdateFailed(f"Earthquake error: {e}") from e

@@ -196,6 +196,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     elif etype == ENTRY_SCHOOL:
         from .school.coordinator import SchoolCoordinator
         c = SchoolCoordinator(hass, entry)
+        entry.async_on_unload(c.async_close)
         await c.async_config_entry_first_refresh()
         store = {"coordinator": c}
 
