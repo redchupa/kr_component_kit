@@ -197,7 +197,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     elif etype == ENTRY_SCHOOL:
         from .school.coordinator import SchoolCoordinator
         c = SchoolCoordinator(hass, entry)
-        entry.async_on_unload(c.async_close)
         await c.async_config_entry_first_refresh()
         store = {"coordinator": c}
 
@@ -252,6 +251,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         from .kepco.coordinator import KepcoCoordinator
         from .kepco.exceptions import KepcoAuthError
         c = KepcoCoordinator(hass, entry.data["username"], entry.data["password"])
+        entry.async_on_unload(c.async_close)
         try:
             if not await c.async_login():
                 raise KepcoAuthError("Credentials rejected")
