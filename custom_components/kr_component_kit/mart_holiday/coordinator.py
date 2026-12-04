@@ -1,6 +1,7 @@
 """Mart holiday coordinator: one store per config entry."""
 from __future__ import annotations
 
+import time
 from datetime import datetime
 
 from homeassistant.config_entries import ConfigEntry
@@ -15,6 +16,23 @@ from .const import CONF_MART_CODE, CONF_MART_KIND, MART_SCAN_INTERVAL
 
 # Several Costco entries share one download of the (all-stores) API response.
 _COSTCO_CACHE: dict = {}
+
+# Data the config flow just fetched to validate a store. The new entry's first
+# refresh uses it instead of queueing a second paced request, so adding a
+# store from the UI doesn't wait twice and time out.
+_PREFETCH_TTL = 300
+_PREFETCHED: dict[tuple[str, str], tuple[float, MartData]] = {}
+
+
+def remember_prefetch(kind: str, code: str, data: MartData) -> None:
+    _PREFETCHED[(kind, str(code))] = (time.monotonic(), data)
+
+
+def _take_prefetch(kind: str, code: str) -> MartData | None:
+    item = _PREFETCHED.pop((kind, code), None)
+    if item and time.monotonic() - item[0] < _PREFETCH_TTL:
+        return item[1]
+    return None
 
 
 class MartHolidayCoordinator(DataUpdateCoordinator[MartData]):
@@ -39,6 +57,9 @@ class MartHolidayCoordinator(DataUpdateCoordinator[MartData]):
         self.last_success: datetime | None = None
 
     async def _async_update_data(self) -> MartData:
+        if (data := _take_prefetch(self.kind, self.code)) is not None:
+            self.last_success = dt_util.now()
+            return data
         try:
             data = await self.client.async_fetch()
         except MartError as err:
