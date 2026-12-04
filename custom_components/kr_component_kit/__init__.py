@@ -25,6 +25,7 @@ PLATFORM_MAP = {
     ENTRY_EARTHQUAKE: [Platform.EVENT],
     ENTRY_SEOUL_BUS: [Platform.SENSOR, Platform.BUTTON, Platform.SWITCH, Platform.BINARY_SENSOR],
     ENTRY_KOREA_BUS: [Platform.SENSOR, Platform.BUTTON, Platform.SWITCH],
+    ENTRY_MART_HOLIDAY: [Platform.SENSOR],
 }
 
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
@@ -118,6 +119,7 @@ _HEAVY_IMPORT_TYPES = {
     ENTRY_KEPCO,
     ENTRY_ARISU,
     ENTRY_KOREA_BUS,
+    ENTRY_MART_HOLIDAY,
 }
 
 
@@ -364,6 +366,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             c.api_enabled = False
             kbus_coords[stop["stop_id"]] = c
         store = {"coordinators": kbus_coords, "stops": stops}
+
+    elif etype == ENTRY_MART_HOLIDAY:
+        from .mart_holiday.coordinator import MartHolidayCoordinator
+        c = MartHolidayCoordinator(hass, entry)
+        # One store per entry: a failed first fetch (e.g. DNS not ready at
+        # boot) raises ConfigEntryNotReady and HA retries just this store.
+        await c.async_config_entry_first_refresh()
+        store = {"coordinator": c}
 
     store["_entry_type"] = etype
     hass.data[DOMAIN][entry.entry_id] = store

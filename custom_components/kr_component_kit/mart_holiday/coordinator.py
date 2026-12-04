@@ -1,0 +1,47 @@
+"""Mart holiday coordinator: one store per config entry."""
+from __future__ import annotations
+
+from datetime import datetime
+
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.util import dt as dt_util
+
+from ..const import DOMAIN, LOGGER
+from .api import MartClient, MartData, MartError
+from .const import CONF_MART_CODE, CONF_MART_KIND, MART_SCAN_INTERVAL
+
+# Several Costco entries share one download of the (all-stores) API response.
+_COSTCO_CACHE: dict = {}
+
+
+class MartHolidayCoordinator(DataUpdateCoordinator[MartData]):
+    """Fetch one store every few hours."""
+
+    def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
+        super().__init__(
+            hass,
+            LOGGER,
+            config_entry=entry,
+            name=f"{DOMAIN} mart_holiday {entry.title}",
+            update_interval=MART_SCAN_INTERVAL,
+        )
+        self.kind: str = entry.data[CONF_MART_KIND]
+        self.code = str(entry.data[CONF_MART_CODE])
+        self.client = MartClient(
+            async_get_clientsession(hass),
+            self.kind,
+            self.code,
+            costco_cache=_COSTCO_CACHE,
+        )
+        self.last_success: datetime | None = None
+
+    async def _async_update_data(self) -> MartData:
+        try:
+            data = await self.client.async_fetch()
+        except MartError as err:
+            raise UpdateFailed(f"{type(err).__name__}: {err}") from err
+        self.last_success = dt_util.now()
+        return data

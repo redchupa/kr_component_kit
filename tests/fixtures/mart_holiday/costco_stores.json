@@ -1,0 +1,4445 @@
+{
+   "boundEastLongitude" : 0.0,
+   "boundNorthLatitude" : 0.0,
+   "boundSouthLatitude" : 0.0,
+   "boundWestLongitude" : 0.0,
+   "pagination" : {
+      "currentPage" : 0,
+      "pageSize" : 50,
+      "sort" : "asc",
+      "totalPages" : 1,
+      "totalResults" : 20
+   },
+   "sourceLatitude" : 0.0,
+   "sourceLongitude" : 0.0,
+   "stores" : [ {
+      "address" : {
+         "billingAddress" : true,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "formattedAddress" : "31085 충청남도 천안시 서북구 3공단 6로 77 (차암동 438)",
+         "id" : "8796093204653",
+         "line1" : "충청남도 천안시 서북구 3공단 6로 77",
+         "line2" : "(차암동 438)",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "31085",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : true,
+      "availableServices" : [ {
+         "code" : "tireCenter-Cheonan",
+         "openingHours" : "<ul><li>매장 영업시간을 참고해주십시오.</li></ul>",
+         "phone" : "1899-9900",
+         "type" : "TIRE_CENTER"
+      }, {
+         "code" : "HearingAidCenter-Cheonan",
+         "openingHours" : "<ul><li>10:00am - 8:00pm</li></ul>",
+         "phone" : "041-590-3990",
+         "type" : "HEARING_AIDS"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/images/h54/h95/10276309336094.jpg"
+      },
+      "displayName" : "천안점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Special Order Kiosk",
+            "value" : "특별 주문대 키오스크"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "MOBILE_TIRE_CENTER_KR",
+            "value" : "타이어 센터"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "kr_Hearing Aid Center_Cheonan",
+            "value" : "보청기 센터 전화 : 041-590-3990"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 36.84258,
+         "longitude" : 127.105224
+      },
+      "name" : "Cheonan",
+      "openingHours" : {
+         "code" : "cheonan-standard-hours",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-13T07:02:49.000Z",
+            "formattedDate" : "26. 12. 13",
+            "name" : "12/13"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-27T07:03:21.000Z",
+            "formattedDate" : "26. 12. 27",
+            "name" : "12/27"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : "<h3 class='headline'>영업시간</h3> <p style='font-size: 20px;'><font style='vertical-align: inherit;'>오전 10:00 - 오후 09:30</font></p> </div> <p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째, 넷째 일요일 의무 휴무</span>합니다.<br />* 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)</p>",
+      "storeImages" : [ ],
+      "tireServiceCenterPhone" : "1899-9900",
+      "url" : "/store/Cheonan?lat=0.0&long=0.0",
+      "warehouseCode" : "costcoKoreaWarehouse052",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 일요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)"
+   }, {
+      "address" : {
+         "billingAddress" : true,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "formattedAddress" : "06772 서울특별시 서초구 양재대로 159 (양재동 217-6)",
+         "id" : "8796093302957",
+         "line1" : "서울특별시 서초구 양재대로 159",
+         "line2" : "(양재동 217-6)",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "06772",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : true,
+      "availableServices" : [ {
+         "code" : "HearingAidCenter-Yangjae",
+         "openingHours" : "<ul><li>08:00am - 8:00pm</li></ul>",
+         "phone" : "02-572-0833",
+         "type" : "HEARING_AIDS"
+      }, {
+         "code" : "tireCenter-Yangjae",
+         "openingHours" : "<ul><li>매장 영업시간을 참고해주십시오.</li></ul>",
+         "phone" : "1899-9900",
+         "type" : "TIRE_CENTER"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/images/h83/h5b/10276309041182.jpg"
+      },
+      "displayName" : "양재점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Hearing Aid Center_Yangjae",
+            "value" : "보청기 센터 전화:02-572-0833"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Special Order Kiosk",
+            "value" : "특별 주문대 키오스크"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "MOBILE_TIRE_CENTER_KR",
+            "value" : "타이어 센터"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 37.4620183,
+         "longitude" : 127.0340753
+      },
+      "name" : "Yangjae",
+      "openingHours" : {
+         "code" : "yangjae-standard-hours",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-13T07:03:58.000Z",
+            "formattedDate" : "26. 12. 13",
+            "name" : "12/13"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-27T07:04:28.000Z",
+            "formattedDate" : "26. 12. 27",
+            "name" : "12/27"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 8:00",
+               "hour" : 8,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 8:00",
+               "hour" : 8,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 8:00",
+               "hour" : 8,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 8:00",
+               "hour" : 8,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 8:00",
+               "hour" : 8,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 8:00",
+               "hour" : 8,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 8:00",
+               "hour" : 8,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : "<h3 class=\"headline\">영업시간</h3><p style=\"font-size: 20px;\"><font style=\"vertical-align: inherit;\">오전 8:00 - 오후 10:00</font></p></div> <p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째, 넷째 일요일 의무 휴무</span>합니다.<br />* 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)</p>",
+      "storeImages" : [ ],
+      "tireServiceCenterPhone" : "1899-9900",
+      "url" : "/store/Yangjae?lat=0.0&long=0.0",
+      "warehouseAlert" : "주말 라시따 지하3층(제휴주차장) 이용 가능  [명절 전 14일(주중포함) 이용 가능]",
+      "warehouseCode" : "costcoKoreaWarehouse853",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 일요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)"
+   }, {
+      "address" : {
+         "billingAddress" : true,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "formattedAddress" : "10449 경기도 고양시 일산동구 장백로 25 (백석동 1312)",
+         "id" : "8796093401261",
+         "line1" : "경기도 고양시 일산동구 장백로 25",
+         "line2" : "(백석동 1312)",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "10449",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : true,
+      "availableServices" : [ {
+         "code" : "HearingAidCenter-Ilsan",
+         "openingHours" : "<ul><li>10:00am - 8:00pm</li></ul>",
+         "phone" : "031-904-0789",
+         "type" : "HEARING_AIDS"
+      }, {
+         "code" : "tireCenter-Ilsan",
+         "openingHours" : "<ul><li>매장 영업시간을 참고해주십시오.</li></ul>",
+         "phone" : "1899-9900",
+         "type" : "TIRE_CENTER"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/images/h3b/hed/10276309172254.jpg"
+      },
+      "displayName" : "일산점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Special Order Kiosk",
+            "value" : "특별 주문대 키오스크"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "MOBILE_TIRE_CENTER_KR",
+            "value" : "타이어 센터"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "kr_Hearing Aid Center_Ilsan",
+            "value" : "보청기 센터 전화: 031-904-0789"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 37.6404891,
+         "longitude" : 126.7861402
+      },
+      "name" : "Ilsan",
+      "openingHours" : {
+         "code" : "ilsan-standard-hours",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-09T07:05:02.000Z",
+            "formattedDate" : "26. 12. 9",
+            "name" : "12/9"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-23T07:05:21.000Z",
+            "formattedDate" : "26. 12. 23",
+            "name" : "12/23"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : "<h3 class='headline'>영업시간</h3><p style='font-size: 20px;'><font style='vertical-align: inherit;'>오전 10:00 - 오후 10:00</font></p><p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째, 넷째 수요일 의무 휴무</span>합니다.<br/>* 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)</p>",
+      "storeImages" : [ ],
+      "tireServiceCenterPhone" : "1899-9900",
+      "url" : "/store/Ilsan?lat=0.0&long=0.0",
+      "warehouseCode" : "costcoKoreaWarehouse855",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 수요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)"
+   }, {
+      "address" : {
+         "billingAddress" : true,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "formattedAddress" : "11815 경기도 의정부시 용민로 489번길 9 (민락동 903-1)",
+         "id" : "8796093106349",
+         "line1" : "경기도 의정부시 용민로 489번길 9",
+         "line2" : "(민락동 903-1)",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "11815",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : true,
+      "availableServices" : [ {
+         "code" : "tireCenter-Euijeongbu",
+         "openingHours" : "<ul><li>매장 영업시간을 참고해주십시오.</li></ul>",
+         "phone" : "1899-9900",
+         "type" : "TIRE_CENTER"
+      }, {
+         "code" : "HearingAidCenter-Euijeongbu",
+         "openingHours" : "<ul><li>10:00am - 8:00pm</li></ul>",
+         "phone" : "031-850-3390",
+         "type" : "HEARING_AIDS"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/images/he5/h7b/10276309499934.jpg"
+      },
+      "displayName" : "의정부점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Special Order Kiosk",
+            "value" : "특별 주문대 키오스크"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "MOBILE_TIRE_CENTER_KR",
+            "value" : "타이어 센터"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "kr_Hearing Aid Center_Euijeongbu",
+            "value" : "보청기 센터 전화 :031-850-3390"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 37.750644,
+         "longitude" : 127.119474
+      },
+      "name" : "Euijeongbu",
+      "openingHours" : {
+         "code" : "euijeongbu-standard-hours",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-13T07:06:53.000Z",
+            "formattedDate" : "26. 12. 13",
+            "name" : "12/13"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-27T07:07:12.000Z",
+            "formattedDate" : "26. 12. 27",
+            "name" : "12/27"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : "<h3 class='headline'>영업시간</h3> <p style='font-size: 20px;'><font style='vertical-align: inherit;'>오전 10:00 - 오후 10:00</font></p> </div> <p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째, 넷째 일요일 의무 휴무</span>합니다.<br />* 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)</p>",
+      "storeImages" : [ ],
+      "tireServiceCenterPhone" : "1899-9900",
+      "url" : "/store/Euijeongbu?lat=0.0&long=0.0",
+      "warehouseCode" : "costcoKoreaWarehouse053",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 일요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)"
+   }, {
+      "address" : {
+         "billingAddress" : true,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "formattedAddress" : "41516 대구광역시 북구 검단로 97 (산격동 1817)",
+         "id" : "8796093073581",
+         "line1" : "대구광역시  북구 검단로 97",
+         "line2" : "(산격동 1817)",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "41516",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : true,
+      "availableServices" : [ {
+         "code" : "HearingAidCenter-Daegu",
+         "openingHours" : "<ul><li>09:00am - 8:00pm</li></ul>",
+         "phone" : "053-380-1117",
+         "type" : "HEARING_AIDS"
+      }, {
+         "code" : "tireCenter-Daegu",
+         "openingHours" : "<ul><li>매장 영업시간을 참고해주십시오.</li></ul>",
+         "phone" : "1899-9900",
+         "type" : "TIRE_CENTER"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/images/h8e/h39/10276308811806.jpg"
+      },
+      "displayName" : "대구점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Special Order Kiosk",
+            "value" : "특별 주문대 키오스크"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "MOBILE_TIRE_CENTER_KR",
+            "value" : "타이어 센터"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_Hearing Aid Center_Daegu",
+            "value" : "보청기 센터 전화:053-380-1117"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "MOBILE_OPTICAL_KR",
+            "value" : "안경점"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 35.9063933,
+         "longitude" : 128.6159164
+      },
+      "name" : "Daegu",
+      "openingHours" : {
+         "code" : "daegu-standard-hours",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-14T07:07:55.000Z",
+            "formattedDate" : "26. 12. 14",
+            "name" : "12/14"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-28T07:08:24.000Z",
+            "formattedDate" : "26. 12. 28",
+            "name" : "12/28"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : "<h3 class='headline'>영업시간</h3> <p style='font-size: 20px;'><font style='vertical-align: inherit;'>오전 09:00 - 오후 09:30</font></p> </div> <p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째, 넷째 월요일 의무 휴무</span>합니다.<br />* 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)</p>",
+      "storeImages" : [ ],
+      "tireServiceCenterPhone" : "1899-9900",
+      "url" : "/store/Daegu?lat=0.0&long=0.0",
+      "warehouseCode" : "costcoKoreaWarehouse851",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 월요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)"
+   }, {
+      "address" : {
+         "billingAddress" : true,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "formattedAddress" : "34906 대전광역시 중구 오류로 41 (오류동 116-3)",
+         "id" : "8796093466797",
+         "line1" : "대전광역시 중구 오류로 41",
+         "line2" : "(오류동 116-3)",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "34906",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : true,
+      "availableServices" : [ {
+         "code" : "HearingAidCenter-Daejeon",
+         "openingHours" : "<ul><li>10:00am - 8:00pm</li></ul>",
+         "phone" : "042-539-1227",
+         "type" : "HEARING_AIDS"
+      }, {
+         "code" : "tireCenter-Daejeon",
+         "openingHours" : "<ul><li>매장 영업시간을 참고해주십시오.</li></ul>",
+         "phone" : "1899-9900",
+         "type" : "TIRE_CENTER"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/images/h76/hd7/10276309139486.jpg"
+      },
+      "displayName" : "대전점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Special Order Kiosk",
+            "value" : "특별 주문대 키오스크"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "MOBILE_TIRE_CENTER_KR",
+            "value" : "타이어 센터"
+         }, {
+            "key" : "kr_Hearing Aid Center_Daejeon",
+            "value" : "보청기 센터 전화 : 042-539-1227"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 36.324444,
+         "longitude" : 127.403515
+      },
+      "name" : "Daejeon",
+      "openingHours" : {
+         "code" : "daejeon-standard-hours",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-13T07:08:56.000Z",
+            "formattedDate" : "26. 12. 13",
+            "name" : "12/13"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-27T07:09:18.000Z",
+            "formattedDate" : "26. 12. 27",
+            "name" : "12/27"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : " <h3 class='headline'>영업시간</h3> <p style='font-size: 20px;'><font style='vertical-align: inherit;'>오전 10:00 - 오후 10:00</font></p> </div> <p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째, 넷째 일요일 의무 휴무</span>합니다.<br />* 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)</p>",
+      "storeImages" : [ ],
+      "tireServiceCenterPhone" : "1899-9900",
+      "url" : "/store/Daejeon?lat=0.0&long=0.0",
+      "warehouseCode" : "costcoKoreaWarehouse852",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 일요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업"
+   }, {
+      "address" : {
+         "billingAddress" : true,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "formattedAddress" : "14347 경기도 광명시 일직로 40 (일직동 163-3)",
+         "id" : "8796093171885",
+         "line1" : "경기도 광명시 일직로 40",
+         "line2" : "(일직동 163-3)",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "14347",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : true,
+      "availableServices" : [ {
+         "code" : "tireCenter-Gwangmyeong",
+         "openingHours" : "<ul><li>매장 영업시간을 참고해주십시오.</li></ul>",
+         "phone" : "1899-9900",
+         "type" : "TIRE_CENTER"
+      }, {
+         "code" : "HearingAidCenter-Gwangmyeong",
+         "openingHours" : "<ul><li>09:00am - 8:00pm</li></ul>",
+         "phone" : "02-2083-3790",
+         "type" : "HEARING_AIDS"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/images/hd2/h2d/10276309303326.jpg"
+      },
+      "displayName" : "광명점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Special Order Kiosk",
+            "value" : "특별 주문대 키오스크"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "MOBILE_TIRE_CENTER_KR",
+            "value" : "타이어 센터"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "kr_Hearing Aid Center_Gwangmyeong",
+            "value" : "보청기 센터 전화 :02-2083-3790"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 37.420739,
+         "longitude" : 126.886415
+      },
+      "name" : "Gwangmyeong",
+      "openingHours" : {
+         "code" : "gwangmyeong-standard-hours",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-13T07:13:34.000Z",
+            "formattedDate" : "26. 12. 13",
+            "name" : "12/13"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-27T07:13:54.000Z",
+            "formattedDate" : "26. 12. 27",
+            "name" : "12/27"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 8:00",
+               "hour" : 8,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 8:00",
+               "hour" : 8,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 8:00",
+               "hour" : 8,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 8:00",
+               "hour" : 8,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 8:00",
+               "hour" : 8,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 8:00",
+               "hour" : 8,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 8:00",
+               "hour" : 8,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : "<h3 class='headline'>영업시간</h3><p style='font-size: 20px;'><font style='vertical-align: inherit;'>오전 8:00 - 오후 9:00</font></p></div><p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째, 넷째 일요일 의무 휴무</span>합니다.<br/>* 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)</p>",
+      "storeImages" : [ ],
+      "tireServiceCenterPhone" : "1899-9900",
+      "url" : "/store/Gwangmyeong?lat=0.0&long=0.0",
+      "warehouseCode" : "costcoKoreaWarehouse051",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 일요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)"
+   }, {
+      "address" : {
+         "billingAddress" : true,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "formattedAddress" : "02150 서울특별시 중랑구 망우로 336 (상봉동 81)",
+         "id" : "8796093270189",
+         "line1" : "서울특별시 중랑구 망우로 336",
+         "line2" : "(상봉동 81)",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "02150",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : true,
+      "availableServices" : [ {
+         "code" : "tireCenter-Sangbong",
+         "openingHours" : "<ul><li>매장 영업시간을 참고해주십시오.</li></ul>",
+         "phone" : "1899-9900",
+         "type" : "TIRE_CENTER"
+      }, {
+         "code" : "HearingAidCenter-Sangbong",
+         "openingHours" : "<ul><li>10:00am - 8:00pm</li></ul>",
+         "phone" : "02-439-1058",
+         "type" : "HEARING_AIDS"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/images/h6a/h8d/10276309008414.jpg"
+      },
+      "displayName" : "상봉점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Special Order Kiosk",
+            "value" : "특별 주문대 키오스크"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "MOBILE_TIRE_CENTER_KR",
+            "value" : "타이어 센터"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "kr_Hearing Aid Center_Sangbong",
+            "value" : "보청기 센터 전화 : 02-439-1058"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 37.5968633,
+         "longitude" : 127.0880572
+      },
+      "name" : "Sangbong",
+      "openingHours" : {
+         "code" : "Sangbong-standard-hours",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-13T07:14:25.000Z",
+            "formattedDate" : "26. 12. 13",
+            "name" : "12/13"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-27T07:14:43.000Z",
+            "formattedDate" : "26. 12. 27",
+            "name" : "12/27"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : " <h3 class='headline'>영업시간</h3> <p style='font-size: 20px;'><font style='vertical-align: inherit;'>오전 10:00 - 오후 10:00</font></p> </div> <p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째, 넷째 일요일 의무 휴무</span>합니다.<br />* 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)</p>",
+      "storeImages" : [ ],
+      "tireServiceCenterPhone" : "1899-9900",
+      "url" : "/store/Sangbong?lat=0.0&long=0.0",
+      "warehouseCode" : "costcoKoreaWarehouse854",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 일요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)"
+   }, {
+      "address" : {
+         "billingAddress" : true,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "formattedAddress" : "17084 경기도 용인시 기흥구 탑실로 38 (공세동 734-1)",
+         "id" : "8796093335725",
+         "line1" : "경기도 용인시 기흥구 탑실로 38",
+         "line2" : "(공세동 734-1)",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "17084",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : true,
+      "availableServices" : [ {
+         "code" : "HearingAidCenter-Gongse",
+         "openingHours" : "<ul><li>10:00am - 8:00pm</li></ul>",
+         "phone" : "031-289-5690",
+         "type" : "HEARING_AIDS"
+      }, {
+         "code" : "tireCenter-Gongse",
+         "openingHours" : "<ul><li>매장 영업시간을 참고해주십시오.</li></ul>",
+         "phone" : "1899-9900",
+         "type" : "TIRE_CENTER"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/images/he7/h12/10276309532702.jpg"
+      },
+      "displayName" : "공세점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Hearing Aid Center_Gongse",
+            "value" : "보청기 센터 전화 :031-289-5690"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "MOBILE_TIRE_CENTER_KR",
+            "value" : "타이어 센터"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 37.2383731,
+         "longitude" : 127.1058574
+      },
+      "name" : "Gongse",
+      "openingHours" : {
+         "code" : "gongse-standard-hours",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-13T07:15:22.000Z",
+            "formattedDate" : "26. 12. 13",
+            "name" : "12/13"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-27T07:15:41.000Z",
+            "formattedDate" : "26. 12. 27",
+            "name" : "12/27"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : "<h3 class='headline'>영업시간</h3> <p style='font-size: 20px;'><font style='vertical-align: inherit;'>오전 10:00 - 오후 9:30</font></p> </div> <p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째, 넷째 일요일 의무 휴무</span>합니다.<br />* 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)   ",
+      "storeImages" : [ ],
+      "tireServiceCenterPhone" : "1899-9900",
+      "url" : "/store/Gongse?lat=0.0&long=0.0",
+      "warehouseCode" : "costcoKoreaWarehouse056",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 일요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)"
+   }, {
+      "address" : {
+         "billingAddress" : true,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "formattedAddress" : "48212 부산광역시 수영구 구락로 137 (망미동 195-1)",
+         "id" : "8796093499565",
+         "line1" : "부산광역시 수영구 구락로 137",
+         "line2" : "(망미동 195-1)",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "48212",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : true,
+      "availableServices" : [ {
+         "code" : "HearingAidCenter-Busan",
+         "openingHours" : "<ul><li>10:00am - 8:00pm</li></ul>",
+         "phone" : "051-757-7107",
+         "type" : "HEARING_AIDS"
+      }, {
+         "code" : "tireCenter-Busan",
+         "openingHours" : "<ul><li>매장 영업시간을 참고해주십시오.</li></ul>",
+         "phone" : "1899-9900",
+         "type" : "TIRE_CENTER"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/images/h4e/h14/10276309106718.jpg"
+      },
+      "displayName" : "부산점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Special Order Kiosk",
+            "value" : "특별 주문대 키오스크"
+         }, {
+            "key" : "kr_Hearing Aid Center_Busan",
+            "value" : "보청기 센터 전화:051-757-7107"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "MOBILE_TIRE_CENTER_KR",
+            "value" : "타이어 센터"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 35.1785594,
+         "longitude" : 129.1131993
+      },
+      "name" : "Busan",
+      "openingHours" : {
+         "code" : "busan-standard-hours",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-13T07:16:10.000Z",
+            "formattedDate" : "26. 12. 13",
+            "name" : "12/13"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-27T07:16:26.000Z",
+            "formattedDate" : "26. 12. 27",
+            "name" : "12/27"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : "<h3 class='headline'>영업시간</h3> <p style='font-size: 20px;'><font style='vertical-align: inherit;'>오전 10:00 - 오후 10:00</font></p> </div> <p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째, 넷째 일요일 의무 휴무</span>합니다.<br />* 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)",
+      "storeImages" : [ ],
+      "tireServiceCenterPhone" : "1899-9900",
+      "url" : "/store/Busan?lat=0.0&long=0.0",
+      "warehouseCode" : "costcoKoreaWarehouse856",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 일요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)"
+   }, {
+      "address" : {
+         "billingAddress" : true,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "formattedAddress" : "07255 서울특별시 영등포구 선유로 156 (양평동 3가 65)",
+         "id" : "8796093237421",
+         "line1" : "서울특별시 영등포구 선유로 156",
+         "line2" : "(양평동 3가 65)",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "07255",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : false,
+      "availableServices" : [ {
+         "code" : "HearingAidCenter-Yangpyung",
+         "openingHours" : "<ul><li>10:00am - 8:00pm</li></ul>",
+         "phone" : "02-2167-9980",
+         "type" : "HEARING_AIDS"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/images/h38/h0b/10276308779038.jpg"
+      },
+      "displayName" : "양평점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Special Order Kiosk",
+            "value" : "특별 주문대 키오스크"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "kr_Hearing Aid Center_Yangpyung",
+            "value" : "보청기 센터 전화 : 02-2167-9980"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 37.528066,
+         "longitude" : 126.892092
+      },
+      "name" : "Yangpyung",
+      "openingHours" : {
+         "code" : "yangpyung-standard-hours",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-13T07:16:53.000Z",
+            "formattedDate" : "26. 12. 13",
+            "name" : "12/13"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-27T07:17:10.000Z",
+            "formattedDate" : "26. 12. 27",
+            "name" : "12/27"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : "<h3 class='headline'>영업시간</h3>   <p style='font-size: 20px;'><font style='vertical-align: inherit;'>오전 10:00 - 오후 10:00</font></p> </div> <p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째, 넷째 일요일 의무 휴무</span>합니다.<br />   * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)</p>",
+      "storeImages" : [ ],
+      "url" : "/store/Yangpyung?lat=0.0&long=0.0",
+      "warehouseCode" : "costcoKoreaWarehouse850",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 일요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)"
+   }, {
+      "address" : {
+         "billingAddress" : true,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "formattedAddress" : "44248 울산광역시 북구 진장유통로 78-12 (진장동 283-3)",
+         "id" : "8796093139117",
+         "line1" : "울산광역시 북구 진장유통로 78-12",
+         "line2" : "(진장동 283-3)",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "44248",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : true,
+      "availableServices" : [ {
+         "code" : "tireCenter-Ulsan",
+         "openingHours" : "<ul><li>매장 영업시간을 참고해주십시오.</li></ul>",
+         "phone" : "1899-9900",
+         "type" : "TIRE_CENTER"
+      }, {
+         "code" : "HearingAidCenter-Ulsan",
+         "openingHours" : "<ul><li>10:00am - 8:00pm</li></ul>",
+         "phone" : "052-290-7890",
+         "type" : "HEARING_AIDS"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/images/h48/h4b/10276309205022.jpg"
+      },
+      "displayName" : "울산점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Special Order Kiosk",
+            "value" : "특별 주문대 키오스크"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "MOBILE_TIRE_CENTER_KR",
+            "value" : "타이어 센터"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "kr_Hearing Aid Center_Ulsan",
+            "value" : "보청기 센터 전화 :052-290-7890"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 35.577283,
+         "longitude" : 129.357973
+      },
+      "name" : "Ulsan",
+      "openingHours" : {
+         "code" : "ulsan-standard-hours",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-09T07:18:02.000Z",
+            "formattedDate" : "26. 12. 9",
+            "name" : "12/9"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-27T07:18:20.000Z",
+            "formattedDate" : "26. 12. 27",
+            "name" : "12/27"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : "<h3 class='headline'>영업시간</h3> <p style='font-size: 20px;'><font style='vertical-align: inherit;'>오전 10:00 - 오후 10:00</font></p> </div> <p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째 수요일, 넷째 일요일 의무 휴무</span>합니다.<br />* 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)</p>",
+      "storeImages" : [ ],
+      "tireServiceCenterPhone" : "1899-9900",
+      "url" : "/store/Ulsan?lat=0.0&long=0.0",
+      "warehouseCode" : "costcoKoreaWarehouse050",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째 수요일, 넷째 일요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)"
+   }, {
+      "address" : {
+         "billingAddress" : true,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "formattedAddress" : "22009 인천 연수구 컨벤시아대로230번길 60 (송도동 98)",
+         "id" : "8840723122349",
+         "line1" : "인천 연수구 컨벤시아대로230번길 60",
+         "line2" : "(송도동 98)",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "22009",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : true,
+      "availableServices" : [ {
+         "code" : "HearingAidCenter-Songdo",
+         "openingHours" : "<ul><li>10:00am - 8:00pm</li></ul>",
+         "phone" : "032-899-8590",
+         "type" : "HEARING_AIDS"
+      }, {
+         "code" : "tireCenter-Songdo",
+         "openingHours" : "<ul><li>매장 영업시간을 참고해주십시오.</li></ul>",
+         "phone" : "1899-9900",
+         "type" : "TIRE_CENTER"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/images/h21/haa/10276604477470.jpg"
+      },
+      "displayName" : "송도점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "MOBILE_TIRE_CENTER_KR",
+            "value" : "타이어 센터"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "kr_Hearing Aid Center_Songdo",
+            "value" : "보청기 센터 전화 :032-899-8590"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 37.3902286,
+         "longitude" : 126.6333036
+      },
+      "name" : "Songdo",
+      "openingHours" : {
+         "code" : "songdo-standard-hours",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-13T07:19:43.000Z",
+            "formattedDate" : "26. 12. 13",
+            "name" : "12/13"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-27T07:20:00.000Z",
+            "formattedDate" : "26. 12. 27",
+            "name" : "12/27"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : "<h3 class='headline'>영업시간</h3> <p style='font-size: 20px;'><font style='vertical-align: inherit;'>오전 9:00 - 오후 10:00</font></p> </div> <p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째, 넷째 일요일 의무 휴무</span>합니다.<br />* 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)<br></p>",
+      "storeImages" : [ ],
+      "tireServiceCenterPhone" : "1899-9900",
+      "url" : "/store/Songdo?lat=0.0&long=0.0",
+      "warehouseCode" : "costcoKoreaWarehouse057",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 일요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)"
+   }, {
+      "address" : {
+         "billingAddress" : false,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "formattedAddress" : "41069 대구광역시 동구 첨단로 10  (신서동 1187)",
+         "id" : "8879701903533",
+         "isInternationalBillingAddress" : false,
+         "line1" : "대구광역시 동구 첨단로 10",
+         "line2" : "(신서동 1187) ",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "41069",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : true,
+      "availableServices" : [ {
+         "code" : "HearingAidCenter-DaeguInnovationCity",
+         "openingHours" : "<ul><li>10:00am - 8:00pm</li></ul>",
+         "phone" : "053-380-3690",
+         "type" : "HEARING_AIDS"
+      }, {
+         "code" : "tireCenter-DaeguInnovationCity",
+         "openingHours" : "<ul><li>매장 영업시간을 참고해주십시오.</li></ul>",
+         "phone" : "1899-9900",
+         "type" : "TIRE_CENTER"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/images/h72/h43/10276604510238.jpg"
+      },
+      "displayName" : "대구 혁신도시점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "MOBILE_TIRE_CENTER_KR",
+            "value" : "타이어 센터"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         }, {
+            "key" : "kr_Hearing Aid Center_DaeguInnovationCity",
+            "value" : "보청기 센터 전화 :053-380-3690"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 35.8770503,
+         "longitude" : 128.7307368
+      },
+      "name" : "DaeguInnovationCity",
+      "openingHours" : {
+         "code" : "DaeguInnovationCity-standard-hours",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-14T07:20:35.000Z",
+            "formattedDate" : "26. 12. 14",
+            "name" : "12/14"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-28T07:21:09.000Z",
+            "formattedDate" : "26. 12. 28",
+            "name" : "12/28"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 9:30",
+               "hour" : 9,
+               "minute" : 30
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : "<h3 class='headline'>영업시간</h3> <p style='font-size: 20px;'><font style='vertical-align: inherit;'>오전 9:30 - 오후 10:00</font></p> </div> <p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째, 넷째 월요일 의무 휴무</span>합니다.<br />* 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)</p>",
+      "storeImages" : [ ],
+      "tireServiceCenterPhone" : "1899-9900",
+      "url" : "/store/DaeguInnovationCity?lat=0.0&long=0.0",
+      "warehouseCode" : "costcoKoreaWarehouse059",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 월요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)"
+   }, {
+      "address" : {
+         "billingAddress" : false,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "formattedAddress" : "30154 세종특별자치시 종합운동장 1로 14 (대평동 584-7)",
+         "id" : "8962376681645",
+         "isInternationalBillingAddress" : false,
+         "line1" : "세종특별자치시 종합운동장 1로 14",
+         "line2" : "(대평동 584-7)",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "30154",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : true,
+      "availableServices" : [ {
+         "code" : "tireCenter-Sejong",
+         "openingHours" : "<ul><li>매장 영업시간을 참고해주십시오.</li></ul>",
+         "phone" : "1899-9900",
+         "type" : "TIRE_CENTER"
+      }, {
+         "code" : "HearingAidCenter-Sejong",
+         "openingHours" : "<ul><li>10:00am - 8:00pm</li></ul>",
+         "phone" : "044-270-5690",
+         "type" : "HEARING_AIDS"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/default/h27/h5e/400806269485086.jpg"
+      },
+      "displayName" : "세종점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "MOBILE_TIRE_CENTER_KR",
+            "value" : "타이어 센터"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "kr_Hearing Aid Center_Sejong",
+            "value" : "보청기 센터 전화 :044-270-5690"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 36.4679813,
+         "longitude" : 127.2668772
+      },
+      "name" : "Sejong",
+      "openingHours" : {
+         "code" : "sejong-standard-hours",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-13T07:22:08.000Z",
+            "formattedDate" : "26. 12. 13",
+            "name" : "12/13"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-27T07:22:48.000Z",
+            "formattedDate" : "26. 12. 27",
+            "name" : "12/27"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : "<h3 class='headline'>영업시간</h3> <p style='font-size: 20px;'><font style='vertical-align: inherit;'>오전 10:00 - 오후 10:00</font></p> </div> <p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째, 넷째 일요일 의무 휴무</span>합니다.<br />* 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)</p>",
+      "storeImages" : [ ],
+      "tireServiceCenterPhone" : "1899-9900",
+      "url" : "/store/Sejong?lat=0.0&long=0.0",
+      "warehouseCode" : "costcoKoreaWarehouse058",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 일요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)"
+   }, {
+      "address" : {
+         "billingAddress" : false,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "firstName" : "Hanam",
+         "formattedAddress" : "Hanam 12938 경기도 하남시 미사강변중앙로 40 (풍산동 609)",
+         "id" : "8983750639639",
+         "isInternationalBillingAddress" : false,
+         "line1" : "경기도 하남시 미사강변중앙로 40",
+         "line2" : "(풍산동 609)",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "12938",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : true,
+      "availableServices" : [ {
+         "code" : "HearingAidCenter-Hanam",
+         "openingHours" : "<ul><li>10:00am - 8:00pm</li></ul>",
+         "phone" : "031-790-9490",
+         "type" : "HEARING_AIDS"
+      }, {
+         "code" : "tireCenter-Hanam",
+         "openingHours" : "<ul><li>매장 영업시간을 참고해주십시오.</li></ul>",
+         "phone" : "1899-9900",
+         "type" : "TIRE_CENTER"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/images/ha8/h36/50499325100062.jpg"
+      },
+      "displayName" : "하남점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Hearing Aid Center_Hanam",
+            "value" : "보청기 센터 전화 :031-790-9490"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "MOBILE_TIRE_CENTER_KR",
+            "value" : "타이어 센터"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 37.5506306,
+         "longitude" : 127.1915575
+      },
+      "name" : "Hanam",
+      "openingHours" : {
+         "code" : "hanam-standard-hours",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-13T07:23:23.000Z",
+            "formattedDate" : "26. 12. 13",
+            "name" : "12/13"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-27T07:23:40.000Z",
+            "formattedDate" : "26. 12. 27",
+            "name" : "12/27"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : "<h3 class='headline'>영업시간</h3> <p style='font-size: 20px;'><font style='vertical-align: inherit;'>오전 10:00 - 오후 10:00</font></p> </div> <p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째, 넷째 일요일 의무 휴무</span>합니다.<br />* 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)</p>",
+      "storeImages" : [ ],
+      "tireServiceCenterPhone" : "1899-9900",
+      "url" : "/store/Hanam?lat=0.0&long=0.0",
+      "warehouseCode" : "costcoKoreaWarehouse060",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 일요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)"
+   }, {
+      "address" : {
+         "billingAddress" : false,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "formattedAddress" : "51025 경상남도 김해시 주촌면 선천남로 16 (천곡리 1522)",
+         "id" : "11904311806125",
+         "isInternationalBillingAddress" : false,
+         "line1" : "경상남도 김해시 주촌면 선천남로 16",
+         "line2" : "(천곡리 1522)",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "51025",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : true,
+      "availableServices" : [ {
+         "code" : "tireCenter-Gimhae",
+         "openingHours" : "<ul><li>매장 영업시간을 참고해주십시오.</li></ul>",
+         "phone" : "1899-9900",
+         "type" : "TIRE_CENTER"
+      }, {
+         "code" : "HearingAidCenter-Gimhae",
+         "openingHours" : "<ul><li>10:00am - 8:00pm</li></ul>",
+         "phone" : "055-340-5820",
+         "type" : "HEARING_AIDS"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/images/h1c/hbf/400804973936670.jpg"
+      },
+      "displayName" : "김해점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Hearing Aid Center_Gimhae",
+            "value" : "보청기 센터 전화 :055-340-5820"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Special Order Kiosk",
+            "value" : "특별 주문대 키오스크"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "MOBILE_TIRE_CENTER_KR",
+            "value" : "타이어 센터"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 35.2356,
+         "longitude" : 128.8387
+      },
+      "name" : "Gimhae",
+      "openingHours" : {
+         "code" : "kr-Gimhae-standard-hours",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-13T07:24:48.000Z",
+            "formattedDate" : "26. 12. 13",
+            "name" : "12/13"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-27T07:25:13.000Z",
+            "formattedDate" : "26. 12. 27",
+            "name" : "12/27"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : "<h3 class='headline'>영업시간</h3> <p style='font-size: 20px;'><font style='vertical-align: inherit;'>오전 10:00 - 오후 10:00</font></p> </div> <p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째, 넷째 일요일 의무 휴무</span>합니다.<br />* 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)<br></p>",
+      "storeImages" : [ ],
+      "tireServiceCenterPhone" : "1899-9900",
+      "url" : "/store/Gimhae?lat=0.0&long=0.0",
+      "warehouseCode" : "costcoKoreaWarehouse061",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 일요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)"
+   }, {
+      "address" : {
+         "billingAddress" : false,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "formattedAddress" : "08226 서울특별시 구로구 경인로43길 49 (고척동 100-7)",
+         "id" : "11904311838893",
+         "isInternationalBillingAddress" : false,
+         "line1" : "서울특별시 구로구 경인로43길 49",
+         "line2" : "(고척동 100-7)",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "08226",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : true,
+      "availableServices" : [ {
+         "code" : "HearingAidCenter-Gocheok",
+         "openingHours" : "<ul><li>10:00am - 8:00pm</li></ul>",
+         "phone" : "02-3416-9920",
+         "type" : "HEARING_AIDS"
+      }, {
+         "code" : "tireCenter-Gocheok",
+         "openingHours" : "<ul><li>매장 영업시간을 참고해주십시오.</li></ul>",
+         "phone" : "1899-9900",
+         "type" : "TIRE_CENTER"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/images/hf9/h9b/400805113561118.jpg"
+      },
+      "displayName" : "고척점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Special Order Kiosk",
+            "value" : "특별 주문대 키오스크"
+         }, {
+            "key" : "MOBILE_TIRE_CENTER_KR",
+            "value" : "타이어 센터"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "kr_Hearing Aid Center_Gocheok",
+            "value" : "보청기 센터 전화 :02-3416-9920"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 37.4974,
+         "longitude" : 126.861
+      },
+      "name" : "Gocheok",
+      "openingHours" : {
+         "code" : "gocheok-standard-hours",
+         "name" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 일요일 의무 휴무합니다. *휴무일: 1/1, 설날, 추석 (전일은 오후 7시까지 영업)",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-13T07:25:53.000Z",
+            "formattedDate" : "26. 12. 13",
+            "name" : "12/13"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-27T07:26:11.000Z",
+            "formattedDate" : "26. 12. 27",
+            "name" : "12/27"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : " <h3 class='headline'>영업시간</h3> <p style='font-size: 20px;'><font style='vertical-align: inherit;'>오전 10:00 - 오후 10:00</font></p> </div> <p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째, 넷째 일요일 의무 휴무</span>합니다.<br />* 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)<br></p>",
+      "storeImages" : [ ],
+      "tireServiceCenterPhone" : "1899-9900",
+      "url" : "/store/Gocheok?lat=0.0&long=0.0",
+      "warehouseCode" : "costcoKoreaWarehouse062",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 일요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)"
+   }, {
+      "address" : {
+         "billingAddress" : false,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "formattedAddress" : "22756 인천 서해구 첨단서로 188 (청라동 12-2)",
+         "id" : "12263589857453",
+         "isInternationalBillingAddress" : false,
+         "line1" : "인천 서해구 첨단서로 188",
+         "line2" : "(청라동 12-2)",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "22756",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : true,
+      "availableServices" : [ {
+         "code" : "HearingAidCenter-Cheongna",
+         "openingHours" : "<ul><li>10:00am - 8:00pm</li></ul>",
+         "phone" : "032-456-6620",
+         "type" : "HEARING_AIDS"
+      }, {
+         "code" : "tireCenter-Cheongna",
+         "openingHours" : "<ul><li>매장 영업시간을 참고해주십시오.</li></ul>",
+         "phone" : "1899-9900",
+         "type" : "TIRE_CENTER"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/images/h21/h55/259295885885470.jpg"
+      },
+      "displayName" : "청라점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Special Order Kiosk",
+            "value" : "특별 주문대 키오스크"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "MOBILE_TIRE_CENTER_KR",
+            "value" : "타이어 센터"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "kr_Hearing Aid Center_Cheongna",
+            "value" : "보청기 센터 전화: 032-456-6620"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 37.5396377,
+         "longitude" : 126.6165795
+      },
+      "name" : "Cheongna",
+      "openingHours" : {
+         "code" : "cheongna-standard-hours",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-13T07:26:41.000Z",
+            "formattedDate" : "26. 12. 13",
+            "name" : "12/13"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-27T07:26:58.000Z",
+            "formattedDate" : "26. 12. 27",
+            "name" : "12/27"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : "<h3 class='headline'>영업시간</h3>     <p style='font-size: 20px;'>         <font style='vertical-align: inherit;'>오전 10:00 - 오후 10:00</font>     </p> </div> <p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째, 넷째 일요일 의무 휴무</span>합니다.<br />* 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)<br></br></p>",
+      "storeImages" : [ ],
+      "tireServiceCenterPhone" : "1899-9900",
+      "url" : "/store/Cheongna?lat=0.0&long=0.0",
+      "warehouseCode" : "costcoKoreaWarehouse063",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 일요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)"
+   }, {
+      "address" : {
+         "billingAddress" : false,
+         "businessAddress" : false,
+         "country" : {
+            "isocode" : "KR",
+            "name" : "Korea, Republic of"
+         },
+         "defaultAddress" : false,
+         "email" : "member@costcokr.com",
+         "formattedAddress" : "17784 경기도 평택시 경기대로 975 (장당동 153-1)",
+         "id" : "12872706738349",
+         "isInternationalBillingAddress" : false,
+         "line1" : "경기도 평택시 경기대로 975",
+         "line2" : "(장당동 153-1)",
+         "normalized" : false,
+         "phone" : "1899-9900",
+         "postalCode" : "17784",
+         "shippingAddress" : false,
+         "usedInPaymentMethods" : false,
+         "validatedWithCVV" : false,
+         "visibleInAddressBook" : true
+      },
+      "availableForBopis" : true,
+      "availableServices" : [ {
+         "code" : "tireCenter-Pyeongtaek",
+         "openingHours" : "<ul><li>매장 영업시간을 참고해주십시오.</li></ul>",
+         "phone" : "1899-9900",
+         "type" : "TIRE_CENTER"
+      }, {
+         "code" : "HearingAidCenter-Pyeongtaek",
+         "openingHours" : "<ul><li>10:00am - 8:00pm</li></ul>",
+         "phone" : "031-612-7920",
+         "type" : "HEARING_AIDS"
+      } ],
+      "costcoStoreImage" : {
+         "url" : "/medias/sys_master/images/hbf/h3f/361685391048734.webp"
+      },
+      "displayName" : "평택점",
+      "features" : {
+         "entry" : [ {
+            "key" : "kr_Fresh Sushi",
+            "value" : "후레쉬 스시"
+         }, {
+            "key" : "MOBILE_FOOD_COURT_KR",
+            "value" : "푸드 코트"
+         }, {
+            "key" : "kr_Fresh Deli",
+            "value" : "후레쉬 델리"
+         }, {
+            "key" : "kr_Wheelchair Available",
+            "value" : "휠체어 이용가능"
+         }, {
+            "key" : "kr_Special Order Kiosk",
+            "value" : "특별 주문대 키오스크"
+         }, {
+            "key" : "MOBILE_TIRE_CENTER_KR",
+            "value" : "타이어 센터"
+         }, {
+            "key" : "kr_Fresh Fish",
+            "value" : "후레쉬 선어"
+         }, {
+            "key" : "MOBILE_HEARING_AIDS_KR",
+            "value" : "보청기 센터"
+         }, {
+            "key" : "kr_ATM",
+            "value" : "ATM"
+         }, {
+            "key" : "kr_Fresh Produce",
+            "value" : "후레쉬 청과야채"
+         }, {
+            "key" : "kr_Service Deli",
+            "value" : "서비스 델리"
+         }, {
+            "key" : "kr_Fresh Bakery",
+            "value" : "후레쉬 베이커리"
+         }, {
+            "key" : "kr_Fresh Meat",
+            "value" : "후레쉬 정육"
+         }, {
+            "key" : "kr_Rotisserie Chicken",
+            "value" : "로티세리 치킨"
+         }, {
+            "key" : "kr_Hearing Aid Center_Pyeongtaek",
+            "value" : "보청기 센터 전화: 031-612-7920"
+         } ]
+      },
+      "formattedDistance" : "0 Km",
+      "gasTypes" : [ ],
+      "geoPoint" : {
+         "latitude" : 37.0358,
+         "longitude" : 127.0692
+      },
+      "name" : "Pyeongtaek",
+      "openingHours" : {
+         "code" : "pyeongtaek-standard-hours",
+         "specialDayOpeningList" : [ {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-13T07:27:31.000Z",
+            "formattedDate" : "26. 12. 13",
+            "name" : "12/13"
+         }, {
+            "closingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "hour" : 0,
+               "minute" : 0
+            },
+            "closed" : true,
+            "date" : "2026-12-27T07:27:57.000Z",
+            "formattedDate" : "26. 12. 27",
+            "name" : "12/27"
+         } ],
+         "weekDayOpeningList" : [ {
+            "closingTime" : {
+               "formattedHour" : "오후 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오후 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "일"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "월"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "화"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "수"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "목"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "금"
+         }, {
+            "closingTime" : {
+               "formattedHour" : "오후 9:00",
+               "hour" : 9,
+               "minute" : 0
+            },
+            "openingTime" : {
+               "formattedHour" : "오전 10:00",
+               "hour" : 10,
+               "minute" : 0
+            },
+            "closed" : false,
+            "weekDay" : "토"
+         } ]
+      },
+      "operationalHoursTooltip" : "영업시간은 변경될 수 있습니다",
+      "storeContent" : "<h3 class='headline'>영업시간</h3> <p style='font-size: 20px;'><font style='vertical-align: inherit;'>오전 10:00 - 오후 9:00</font></p> </div> <p style='padding-top:10px;'>정부시책에 의거 유통산업 발전법에 따라 <span style='color:red;'>매월 둘째, 넷째 일요일 의무 휴무</span>합니다.<br />* 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업)</p>",
+      "storeImages" : [ ],
+      "tireServiceCenterPhone" : "1899-9900",
+      "url" : "/store/Pyeongtaek?lat=0.0&long=0.0",
+      "warehouseCode" : "costcoKoreaWarehouse064",
+      "warehouseInformation" : "정부시책에 의거 유통산업 발전법에 따라 매월 둘째, 넷째 일요일 의무 휴무합니다. * 휴무일: 1월 1일, 설날, 추석 (전일은 오후 7시까지 영업"
+   } ]
+}
