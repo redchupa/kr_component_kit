@@ -135,6 +135,11 @@ def test_month_day_formats():
         date(2027, 1, 10),
     ]
     assert parse_month_days("10:00~23:00", TODAY) == []
+    # A full date's year must not be read as a month.
+    assert parse_month_days("2026.12.13, 2026.12.27", TODAY) == [
+        date(2026, 12, 13),
+        date(2026, 12, 27),
+    ]
 
 
 def test_next_holiday():

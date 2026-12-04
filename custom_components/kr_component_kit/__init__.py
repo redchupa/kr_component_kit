@@ -369,11 +369,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     elif etype == ENTRY_MART_HOLIDAY:
         from .mart_holiday.coordinator import MartHolidayCoordinator
-        c = MartHolidayCoordinator(hass, entry)
-        # One store per entry: a failed first fetch (e.g. DNS not ready at
-        # boot) raises ConfigEntryNotReady and HA retries just this store.
-        await c.async_config_entry_first_refresh()
-        store = {"coordinator": c}
+        # First fetch runs in the background (below): stores of one brand share
+        # a paced queue (~10 s apart), so awaiting it here held Home Assistant
+        # startup for a minute or more. The sensor keeps its last value until
+        # the refresh lands, and a failed fetch is retried within minutes.
+        store = {"coordinator": MartHolidayCoordinator(hass, entry)}
 
     store["_entry_type"] = etype
     hass.data[DOMAIN][entry.entry_id] = store
@@ -389,6 +389,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         entry.async_create_background_task(
             hass, store["coordinator"].async_refresh(),
             f"{DOMAIN}_disaster_first_refresh",
+        )
+    elif etype == ENTRY_MART_HOLIDAY:
+        entry.async_create_background_task(
+            hass, store["coordinator"].async_refresh(),
+            f"{DOMAIN}_mart_holiday_first_refresh",
         )
     elif etype == ENTRY_SAFETY_ALERT:
         for _code, _c in store.get("coordinators", {}).items():

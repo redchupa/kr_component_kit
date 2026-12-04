@@ -12,7 +12,12 @@ from homeassistant.util import dt as dt_util
 
 from ..const import DOMAIN, LOGGER
 from .api import MartClient, MartData, MartError
-from .const import CONF_MART_CODE, CONF_MART_KIND, MART_SCAN_INTERVAL
+from .const import (
+    CONF_MART_CODE,
+    CONF_MART_KIND,
+    MART_RETRY_INTERVAL,
+    MART_SCAN_INTERVAL,
+)
 
 # Several Costco entries share one download of the (all-stores) API response.
 _COSTCO_CACHE: dict = {}
@@ -57,12 +62,13 @@ class MartHolidayCoordinator(DataUpdateCoordinator[MartData]):
         self.last_success: datetime | None = None
 
     async def _async_update_data(self) -> MartData:
-        if (data := _take_prefetch(self.kind, self.code)) is not None:
-            self.last_success = dt_util.now()
-            return data
-        try:
-            data = await self.client.async_fetch()
-        except MartError as err:
-            raise UpdateFailed(f"{type(err).__name__}: {err}") from err
+        data = _take_prefetch(self.kind, self.code)
+        if data is None:
+            try:
+                data = await self.client.async_fetch()
+            except MartError as err:
+                self.update_interval = MART_RETRY_INTERVAL
+                raise UpdateFailed(f"{type(err).__name__}: {err}") from err
+        self.update_interval = MART_SCAN_INTERVAL
         self.last_success = dt_util.now()
         return data

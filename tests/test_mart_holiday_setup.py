@@ -1,19 +1,24 @@
 """Mart holiday module: setup, retry and config flow inside the kit."""
+import asyncio
 from datetime import date
 from unittest.mock import AsyncMock, patch
 
 import pytest
 from homeassistant.config_entries import ConfigEntryState
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, State
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import device_registry as dr, entity_registry as er
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant_custom_component.common import MockConfigEntry, mock_restore_cache
 
 from custom_components.kr_component_kit.const import DOMAIN
 from custom_components.kr_component_kit.mart_holiday.api import (
     MartConnectionError,
     MartData,
     MartNotFound,
+)
+from custom_components.kr_component_kit.mart_holiday.const import (
+    MART_RETRY_INTERVAL,
+    MART_SCAN_INTERVAL,
 )
 
 FETCH = "custom_components.kr_component_kit.mart_holiday.api.MartClient.async_fetch"
@@ -92,18 +97,63 @@ async def test_homeplus_name_gets_brand(hass: HomeAssistant) -> None:
 
 
 async def test_first_refresh_failure_retries(hass: HomeAssistant) -> None:
+    """A failed first fetch doesn't block setup; it retries within minutes."""
     entry = _entry()
     entry.add_to_hass(hass)
     with patch(FETCH, AsyncMock(side_effect=MartConnectionError("DNS timeout"))):
-        await hass.config_entries.async_setup(entry.entry_id)
-        await hass.async_block_till_done()
-    assert entry.state is ConfigEntryState.SETUP_RETRY
-
-    with patch(FETCH, AsyncMock(return_value=LOTTE)):
-        await hass.config_entries.async_reload(entry.entry_id)
+        assert await hass.config_entries.async_setup(entry.entry_id)
         await hass.async_block_till_done()
     assert entry.state is ConfigEntryState.LOADED
-    assert hass.states.get("sensor.mart_l_siheungjeom") is not None
+    coordinator = hass.data[DOMAIN][entry.entry_id]["coordinator"]
+    assert coordinator.update_interval == MART_RETRY_INTERVAL
+    assert hass.states.get("sensor.mart_l_siheungjeom").state == "unavailable"
+
+    with patch(FETCH, AsyncMock(return_value=LOTTE)), patch(
+        TODAY, return_value=date(2026, 12, 4)
+    ):
+        await coordinator.async_refresh()
+        await hass.async_block_till_done()
+        assert hass.states.get("sensor.mart_l_siheungjeom").state == "2026-12-13"
+    assert coordinator.update_interval == MART_SCAN_INTERVAL
+
+
+async def test_setup_does_not_wait_for_fetch(hass: HomeAssistant) -> None:
+    """Startup isn't held by the paced fetch; the last value shows meanwhile."""
+    mock_restore_cache(hass, [State(
+        "sensor.mart_l_siheungjeom", "2026-12-13",
+        {"holidate": "2026-12-13", "holiday_1": "2026-12-13", "friendly_name": "x"},
+    )])
+    entry = _entry()
+    entry.add_to_hass(hass)
+    gate = asyncio.Event()
+
+    async def slow_fetch(*_):
+        await gate.wait()
+        return LOTTE
+
+    with patch(FETCH, side_effect=slow_fetch), patch(
+        TODAY, return_value=date(2026, 12, 4)
+    ):
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        assert entry.state is ConfigEntryState.LOADED
+        state = hass.states.get("sensor.mart_l_siheungjeom")
+        assert state.state == "2026-12-13"
+        assert state.attributes["holiday_1"] == "2026-12-13"
+        assert state.attributes["friendly_name"] == "롯데마트 시흥점 휴무일"
+        gate.set()
+        await hass.async_block_till_done()
+        state = hass.states.get("sensor.mart_l_siheungjeom")
+        assert state.attributes["holiday_2"] == "2026-12-27"
+
+
+async def test_costco_store_missing_from_api_uses_rule(hass: HomeAssistant) -> None:
+    from custom_components.kr_component_kit.mart_holiday.api import MartClient
+
+    client = MartClient(None, "c", "10", costco_cache={})
+    with patch.object(client, "_costco_payload", AsyncMock(return_value={"stores": []})):
+        data = await client.async_fetch()
+    assert data.source == "rule"
+    assert data.holidays
 
 
 async def _open_store_step(hass: HomeAssistant, kind: str):
