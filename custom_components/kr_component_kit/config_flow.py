@@ -1101,10 +1101,12 @@ class KRPublicDataConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             code = str(user_input["mart_code"]).strip()
             await self.async_set_unique_id(f"{ENTRY_MART_HOLIDAY}_{kind}_{code}")
             self._abort_if_unique_id_configured()
+            from .mart_holiday.coordinator import _COSTCO_CACHE, remember_prefetch
             data = None
             try:
                 data = await MartClient(
-                    async_get_clientsession(self.hass), kind, code).async_fetch()
+                    async_get_clientsession(self.hass), kind, code,
+                    costco_cache=_COSTCO_CACHE).async_fetch()
             except MartNotFound:
                 errors["mart_code"] = "mart_not_found"
             except MartConnectionError:
@@ -1118,6 +1120,7 @@ class KRPublicDataConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     name = (f"코스트코 {COSTCO_STORES[code][1]}"
                             if kind == KIND_COSTCO else (data.name or code))
                 label = store_label(kind, name)
+                remember_prefetch(kind, code, data)
                 return self.async_create_entry(
                     title=f"대형마트 휴무일 - {label}",
                     data={CONF_ENTRY_TYPE: ENTRY_MART_HOLIDAY, "mart_kind": kind,

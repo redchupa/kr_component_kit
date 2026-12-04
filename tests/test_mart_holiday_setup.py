@@ -38,6 +38,8 @@ def auto_enable_custom_integrations(hass: HomeAssistant, enable_custom_integrati
     # so later tests don't hit a closed event loop.
     from custom_components.kr_component_kit import request_pacing
     request_pacing._notify_cooldown = None
+    from custom_components.kr_component_kit.mart_holiday import coordinator
+    coordinator._PREFETCHED.clear()
 
 
 def _entry(kind="l", code="시흥점", name="롯데마트 시흥점") -> MockConfigEntry:
@@ -172,3 +174,17 @@ async def test_homeplus_unknown_store_is_not_an_outage(hass: HomeAssistant, aioc
             await client.async_fetch()
     assert request_pacing._hosts["my.homeplus.co.kr"].cooldown_until == 0
     request_pacing._hosts.pop("my.homeplus.co.kr", None)
+
+
+async def test_config_flow_add_fetches_once(hass: HomeAssistant) -> None:
+    """The entry's first refresh reuses the flow's validation fetch."""
+    result = await _open_store_step(hass, "l")
+    fetch = AsyncMock(return_value=LOTTE)
+    with patch(FETCH, fetch), patch(TODAY, return_value=date(2026, 12, 4)):
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {"mart_code": "시흥점", "name": "시흥점"})
+        await hass.async_block_till_done()
+        assert result["type"] is FlowResultType.CREATE_ENTRY
+        assert result["result"].state is ConfigEntryState.LOADED
+        assert hass.states.get("sensor.mart_l_siheungjeom").state == "2026-12-13"
+    assert fetch.await_count == 1
