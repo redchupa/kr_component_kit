@@ -49,8 +49,8 @@ _HEADERS = {
     "Accept-Language": "ko-KR,ko;q=0.9",
 }
 
-# "12/13", "1/4", "12.13", "12월 13일", "12월13일"
-_MONTH_DAY_RE = re.compile(r"(\d{1,2})\s*(?:/|\.|월)\s*(\d{1,2})")
+# "12/13", "1/4", "12.13", "12월 13일", "12월13일", also inside "2026.12.13"
+_MONTH_DAY_RE = re.compile(r"(?<!\d)(\d{1,2})\s*(?:/|\.|월)\s*(\d{1,2})(?!\d)")
 
 
 class MartError(Exception):
@@ -463,9 +463,12 @@ class MartClient:
                 raise MartNotFound(f"Unknown Costco code {self.code}")
             try:
                 return parse_costco(await self._costco_payload(), self.code)
-            except (MartConnectionError, MartParseError) as err:
+            except (MartConnectionError, MartParseError, MartNotFound) as err:
+                # The code is known (checked above), so a store missing from
+                # the API response is an API change, not a wrong code.
                 _LOGGER.warning(
-                    "Costco store API unavailable (%s); using the built-in holiday rule", err
+                    "Costco store API unusable for %s (%s); using the built-in holiday rule",
+                    self.code, err,
                 )
                 return costco_fallback(self.code, today)
         raise MartNotFound(f"Unknown mart kind {self.kind}")

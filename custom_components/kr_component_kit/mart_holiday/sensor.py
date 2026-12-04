@@ -7,6 +7,7 @@ from typing import Any
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
 from homeassistant.core import callback
 from homeassistant.helpers.event import async_track_time_change
+from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import slugify
 
@@ -26,7 +27,18 @@ def mart_entity_id(kind: str, code: str) -> str:
     return f"sensor.mart_{slugify(f'{kind}_{code}')}"
 
 
-class MartHolidaySensor(CoordinatorEntity[MartHolidayCoordinator], SensorEntity):
+# Attributes this sensor writes itself (not friendly_name/icon/device_class).
+_RESTORED_ATTRS = frozenset({
+    "id", "name", "tel", "address", "day-off", "holidate", "holidays",
+    "days_until", "today_closed", "store_closed", "temporarily_closed",
+    "source", "opertime", "holiday", "bussiness_hours", "syncdate",
+    *(f"holiday_{i}" for i in range(1, 32)),
+})
+
+
+class MartHolidaySensor(
+    CoordinatorEntity[MartHolidayCoordinator], SensorEntity, RestoreEntity
+):
     """State: the next closing date of the store."""
 
     _attr_has_entity_name = True
@@ -43,9 +55,20 @@ class MartHolidaySensor(CoordinatorEntity[MartHolidayCoordinator], SensorEntity)
         self.entity_id = mart_entity_id(kind, code)
         self._attr_icon = f"mdi:alpha-{kind}-box"
         self._attr_device_info = mart_device(kind, code, self._label)
+        # Shown after a restart until the background first fetch lands.
+        self._restored_value: date | None = None
+        self._restored_attrs: dict[str, Any] = {}
 
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()
+        if self.coordinator.data is None and (last := await self.async_get_last_state()):
+            try:
+                self._restored_value = date.fromisoformat(last.state)
+            except ValueError:
+                self._restored_value = None
+            self._restored_attrs = {
+                k: v for k, v in last.attributes.items() if k in _RESTORED_ATTRS
+            }
 
         # Roll the state over at midnight without waiting for the next fetch.
         @callback
@@ -59,7 +82,10 @@ class MartHolidaySensor(CoordinatorEntity[MartHolidayCoordinator], SensorEntity)
     @property
     def native_value(self) -> date | None:
         data = self.coordinator.data
-        if data is None or data.store_closed:
+        if data is None:
+            value = self._restored_value
+            return value if value is not None and value >= today_kst() else None
+        if data.store_closed:
             return None
         return next_holiday(data.holidays, today_kst())
 
@@ -67,7 +93,7 @@ class MartHolidaySensor(CoordinatorEntity[MartHolidayCoordinator], SensorEntity)
     def extra_state_attributes(self) -> dict[str, Any]:
         data = self.coordinator.data
         if data is None:
-            return {}
+            return dict(self._restored_attrs)
         today = today_kst()
         upcoming = [d for d in data.holidays if d >= today]
         nxt = upcoming[0] if upcoming and not data.store_closed else None

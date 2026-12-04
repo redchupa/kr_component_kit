@@ -9,6 +9,8 @@ CONF_MART_CODE: Final = "mart_code"
 CONF_NAME: Final = "name"
 
 MART_SCAN_INTERVAL: Final = timedelta(hours=4)
+# After a failed fetch (DNS not ready at boot, site hiccup) try again sooner.
+MART_RETRY_INTERVAL: Final = timedelta(minutes=15)
 REQUEST_TIMEOUT: Final = 30
 
 KIND_EMART: Final = "e"
