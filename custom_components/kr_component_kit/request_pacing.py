@@ -131,13 +131,18 @@ async def _slot(url):
 
 
 @asynccontextmanager
-async def paced_request(session, method, url, **kwargs):
-    """Serialize aiohttp requests through body consumption, outside the I/O timeout."""
+async def paced_request(session, method, url, *, expected_statuses=(), **kwargs):
+    """Serialize aiohttp requests through body consumption, outside the I/O timeout.
+
+    ``expected_statuses`` are error codes the caller handles itself (e.g. a
+    provider answering 500 for an unknown id); they don't trigger a cooldown.
+    """
     async with _slot(url) as (host, state):
         kwargs.setdefault("timeout", aiohttp.ClientTimeout(total=30))
         try:
             async with session.request(method, url, **kwargs) as response:
-                state.check_response(host, response.status, response.headers)
+                if response.status not in expected_statuses:
+                    state.check_response(host, response.status, response.headers)
                 yield response
                 state.failures = 0
         except (aiohttp.ClientConnectionError, TimeoutError):

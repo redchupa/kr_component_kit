@@ -19,7 +19,8 @@
           "kma_weather": "KMA Weather Forecast",
           "earthquake": "Earthquake Info",
           "seoul_bus": "🚌 Seoul Bus (Official API)",
-          "korea_bus": "🚍 Korea Bus (Nationwide, KakaoMap)"
+          "korea_bus": "🚍 Korea Bus (Nationwide, KakaoMap)",
+          "mart_holiday": "Mart holidays"
         }
       },
       "weather_warning": {
@@ -277,6 +278,21 @@
           "korea_bus_search": "Add another stop",
           "korea_bus_done": "Finish"
         }
+      },
+      "mart_holiday": {
+        "title": "Mart holidays",
+        "description": "Choose the mart chain.",
+        "data": {
+          "mart_kind": "Mart chain"
+        }
+      },
+      "mart_holiday_store": {
+        "title": "{mart} store",
+        "description": "Enter the store code. It is checked against the mart's website before saving.\n\n• E-mart: the id value in the branch page URL (e.g. 1042)\n• Lotte Mart: the store name exactly as in the store search (e.g. 시흥점)\n• Homeplus: the storId value in the store page URL (e.g. 0592)\n• Costco: pick from the list\n• GS the FRESH: the shop code (e.g. 13326)\n\nLeave the display name empty to use the store name from the website.",
+        "data": {
+          "mart_code": "Store code",
+          "name": "Display name (optional)"
+        }
       }
     },
     "error": {
@@ -288,7 +304,8 @@
       "no_schools_found": "No matching schools.",
       "no_selection": "Select at least one.",
       "no_stops_found": "No matching stops.",
-      "no_stations_found": "No stations found."
+      "no_stations_found": "No stations found.",
+      "mart_not_found": "Store not found. Check the store code."
     },
     "abort": {
       "already_configured": "Already configured.",

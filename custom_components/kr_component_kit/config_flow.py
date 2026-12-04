@@ -62,6 +62,7 @@ class KRPublicDataConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self._bus_stops: list[dict] = []
         self._bus_routes: list[dict] = []
         self._selected_stop: dict = {}
+        self._mart_kind: str = ""
 
     async def async_step_user(self, user_input=None) -> FlowResult:
         return self.async_show_menu(
@@ -69,7 +70,7 @@ class KRPublicDataConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             menu_options=["weather_warning", "transit", "fuel", "school",
                          "disaster", "safety_alert", "kepco", "gasapp", "arisu",
                          "pharmacy", "airkorea", "kma_weather", "earthquake",
-                         "seoul_bus", "korea_bus"],
+                         "seoul_bus", "korea_bus", "mart_holiday"],
         )
 
     # ══════════ 기상특보 ══════════
@@ -1070,6 +1071,73 @@ class KRPublicDataConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         await self.async_set_unique_id(f"{ENTRY_KOREA_BUS}_{ids}")
         self._abort_if_unique_id_configured()
         return self.async_create_entry(title="한국 버스", data=self._data)
+
+    # ══════════ 대형마트 휴무일 ══════════
+
+    async def async_step_mart_holiday(self, user_input=None) -> FlowResult:
+        """Step 1: 마트 선택."""
+        from .mart_holiday.const import MART_KIND
+        if user_input is not None:
+            self._mart_kind = user_input["mart_kind"]
+            return await self.async_step_mart_holiday_store()
+        return self.async_show_form(
+            step_id="mart_holiday",
+            data_schema=vol.Schema({
+                vol.Required("mart_kind"): SelectSelector(SelectSelectorConfig(
+                    options=[SelectOptionDict(value=k, label=v)
+                             for k, v in MART_KIND.items()],
+                    mode=SelectSelectorMode.LIST)),
+            }))
+
+    async def async_step_mart_holiday_store(self, user_input=None) -> FlowResult:
+        """Step 2: 지점 코드 입력 → 실제 사이트 조회로 검증."""
+        from .mart_holiday.api import (
+            MartClient, MartConnectionError, MartError, MartNotFound)
+        from .mart_holiday.const import COSTCO_STORES, KIND_COSTCO, MART_KIND
+        from .mart_holiday.device import store_label
+        kind = self._mart_kind
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            code = str(user_input["mart_code"]).strip()
+            await self.async_set_unique_id(f"{ENTRY_MART_HOLIDAY}_{kind}_{code}")
+            self._abort_if_unique_id_configured()
+            data = None
+            try:
+                data = await MartClient(
+                    async_get_clientsession(self.hass), kind, code).async_fetch()
+            except MartNotFound:
+                errors["mart_code"] = "mart_not_found"
+            except MartConnectionError:
+                errors["base"] = "cannot_connect"
+            except MartError as e:
+                _LOGGER.warning("Mart holiday validation error (%s/%s): %s", kind, code, e)
+                errors["base"] = "cannot_connect"
+            if not errors and data is not None:
+                name = (user_input.get("name") or "").strip()
+                if not name:
+                    name = (f"코스트코 {COSTCO_STORES[code][1]}"
+                            if kind == KIND_COSTCO else (data.name or code))
+                label = store_label(kind, name)
+                return self.async_create_entry(
+                    title=f"대형마트 휴무일 - {label}",
+                    data={CONF_ENTRY_TYPE: ENTRY_MART_HOLIDAY, "mart_kind": kind,
+                          "mart_code": code, "name": name})
+        if kind == KIND_COSTCO:
+            code_field = SelectSelector(SelectSelectorConfig(
+                options=[SelectOptionDict(value=c, label=f"{c} · {v[1]}")
+                         for c, v in COSTCO_STORES.items()],
+                mode=SelectSelectorMode.DROPDOWN))
+        else:
+            code_field = TextSelector()
+        schema = vol.Schema({
+            vol.Required("mart_code"): code_field,
+            vol.Optional("name"): TextSelector(),
+        })
+        return self.async_show_form(
+            step_id="mart_holiday_store",
+            data_schema=self.add_suggested_values_to_schema(schema, user_input or {}),
+            errors=errors,
+            description_placeholders={"mart": MART_KIND.get(kind, kind)})
 
         # ══════════ Options Flow =════════
 

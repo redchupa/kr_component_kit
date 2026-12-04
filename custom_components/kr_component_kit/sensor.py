@@ -125,5 +125,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry,
                 tuple(partial(KoreaBusArrivalSensor, index=i) for i in range(2)),
             )
 
+    elif etype == ENTRY_MART_HOLIDAY:
+        from .mart_holiday.sensor import MartHolidaySensor
+        entities = [MartHolidaySensor(store["coordinator"], entry.data.get("name", ""))]
+
     if entities:
         async_add_entities(entities)

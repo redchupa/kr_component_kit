@@ -32,6 +32,7 @@
 | **대중교통** | 생활 | 부분 | 지하철: 서울 키 / 버스: 키 불필요 (카카오맵) |
 | **서울버스 (공식 API)** | 생활 | data.go.kr | ARS-ID 단위 도착정보 + 옵션에서 정류장 추가/제거 |
 | **한국 버스 (전국)** | 생활 | 불필요 | 카카오맵 모바일 — 정류장 **이름 검색** UI, 전국 |
+| **대형마트 휴무일** | 생활 | 불필요 | 이마트·롯데마트·홈플러스·코스트코·GS더프레시 지점별 다음 휴무일 |
 
 ---
 
@@ -191,6 +192,20 @@ curl -s https://api.ipify.org
 > NEIS도 공공데이터포털과 **별개 포털**입니다. 학교명은 HA 설정에서 자동 검색됩니다 (학교명만 입력하면 dropdown 표시).
 
 ---
+
+### 대형마트 휴무일 — 키 불필요, 지점 코드만
+
+**설정 → 기기 및 서비스 → 통합 추가 → KR Component Kit → 대형마트 휴무일** 에서 마트 종류를 고른 뒤 지점 코드를 입력합니다. 저장할 때 실제 사이트에서 조회해 코드가 맞는지 확인합니다.
+
+| 마트 | 지점 코드 |
+|---|---|
+| 이마트 | 점포 상세 페이지 주소의 `id` 값 (예: `1042`) |
+| 롯데마트 | 지점 검색 결과의 지점명 그대로 (예: `시흥점`) |
+| 홈플러스 | 매장 상세 페이지 주소의 `storId` 값 (예: `0592`) |
+| 코스트코 | 목록에서 선택 |
+| GS더프레시 | 매장 코드 (예: `13326`) |
+
+지점마다 항목 하나가 생기고, 엔티티 ID는 `sensor.mart_<종류>_<코드>` 로 고정됩니다 (예: 롯데마트 시흥점 → `sensor.mart_l_siheungjeom`). 예전 `mart_holiday` 통합을 쓰던 경우 기존 항목을 삭제한 뒤 같은 지점을 여기서 등록하면 같은 엔티티 ID를 이어받아 대시보드·자동화를 고칠 필요가 없습니다.
 
 ### 대중교통 / 서울버스 / 한국 버스 — 무엇을 고를까?
 
@@ -483,6 +498,7 @@ HA Companion App 으로 추적되는 본인 폰의 **device_tracker** 위치를 
 | 대중교통 | `<역/정류장> ... 도착` (TIMESTAMP — HA가 "N분 후"로 자동 표시) | — |
 | 서울버스 | **노선당**: 도착 sensor 2개 (`다음`/`다다음`, TIMESTAMP) + 저상버스 binary_sensor + 만차 binary_sensor. **정류장당**: 새로고침 버튼 + 업데이트 활성화 스위치 | `vehicle_no`, `current_stop`, `message`, `is_full`, `is_low_floor`, `bus_type` (일반/저상/굴절), `congestion` (여유/보통/혼잡), `passengers_aboard`, `remaining_seats`, `direction`, `status` |
 | 한국 버스 | **노선당**: 도착 sensor 2개. **정류장당**: 새로고침 버튼 + 업데이트 활성화 스위치 | `vehicle_number`, `current_stop`, `message`, `remain_seat`, `next_stop`, `first_time`/`last_time`/`intervals`, `bus_type`, `status` |
+| 대형마트 휴무일 | `휴무일` (DATE — 다음 휴무일, 폐점 시 unknown). entity_id `sensor.mart_<종류>_<코드>` 고정 | `holidays[]`, `holiday_1`…, `days_until`, `today_closed`, `store_closed`, `temporarily_closed`, `tel`, `address`, `bussiness_hours` (홈플러스는 `opertime`), `syncdate` |
 
 ---
 
@@ -675,6 +691,7 @@ HACS로 설치하셨다면 새 릴리즈 시 **HACS → 통합 → KR Component 
 | 환경/유틸 | 가스앱, 기상청 예보, 에어코리아 | 20~30분 |
 | 생활 | 아리수, 약국, 유가 | 1시간 |
 | 생활 | 학교 (급식·시간표) | 6시간 |
+| 생활 | 대형마트 휴무일 | 4시간 (자정에는 조회 없이 상태만 다시 계산) |
 
 > 약국 `open_now`(지금 영업중) 는 데이터 갱신과 별개로 **대시보드 렌더 시마다 실시간 재계산**.
 
@@ -748,13 +765,14 @@ HACS로 설치하셨다면 새 릴리즈 시 **HACS → 통합 → KR Component 
 
 ## 원작자
 
-본 통합의 **버스 모듈** 두 개는 다음 오픈소스 프로젝트들의 작업을 참고/계승해 만들어졌습니다. 각 원작자분들께 깊이 감사드립니다.
+본 통합의 **버스 모듈** 두 개와 **대형마트 휴무일 모듈**은 다음 오픈소스 프로젝트들의 작업을 참고/계승해 만들어졌습니다. 각 원작자분들께 깊이 감사드립니다.
 
 | 모듈 | 원작자 | 원본 |
 |---|---|---|
 | 한국 버스 (`korea_bus/`) | **luiseok** | <https://github.com/luiseok/ha-korea-bus-arrival> |
 | 서울버스 (`seoul_bus/`) 원조 | **miumida** | <https://github.com/miumida/seoul_bus> |
 | 서울버스 (`seoul_bus/`) 패턴 | **Murianwind** | <https://github.com/Murianwind/seoul_bus> |
+| 대형마트 휴무일 (`mart_holiday/`) | **miumida** | <https://github.com/miumida/mart_holiday> |
 
 ## 기여 / 라이선스
 

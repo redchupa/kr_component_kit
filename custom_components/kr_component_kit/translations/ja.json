@@ -19,7 +19,8 @@
           "kma_weather": "気象庁天気予報",
           "earthquake": "地震情報",
           "seoul_bus": "🚌 ソウル市バス (公式API)",
-          "korea_bus": "🚍 韓国バス (全国, カカオマップ)"
+          "korea_bus": "🚍 韓国バス (全国, カカオマップ)",
+          "mart_holiday": "大型スーパー休業日"
         }
       },
       "weather_warning": {
@@ -277,6 +278,21 @@
           "korea_bus_search": "停留所を追加",
           "korea_bus_done": "完了"
         }
+      },
+      "mart_holiday": {
+        "title": "大型スーパー休業日",
+        "description": "休業日を確認するスーパーを選んでください。",
+        "data": {
+          "mart_kind": "スーパーの種類"
+        }
+      },
+      "mart_holiday_store": {
+        "title": "{mart} 店舗入力",
+        "description": "店舗コードを入力してください。保存時に実際のサイトで照会して確認します。\n\n• イーマート: 店舗詳細ページURLの id 値 (例: 1042)\n• ロッテマート: 店舗検索結果の店舗名そのまま (例: 시흥점)\n• ホームプラス: 店舗詳細ページURLの storId 値 (例: 0592)\n• コストコ: リストから選択\n• GS THE FRESH: 店舗コード (例: 13326)\n\n表示名を空欄にするとサイトの店舗名を使用します。",
+        "data": {
+          "mart_code": "店舗コード",
+          "name": "表示名 (任意)"
+        }
       }
     },
     "error": {
@@ -288,7 +304,8 @@
       "no_schools_found": "該当する学校がありません。",
       "no_selection": "1つ以上選択してください。",
       "no_stops_found": "該当する停留所がありません。",
-      "no_stations_found": "測定所が見つかりません。"
+      "no_stations_found": "測定所が見つかりません。",
+      "mart_not_found": "店舗が見つかりません。店舗コードを確認してください。"
     },
     "abort": {
       "already_configured": "既に設定されています。",

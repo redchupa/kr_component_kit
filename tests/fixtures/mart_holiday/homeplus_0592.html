@@ -1,0 +1,5001 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="viewport-fit=cover,width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+<meta id="metaSnsTitle" property="og:title" content="마이홈플러스" />
+<meta id="metaSnsUrl" property="og:url" content="https://my.homeplus.co.kr" />
+<meta id="metaSnsDesc" property="og:description" content="마이홈플러스" />
+<meta id="metaSnsImage" property="og:image" content="http://mres.my.homeplus.co.kr/resources/img/mobile/common/invite.jpg" />
+<meta id="metaSnsImageSecure" property="og:image:secure_link" content="http://mres.my.homeplus.co.kr/resources/img/mobile/common/invite.jpg" />
+<meta id="metaSnsType" property="og:type" content="website" />
+<meta id="metaSnsImageWidth" property="og:image:width" content="800" />
+<meta id="metaSnsImageHeight" property="og:image:height" content="400" />
+<link rel="apple-touch-icon" href="http://mres.my.homeplus.co.kr/resources/img/mobile/common/invite.jpg" />
+<meta property="fb:app_id" content="202535533637496" />
+<meta name="google-site-verification" content="SSnzMXtHdXrlxC531c026myhc8YNX-GU-zCDIUyFocA" />
+    <meta name="naver-site-verification" content="85a83ff7c491f9a0ce3cef6b3ea4fd2bfe71fc7a"/>
+<title>매장안내 | 매장찾기 | 마이홈플러스</title><link rel="shortcut icon" href="/favicon.ico">
+<!-- <link rel="stylesheet" href="//mres.my.homeplus.co.kr/resources/css/mobile/main.css?20201123" /> -->
+<link rel="stylesheet" href="//mres.my.homeplus.co.kr/resources/css/mobile/reset.css?202612022204" />
+<link rel="stylesheet" href="//mres.my.homeplus.co.kr/resources/css/mobile/common.css?202612022204" />
+<link rel="stylesheet" href="//mres.my.homeplus.co.kr/resources/css/mobile/base.css?202612022204" />
+<link rel="stylesheet" href="//mres.my.homeplus.co.kr/resources/css/mobile/swiper.min.css?202612022204" />
+<link rel="stylesheet" href="//mres.my.homeplus.co.kr/resources/css/mobile/page.css?202612022204" />
+<link rel="stylesheet" href="//mres.my.homeplus.co.kr/resources/css/mobile/estamp.css?202612022204" />
+<link rel="stylesheet" href="//mres.my.homeplus.co.kr/resources/css/mobile/coupon_rg.css?202612022204" />
+<link rel="stylesheet" href="//mres.my.homeplus.co.kr/resources/css/mobile/game.css?202612022204" />
+<link rel="stylesheet" href="//mres.my.homeplus.co.kr/resources/css/mobile/share.css?202612022204"/>
+<link rel="stylesheet" href="//mres.my.homeplus.co.kr/resources/css/mobile/renewal_event.css?202612022204"/>
+<link rel="stylesheet" href="//mres.my.homeplus.co.kr/resources/css/mobile/login.css?202612022204"/>
+
+<link rel="stylesheet" href="//mres.my.homeplus.co.kr/resources/lib/jquery.ui/1.13.2/themes/base/jquery-ui.css">
+<link rel="stylesheet" href="//mres.my.homeplus.co.kr/resources/css/mobile/renewal_common.css?202612022204"/>
+<link rel="stylesheet" href="//mres.my.homeplus.co.kr/resources/css/mobile/contents.css?202612022204"/>
+<link rel="stylesheet" href="//mres.my.homeplus.co.kr/resources/css/mobile/renewal/projectadd.css?202612022204"/>
+
+<!-- GA script head tag에 추가 -->
+<script type="text/javascript">
+/*
+ * header에서 처리해야 하므로 공통 js 사용 불가
+ * 쿠키처리 부분 임의 개발
+ */
+
+//페이지뷰 값 설정
+var pageviewObj = new Object();
+	
+try {
+
+	//쿠키조회
+	var getCookie = function(name) {
+		var value = document.cookie.match('(^|;) ?' + name + '=([^;]*)(;|$)');
+		return value? value[2] : null;
+	};
+
+	//CID
+	pageviewObj.dimension1 = getCookie('_ga_cid');
+
+	//채널타입
+				pageviewObj.dimension30 = 'PC';
+
+	// 고객정보
+	var shaUserId;	// MCUST ID
+	var storeInfo;	// 관심점포
+	var loginType;	// 로그인타입
+	var loginYn;	// 로그인여부
+	var termYn;		// 마이홈플러스 약관 동의여부
+	var smsAgreeYn;	// SMS 수신 동의여부
+	var mktAgreeYn;	// APP 마케팅활용 동의여부  
+	var gaApshYn;	// (GA 전송)APP PUSH 알림 수신 동의여부
+	var gaAagrYn;	// (GA 전송)APP 혜택 광고 수신 동의여부				
+
+
+	pageviewObj.dimension2  = shaUserId;	// MCUST ID
+	pageviewObj.dimension14 = storeInfo;	// 관심점포
+	pageviewObj.dimension24 = loginType;	// 로그인타입
+	pageviewObj.dimension21 = loginYn;		// 로그인여부
+	pageviewObj.dimension40 = termYn;		// 마이홈플러스 약관 동의여부		
+	pageviewObj.dimension18 = smsAgreeYn;	// SMS 수신 동의여부
+	pageviewObj.dimension42 = mktAgreeYn;	// APP 마케팅활용 동의여부
+	pageviewObj.dimension39 = gaApshYn;		// APP PUSH 알림 수신 동의여부
+	pageviewObj.dimension41 = gaAagrYn;		// APP 혜택 광고 수신 동의여부 
+	pageviewObj.dimension43 = styAgrYn;		// 홈플스토리 이용약관 동의여부
+	
+} catch(e) {
+	pageviewObj.dimension18 = '오류[' + e.message + ']';
+} 
+
+dataLayer = [pageviewObj];
+
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-T7746P9');
+</script>
+
+
+<!-- TAS 스크립트 적용-->
+<script>
+
+//GA4 데이터 전송
+
+var shaUserId 	= '';		// MCUST ID
+var storeInfo 	= '';		// 관심점포
+var loginType 	= '';		// 로그인타입
+var loginYn 	= 'N';		// 로그인여부
+var termYn 		= '';		// 마이홈플러스 약관 동의여부
+var smsAgreeYn 	= '';		// SMS 수신 동의여부
+var mktAgreeYn 	= '';		// APP 마케팅활용 동의여부  
+var gaApshYn 	= '';		// (GA 전송)APP PUSH 알림 수신 동의여부
+var gaAagrYn 	= '';		// (GA 전송)APP 혜택 광고 수신 동의여부 
+
+var gender 		= '';		// 성별
+var userAge 	= '';		// 나이
+var ageGroup 	= '';		// 연령대
+var userGrd 	= '';		// 등급
+
+var clientId 	= 'GTM-W97HTG9';		// GA_ID 값
+var pageTitle 	= '매장 안내'; 		// 페이지명
+var loginLoute 	= 'MHC'; 				// 유입루트 MHC 고정
+var deviceId	= '';		// 채널 타입(PC / MWEB / APP)
+	
+
+//채널타입
+		deviceId = 'PC';
+</script>
+<script>
+ga_object = window.ga_object || [];
+ga_object = {
+    member:{
+        uid: shaUserId, 					// MCUST ID
+   		gender: gender,      				// 성별
+	    age: userAge,        				// 나이
+  		age_group: ageGroup, 				// 연령대
+  		grade: userGrd,        				// 등급
+		device: deviceId, 					// 채널 ex) PC / MWEB / APP        
+  		login_route: loginLoute,			// 유입채널 ex) front / MHC
+  		client_id: clientId, 				// GA_ID 값
+  		favstore_info: storeInfo, 			// 단골 매장
+  		sms_mkt_yn: smsAgreeYn, 			// sms 수신동의 여부
+  		login_status: loginYn, 				// 로그인 여부
+  		login_method: loginType,			// 로그인 타입
+  		push_yn: gaApshYn,					// APP PUSH 알림 수신 동의
+  		terms_conditions: termYn, 			// 마이홈플러스 약관동의
+  		app_benefits: gaAagrYn, 			// APP 혜택 광고 수신 동의 
+  		marketing_agreement: mktAgreeYn,	// APP 마케팅활용 동의
+	},
+	page:{ 
+        page_title: pageTitle,      // 페이지 명
+    } 
+	
+};
+</script>
+<script>
+//221013 GA4도입 추가
+<!-- Google Tag Manager -->
+(function(w,d,s,l,i){w[l]=w[l]||[];
+	w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});
+	var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+	j.async=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;
+	f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W97HTG9');
+<!-- End Google Tag Manager -->
+
+</script>
+<!-- Global site tag (gtag.js) -->
+<script>
+	//javascript_handler
+	function logEvent(name, params) {
+		  if (!name) {
+		    return;
+		  }
+
+		  if (window.AnalyticsWebInterface) {
+		    // Call Android interface
+		    window.AnalyticsWebInterface.logEvent(name, JSON.stringify(params));
+		  } else if (window.webkit
+		      && window.webkit.messageHandlers
+		      && window.webkit.messageHandlers.firebase) {
+		    // Call iOS interface
+		    var message = {
+		      command: 'logEvent',
+		      name: name,
+		      parameters: params
+		    };
+		    window.webkit.messageHandlers.firebase.postMessage(message);
+		  } else {
+		    // No Android or iOS interface found
+		    console.log("No native APIs found.");
+		  }
+		}
+
+		function setUserProperty(params) {
+		  if (!params) {
+		    return;
+		  }
+
+		  if (window.AnalyticsWebInterface) {
+		    // Call Android interface
+		    window.AnalyticsWebInterface.setUserProperty(JSON.stringify(params));
+		  } else if (window.webkit
+		      && window.webkit.messageHandlers
+		      && window.webkit.messageHandlers.firebase) {
+		    // Call iOS interface
+		    var message = {
+		      command: 'setUserProperty',
+		      name : 'aaa',
+		      parameters: params
+		   };
+		    window.webkit.messageHandlers.firebase.postMessage(message);
+		  } else {
+		    // No Android or iOS interface found
+		    console.log("No native APIs found.");
+		  }
+		}
+</script>
+<!-- GA script head tag에 추가 -->
+<script type="text/javascript"
+		src="//mres.my.homeplus.co.kr/resources/lib/jquery/2.2.4/dist/jquery.min.js"></script>
+<script type="text/javascript"
+		src="//mres.my.homeplus.co.kr/resources/lib/momentjs/2.10.3/min/moment.min.js"></script>
+<script type="text/javascript"
+		src="//mres.my.homeplus.co.kr/resources/lib/momentjs/2.10.3/locale/ko.js"></script>
+<script type="text/javascript"
+		src="//mres.my.homeplus.co.kr/resources/lib/parsleyjs/2.3.7/dist/parsley.min.js"></script>
+<script type="text/javascript"
+		src="//mres.my.homeplus.co.kr/resources/lib/base.js/base-1.1a.js"></script>
+<script type="text/javascript"
+		src="//mres.my.homeplus.co.kr/resources/js/mobile/ui.common.js?202612022204"></script>
+<script type="text/javascript"
+		src="//mres.my.homeplus.co.kr/resources/js/mobile/ui.iscroll.js?202612022204"></script>
+<script type="text/javascript"
+		src="//mres.my.homeplus.co.kr/resources/js/mobile/ui.scrollLock.js?202612022204"></script>
+<script type="text/javascript"
+		src="//mres.my.homeplus.co.kr/resources/js/mobile/ui.swiper.min.js?202612022204"></script>
+<script type="text/javascript"
+		src="//mres.my.homeplus.co.kr/resources/lib/cleave/cleave.min.1.1.6.js?202612022204"></script>
+<script type="text/javascript"
+		src="//mres.my.homeplus.co.kr/resources/lib/cleave/cleave-phone.i18n.js"></script>
+<script type="text/javascript"
+		src="//mres.my.homeplus.co.kr/resources/js/mobile/common.js?202612022204"></script>
+<script type="text/javascript"
+		src="//mres.my.homeplus.co.kr/resources/js/mobile/kakao.min.js?202612022204"></script>
+<script type="text/javascript"
+		src="//mres.my.homeplus.co.kr/resources/js/mobile/clipboard.min.js"></script>
+<script type="text/javascript"
+		src="//mres.my.homeplus.co.kr/resources/js/mobile/jquery.marquee.js"></script>
+<script type="text/javascript"
+		src="//mres.my.homeplus.co.kr/resources/js/mobile/jquery.visible.js"></script>
+
+<script type="text/javascript"
+		src="//mres.my.homeplus.co.kr/resources/js/mobile/renewal/ui.common.js?202612022204"></script>
+	<noscript>
+		<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T7746P9"
+				height="0" width="0" style="display: none; visibility: hidden"></iframe>
+	</noscript>
+
+
+
+<script type="text/javascript">
+
+	var overlay = $(".barcode_popup_overlay"), // dimmed background
+			chkBarcodePopup = function () {
+				if (overlay.is(":visible") && $(".barcode_popup").is(":visible") && $(".barcode_popup").height() > 0) { // barcode_popup 열림상태
+					overlay.removeClass("active").removeAttr("style");
+				} else if (overlay.is(":visible")) { // 기본
+					overlay.removeClass("active").removeAttr("style");
+					$.scrollLock(false);
+				}
+			}
+
+var isAppAccess = false;	// APP 접속 여부, default false
+var userId = '';			// 고객키
+var deviceId = null;		// APP device ID
+var osType = null;			// APP OS type
+	var userBirth = '';
+var cs_AdultYn = 'N';		//유저 성인여부 : cs_ common-script 전역변수
+	var isIPHONE = (navigator.userAgent.match('iPhone') != null || navigator.userAgent.match('iPod') != null);
+	var isIPAD = (navigator.userAgent.match('iPad') != null);
+	var isANDROID = (navigator.userAgent.match('Android') != null);
+var enableUsePushState = (navigator.userAgent.match('Android 4') == null);	// history.pushState 사용가능 여부
+	var goMschoolUrl = '';
+
+	// 로그인 페이지에서 넘어온 경우, 뒤로가기 처리
+	if (userId.length > 0 && document.referrer.indexOf('/login') > -1) {
+		history.pushState(null, document.title, location.href);
+		window.addEventListener('popstate', function(e) {
+			if (e.isTrusted) {
+				location.href = document.referrer;
+			}
+		});
+	}
+
+	//netfunnel project key
+
+	// Alert script -> App(Native) Function 호출
+	var fnAlertCallback = null;
+	this.old_alert = this.alert;
+	this.alert = function(msg, callback) {
+		old_alert(msg);
+		if (callback) eval(callback);
+	}
+
+	function cbAlert(res) {
+		eval(fnAlertCallback);
+	}
+	callAppFunc('103', 'cbGetPrefVer');
+	//앱버전 가져오기 - 임시
+	var g_appVer = '';
+	//앱버전 가져오기 - 임시
+
+	//뒤로가기
+	function navigateBack(){
+		if (isAppAccess){
+			location.href = "toApp://backpressed";
+		}else{
+			history.back();
+		}
+	}
+
+	//메시지함
+	function moveUrl(e){
+		// data-url 및 data-ga 속성 값 가져오기
+		var linkUrl = e.getAttribute('link-url');
+		var dataGa = e.getAttribute('data-ga');
+
+		if(dataGa) {
+			var gaSp 	 = dataGa.split('|');	// 이벤트 태깅 값 (ex: 메인|상단_배너|홈플퀴즈)
+			var category = isEmpty(gaSp[0]);	// 이벤트 카테고리
+			var action 	 = isEmpty(gaSp[1]);	// 이벤트 액션
+			var label 	 = isEmpty(gaSp[2]);	// 이벤트 라벨
+
+			GA_Event(category, action, label);  //GA 전송함수 호출 (common.js에 존재)
+		}
+		// url 이동
+		if(linkUrl){
+			location.href = linkUrl;
+		}
+	}
+
+	var g_appScheme = null;       //app-scheme-list.json 값을 가지고 있을 전역변수
+	var g_callBackWebUrl = ''; //앱투앱 앱실행에 실패하면 콜백함수에서 호출 할  WebUrl을 가지고 있을 전역변수
+
+	/* 온라인몰 자동로그인 이동을 위한 공통 폼 생성 */
+	var g_ghsFrmObj = $('<form>', {'id':'ghsMoveForm', 'action':'', 'method':'POST', 'target':'_blank'});
+	g_ghsFrmObj.append($('<input>', {'type':'hidden','name':'procSystem', 'value':'APP01'}));
+	g_ghsFrmObj.append($('<input>', {'type':'hidden','name':'autoLogin', 'value':'N'}));
+	g_ghsFrmObj.append($('<input>', {'type':'hidden','name':'rtnUrl', 'value':''}));
+
+	$(function(){
+
+		removeParam();
+		getAppScheme();// app 스키마  세팅
+
+		/* 온라인몰 자동로그인 이동을 위한 공통 폼 document 추가  */
+		$(document.body).append(g_ghsFrmObj);
+
+		// a link 클릭 필터링
+		$(document).on('click', 'button, a', function(e){
+			var dom = $(this);
+
+			/* data-ga 속성이 존재하면 GA 이벤트뷰 전송 */
+			try {
+				var dataGa = dom.attr('data-ga');
+				if(dataGa) {
+				var gaSp 	 = dataGa.split('|');	// 이벤트 태깅 값 (ex: 메인|상단_배너|홈플퀴즈)
+				var category = isEmpty(gaSp[0]);	// 이벤트 카테고리
+				var action 	 = isEmpty(gaSp[1]);	// 이벤트 액션
+				var label 	 = isEmpty(gaSp[2]);	// 이벤트 라벨
+
+					GA_Event(category, action, label);  //GA 전송함수 호출 (common.js에 존재)
+				}
+			} catch(e) {
+
+			}
+
+			/* 로그인 필요한 기능 인가? 20210108-jwkim*/
+			try {
+				var loginYn = dom.attr('login-yn');
+				if(loginYn) {
+
+					e.preventDefault();
+					if (confirm('로그인이 필요한 서비스입니다.\n로그인하시겠습니까?')) {
+						goLogin();
+					}
+					return false;
+				}
+			} catch(e) {
+			}
+
+			var href = dom.attr('href');
+			if(isEmpty(href) != "" &&
+					( href.indexOf('www.homeplus.co.kr') > -1
+					|| href.indexOf('m.homeplus.co.kr') > -1
+					|| href.indexOf('front.homeplus.co.kr') > -1
+					|| href.indexOf('mfront.homeplus.co.kr') > -1
+					|| href.indexOf('goo.gl/eKSN1g') > -1	/* 메인 온라인 띠배너 링크 */
+					|| href.indexOf('goo.gl/z2shkj') > -1	/* 하단 고정바 온라인 링크 */
+					|| href.indexOf('goo.gl/iET8Zt') > -1	/* 슬라이드 메뉴 온라인 링크 */
+					|| href.indexOf('goo.gl/jkxUct') > -1 )	/* 전단보기 온라인 링크 */
+			){
+				var now = new moment(new Date()).format('YYYYMMDDHHmm');
+			}
+
+			// data-msg 속성이 존재하면 confirm 레이어 출력
+			var msg = dom.attr('data-msg');
+			if(isEmpty(href) != ""){
+				if (msg) {
+					if (msg.indexOf('?') < 0) {
+						msg = Josa(msg, '로') + ' 이동하시겠습니까?';
+					}
+					$.confirm(msg, function(result) {
+						if (result) {
+							$('#popup_online_choice').hide();//온라인 선택 팝업 닫기
+							goMove(dom);
+						}
+					});
+					e.preventDefault();
+					return false;
+					// href 속성이 '#intr' 일 경우 카테고리 설정 팝업 실행
+				} else if (dom.attr('href') == '#intr') {
+					modalSeetOpen('seet_layer_club_setting');
+					e.preventDefault();
+					return false;
+					// href 속성이 'open_app' 일 경우 openAppURL 실행
+				} else if (dom.attr('href') == 'open_app') {
+					openAppURL(dom.attr('data-web-url'),dom.attr('data-aos-url'),dom.attr('data-ios-url'));
+					e.preventDefault();
+					return false;
+					// href 속성값이 javascript 가 아니고 앵커가 아닐 경우, goMove() 실행
+				} else if (dom.attr('href').indexOf('javascript') < 0 && dom.attr('href') != '#') {
+					goMove(dom);
+					e.preventDefault();
+					return false;
+				} else if (dom.attr('href') == '#') {
+					return false;
+				}
+			}
+		});
+	});
+
+	function clickGA(dataGa) {
+		try {
+			if(dataGa) {
+			var gaSp 	 = dataGa.split('|');	// 이벤트 태깅 값 (ex: 메인|상단_배너|홈플퀴즈)
+			var category = isEmpty(gaSp[0]);	// 이벤트 카테고리
+			var action 	 = isEmpty(gaSp[1]);	// 이벤트 액션
+			var label 	 = isEmpty(gaSp[2]);	// 이벤트 라벨
+
+				GA_Event(category, action, label);  //GA 전송함수 호출 (common.js에 존재)
+			}
+		} catch(e) {
+
+		}
+	}
+
+	// a link 처리
+	function goMove(dom) {
+		var href = dom.attr('href');
+		if (href.indexOf('mschool.homeplus.co.kr') > -1) {
+			window.open(href);
+		} else if( href.indexOf('front.homeplus.co.kr/mypage/coupon') > -1 ){
+			$.confirm('온라인 몰로 이동하시겠습니까?', function(result) {
+				if (result) {
+				}
+			});
+		} else if (href.indexOf('front.homeplus.co.kr') > -1
+				|| href.indexOf('mfront.homeplus.co.kr') > -1) {
+			$('#ghsMoveForm').attr('action', href);
+			$('#ghsMoveForm').submit();
+		} else {
+			if (dom.attr('target') == '_blank') {
+				var stk = '';
+
+
+				href = href.replace('[stk]', stk);
+				window.open(href);
+			} else {
+				location.href = href;
+			}
+		}
+	}
+
+	/* App 호출 Scheme JSON 로드, 전역변수 설정 */
+	function getAppScheme() {
+		$.ajax({
+			type : "post",
+			url: '/get_app_scheme_info',
+			async : true,
+			data : {
+				deviceId : deviceId,
+				osType : osType
+			},
+			success : function(result){
+				g_appScheme = JSON.parse(result);
+			}
+		});
+	}
+
+	/* 앱 스플래시 테스트 유저 여부 세팅 */
+	function setTestSplashYn() {
+		var result = 'N';
+
+		$.ajax({
+			type: 'post',
+			url: '/system/getTestSplashYn',
+			async: true,
+			success: function(data) {
+				console.log(data);
+				if (data) {
+					result = data.data;
+				}
+			},
+			complete: function() {
+				callAppFunc('101', null, 'pref_splashtest', result);
+			}
+		});
+	}
+
+	/* 고객 포인트 조회 */
+	function getCustomerPoint(){
+		$.ajax({
+			type : "post",
+			url: '/point/get_custom_point',
+			async : true,
+			success : function(data){
+				if (data.success) {
+					$('em[name=totRmngPtText]').text(numberWithCommas(data.data.otTotRmngPt));    //사이드메뉴 포인트노출
+					$('span[name=totRmngPtText]').text(numberWithCommas(data.data.otTotRmngPt));
+					$('section.main strong[name=totRmngPtText]').text(numberWithCommas(data.data.otTotRmngPt)+" P");
+					$('.header_cm .navset .point a').text(numberWithCommas(data.data.otTotRmngPt)+"P");
+					$('.navPrimary .point_set .wo.code').html(numberWithCommas(data.data.otTotRmngPt)+" Point");
+					//강제 업데이트
+					$('.app-update__point .point').html('<span>' + numberWithCommas(data.data.otTotAvblPt) + '</span> P');
+					//바코드
+					$('#barcode-point').html('<span>' + numberWithCommas(data.data.otTotAvblPt) + '</span> P');
+
+// 	    		$('#header_point_span').text(numberWithCommas(data.data.otTotRmngPt)+"P");//202012 리뉴얼
+					fontSizeChange('#personal_point_span', numberWithCommas(data.data.otTotAvblPt));
+
+
+				} else {
+					//location.reload();
+				}
+			}
+		}); // ajax
+	}
+
+	/* 고객 포인트 조회 */
+	function getHplmny(){
+		$.ajax({
+			type: 'POST',
+			url: '/hplmoney/is_join',
+			async: true,
+			success: function (data) {
+				if (data.data != null && "Y" === data.data.agrmAgrYn) {
+					$('.point_info_bx .hplmnyCommonMenuContainer').show();
+					$('.point_info_bx .hplmnyStartMenu').remove();
+					$.ajax({
+						type : "post",
+						url: '/hplmoney/get_hplmny',
+						async : true,
+						success : function(data){
+							if (data.success) {
+
+								$('.money.otTotRmngHmny').html(numberWithCommas(data.data.otTotRmngHmny));
+								$('.money.otVaniParngHmny').html(numberWithCommas(data.data.otVaniParngHmny));
+								$('em[name=hplmnyPtText]').text(numberWithCommas(data.data.otTotRmngHmny));
+								fontSizeChange('#personal_hpmny_span', numberWithCommas(data.data.otTotRmngHmny));
+
+								$('#mypage_personal_hpmny_span').html(numberWithCommas(data.data.otTotRmngHmny) + '<span class="unit"> M</span>');
+								$('#hpmny_personal_hpmny_span').html(numberWithCommas(data.data.otTotRmngHmny) + '<span class="unit"> M</span>');
+								$('#hplmny-point').html(numberWithCommas(data.data.otTotRmngHmny) + '<span class="unit"> M</span>');
+								//통합멤버십 MHCDEV-92 : 바코드 팝업 스타일 변경 및 기능 추가
+								//$('.ps_pointbox.hplmny_container .point').html('<span>' + numberWithCommas(data.data.otTotRmngHmny) + '</span> M');
+								$('.barcode_container').show();
+								$('.hplmony_start_container').hide();
+								$("#hplmny_barcode_li").html("<strong>홈플머니</strong><span id='hplmny-point'><span>" + numberWithCommas(data.data.otTotRmngHmny) + "</span> M</span>");
+
+							} else {
+								//location.reload();
+							}
+						}
+					}); // ajax
+				} else if(data != null && !data.success) {
+				} else {
+					$('.ps_pointbox.hplmny_container .barcode_container').hide();
+					$('.ps_pointbox.hplmny_container .hplmony_start_container').show();
+					$('.point_info_bx .hplmnyCommonMenuContainer').remove();
+					$('.point_info_bx .hplmnyStartMenu').show();
+					$('#hplmny-point').html('<span>시작하기</span> ');
+
+					//[MHCDEV-654] 메인개편
+					$('#mainHplmoneyLink').attr('href', '/hplmoney-start');
+					$('#personal_hpmny_span').hide();
+					$('#mainHplmoneyStart').show();
+				}
+			}
+		})
+	}
+
+	/* 보유쿠폰 수량 세팅 */
+	function setCustomerCounponCount() {
+		$.ajax({
+			type : "post",
+			url: '/coupon/mypageCouponCount',
+			async : true,
+			success : function(result){
+				if (result.success) {
+					fontSizeChange('#personal_coupon_span', result.data);
+				}
+			}
+		}); // ajax
+	}
+	function fontSizeChange(el, numText) {
+		var elTarget = document.querySelector(el);
+		if (!elTarget || !numText) return;
+		if (numText.length > 8) {
+			elTarget.classList.add('s-txt');
+		}
+		elTarget.innerText = numText;
+	}
+	/* 개인화 메시지 조회 */
+	function getPersonalizeMessage() {
+		$.ajax({
+			type : "post",
+			url: '/get_personalize_message',
+			async : true,
+			success : function(data){
+				$('.personalizeMessage').html(data.data);
+			},
+			error : function() {}
+		});
+	}
+
+
+
+	/* app-scheme-list.json 설정 된 이름으로 AppToApp 실행 */
+	function openAppToAppByName(name){
+		var webUrl = eval('g_appScheme.' + name.toLowerCase() + '.web');
+		var iosUrl = eval('g_appScheme.' + name.toLowerCase() + '.ios.run');
+		var aosUrl = eval('g_appScheme.' + name.toLowerCase() + '.android.run');
+
+		openAppURL(webUrl,aosUrl,iosUrl);
+	}
+
+	/*
+    * 앱투앱 실행
+     */
+	function openAppURLToNetFunnel(_web,_aos,_ios,_msg) {
+	g_callBackWebUrl = _web;	//앱 실행 실패시 연결 할  WebUrl 세팅
+
+		//메세지 세팅
+		var msg = '';
+		if (_msg != undefined) msg = _msg;
+
+		//홈플러스 더클럽
+		/* if (_aos.indexOf('homeplusclub://mhcapp') > -1 || _web.indexOf('http://club.homeplus.co.kr') > -1){
+           if (msg == '') msg = 'the Club으로 이동하시겠습니까?';
+        }
+        //GHS
+        else  */
+
+		if (_web.indexOf('www.homeplus.co.kr') > -1 || _web.indexOf('m.homeplus.co.kr') > -1
+				|| _web.indexOf('front.homeplus.co.kr') > -1 || _web.indexOf('mfront.homeplus.co.kr') > -1){
+			//GHS 이동가능 시간 체크
+			var now = new moment(new Date()).format('YYYYMMDDHHmm');
+			if (msg == '') msg = '온라인 몰로 이동하시겠습니까?';
+		}else {
+			if (msg == '') msg = '외부 브라우저로 이동하시겠습니까?';
+		}
+
+		//앱실행이 아니면,
+		if (!isAppAccess){
+			$.confirm(msg, function(result) {
+				if (result) {
+					var stk = encodeURIComponent('');
+					_web = _web.replace('[stk]', stk);
+					window.location.href = (_web);
+					return false;
+				}
+			});
+		} else {
+			//로그인 위해 stk 세팅
+			var stk = encodeURIComponent('');
+			var runUrl = '';
+
+			if (isIPHONE || isIPAD) {
+				runUrl = _ios;
+				stk = encodeURIComponent(stk);
+			} else {
+				runUrl = _aos;
+			}
+
+			runUrl = runUrl.replace('[stk]', stk);
+
+			if( runUrl.indexOf('www.homeplus.co.kr') > -1 || runUrl.indexOf('m.homeplus.co.kr') > -1
+					|| runUrl.indexOf('front.homeplus.co.kr') > -1 || runUrl.indexOf('mfront.homeplus.co.kr') > -1){
+				$.confirm(msg, function(result) {
+					if (result) {
+						$('#popup_online_choice').hide();//온라인 선택 팝업 닫기
+						callAppFunc('123', 'openAppURLCallBack', runUrl);
+					}
+				});
+
+			}else{
+				$.confirm(msg, function(result) {
+					if (result) {
+						$('#popup_online_choice').hide();//온라인 선택 팝업 닫기
+						callAppFunc('123', 'openAppURLCallBack', runUrl);
+					}
+				});
+			}
+		}
+	}
+	/*
+    * 앱투앱 실행
+     */
+	function openAppURL(_web,_aos,_ios,_msg) {
+		g_callBackWebUrl = _web;	//앱 실행 실패시 연결 할  WebUrl 세팅
+
+		//메세지 세팅
+		var msg = '';
+		if (_msg != undefined) msg = _msg;
+
+		//GHS
+		if(_web.indexOf('www.homeplus.co.kr') > -1 || _web.indexOf('m.homeplus.co.kr') > -1
+				|| _web.indexOf('front.homeplus.co.kr') > -1 || _web.indexOf('mfront.homeplus.co.kr') > -1
+				|| _web.indexOf('.homeplus.kr') > -1){
+			//GHS 이동가능 시간 체크
+			if(!msg) msg = '온라인 몰로 이동하시겠습니까?';
+		}
+
+		//앱실행이 아니면,
+		if (!isAppAccess){
+			$.confirm(msg, function(result) {
+				if (result) {
+					var stk = encodeURIComponent('');
+					_web = _web.replace('[stk]', stk);
+					window.open(_web);
+					return false;
+				}
+			});
+		} else {
+			//로그인 위해 stk 세팅
+			var stk = encodeURIComponent('');
+			var runUrl = '';
+
+			if (isIPHONE || isIPAD) {
+				runUrl = _ios;
+				stk = encodeURIComponent(stk);
+			} else {
+				runUrl = _aos;
+			}
+
+			runUrl = runUrl.replace('[stk]', stk);
+
+			$.confirm(msg, function(result) {
+				if (result) {
+					$('#popup_online_choice').hide();//온라인 선택 팝업 닫기
+					callAppFunc('123', 'openAppURLCallBack', runUrl);
+				}
+			});
+		}
+	}
+
+
+	//앱 실행 실패시 g_callBackWebUrl에 세팅된 URL로 오픈
+	function openAppURLCallBack(data) {
+		var rtnVal = JSON.parse(data).code;
+
+		if(rtnVal != '0') {
+			//로그인 위해 stk 세팅
+			var stk = encodeURIComponent('');
+			var runUrl =  g_callBackWebUrl;
+
+			runUrl = runUrl.replace('[stk]', stk);
+			callAppFunc('107', null, runUrl);
+		}
+	}
+
+	//사용자 이력 저장
+	function userHistory(code) {
+		// var paramData = {};
+		// paramData.webappViewCd = code;
+		// $.ajax({
+		//     type : "post",
+		//     data : paramData,
+		//     url: '/userHistory/insert',
+		//     success : function(data) {
+	//     	return false;
+	// 	},
+	// 	fail:function(data) {
+    //     	return false;
+		//     }
+		// }); // ajax
+	}
+
+	//상품권몰 외부 브라우저 연결
+	function goGift() {
+		// 상품권몰 URL
+		var href = 'https://homeplus.cashmarket.co.kr';
+
+		window.open().location = href;
+	}
+
+	function cbGoMschool() {
+		var url = goMschoolUrl;
+
+		var href = 'https://mschool.homeplus.co.kr/';
+		if(url != null && url != '' && url != '' ) {
+			console.log('==' + url);
+			if(url.indexOf('http') > -1 ) {
+				href = url;
+			}
+		}
+
+
+		window.open().location = href;
+	}
+
+	//문화센터 이동
+	function goMschool(url) {
+		if(!isAppAccess){
+			if(confirm('문화센터로 이동하시겠습니까?')){
+				goMschoolDetail(url);
+			}
+		}else{
+			goMschoolDetail(url);
+		}
+	}
+	function goMschoolDetail(url){
+		//액션 아이디 바꾸기
+		goMschoolUrl = url;
+		// 로그인이 되어있으면 통합회원 체크
+		cbGoMschool();
+
+	}
+
+	function goMschools(url) {
+//액션 아이디 바꾸기
+		goMschoolUrl = url;
+
+		// 로그인이 되어있으면 통합회원 체크
+		cbGoMschool();
+	}
+
+	// 오늘의 득템, 로컬 이벤트 이동
+	// eventId가 있을 경우 해당 eventId의 오늘의 득템 상세로 이동 - 2021.06.07 jsji
+	function goOpenTdEvent(eventId) {
+
+		if (confirm('로그인이 필요한 기능입니다.\n로그인 하시겠습니까?')) {
+			goLogin();
+		}
+	}
+
+	// 룰렛 이벤트 이동
+	// 진행중인 룰렛 eventId를 조회 하여 진행중일 경우 룰렛 이벤트 페이지로, 준비중일 경우 준비중 페이지로 이동 - 2021.06.07 jsji
+	function goOpenRoulEvent() {
+		var paramData = {};
+		if (confirm('로그인이 필요한 기능입니다.\n로그인 하시겠습니까?')) {
+			goLogin();
+		}
+	}
+
+	function cs_goBuzzvil() {
+		// title, custId(암호화), gender(M,W), birthYear(YYYY)
+
+		var paramData = {};
+		paramData.mcustId = userId;
+
+		if( confirm('앱에서만 확인 가능한 메뉴입니다.\n마이홈플러스 앱을 설치하시겠습니까?') ) {
+			cs_goAppStore();
+		}
+	}
+
+	function cs_goFunpDetail(funcNo){
+		if (confirm('게임 참여를 위해 로그인 하시겠습니까?')) {
+			goLogin();
+		}
+	}
+
+	function cbGetPrefVer(res) {
+		g_appVer = JSON.parse(res).data.appVer;
+	}
+
+	function getAosInterface(){
+		if(isAppAccess){
+			return window.WebInterface;
+		}
+		return null;
+	}
+	function getIosInterface(appFunction,appParams){
+		if(isAppAccess){
+			var paramObj = {};
+			paramObj.command = appFunction;
+			paramObj.parameters = appParams;
+			return window.webkit.messageHandlers.WebInterface.postMessage(JSON.stringify(paramObj));
+		}
+		return null;
+	}
+
+	function getMobileOsType(){
+		var userAgent = navigator.userAgent;
+		return /iPhone|iPad|iPod/i.test(userAgent)?"IOS":"AOS";
+	}
+
+	function goMain(){
+		//App Login
+		if (isAppAccess){
+			//App Login
+			location.href = "toApp://gomain";
+			return false;
+		}else{
+			//Web Page 이동
+			location.href = "/";
+		}
+	}
+
+	function go3keyLogin() {
+        var query = '';
+        if (location.search.indexOf('stk=') < 0) {
+            query = location.search;
+        }
+        //Login After Url 존재하는 경우
+        location.href = '/login?reUrl=' + encodeURIComponent(location.pathname + query);
+    }
+
+    // 공통 동기 POST 유틸
+    function syncPost(url, data) {
+        var response = null;
+        $.ajax({
+            type: 'post',
+            url: url,
+            data: data,
+            async: false,
+            success: function (res) {
+                response = res;
+            },
+            error: function (xhr, status, err) {
+                if (window.console && console.error) {
+                    console.error('syncPost error:', url, status, err);
+                }
+            }
+        });
+        return response;
+    }
+
+    // iOS 버전 정보 조회
+    function getIOSVersionInfo(params) {
+        return syncPost('/system/getIOSVerInfo', params);
+    }
+
+    // 3Key 표시 여부 조회
+    function getThreeKeyFlag(params) {
+        var result = syncPost('/system/getShowThreeLogin', params);
+        if (result && result.success) {
+            return result.data.threeKeyLogin;
+        }
+        return null;
+    }
+
+    // 3Key 여부에 따른 라우팅
+    function routeByThreeKeyFlag(threeKeyFlag) {
+        if (threeKeyFlag === 'Y') {
+            go3keyLogin();
+        } else if (threeKeyFlag === 'N') {
+            goSsoLogin();
+        }
+    }
+
+    // User-Agent 파싱
+    function parseAgentFlags(ua) {
+        var isIOS = /iPhone|iPad|iPod/i.test(ua);
+        var isMHCApp = ua.indexOf('MHC') !== -1;
+        return {isIOS: isIOS, isMHCApp: isMHCApp};
+    }
+
+    function goLogin() {
+
+        //App Login
+        if (isAppAccess) {
+            //App Login
+            location.href = "toApp://openlogin";
+            return false;
+        }
+
+        var requestParams = {osType: 'I'}; // IOS만 숨김처리
+        var userAgent = navigator.userAgent;
+        var flags = parseAgentFlags(userAgent);
+
+        var iosVersionInfo = getIOSVersionInfo(requestParams);
+        if (!(iosVersionInfo && iosVersionInfo.success)) {
+            // iOS 버전 정보 실패 시에도 기본 3Key 플래그 조회로 진행
+            var fallbackFlag = getThreeKeyFlag(requestParams);
+            routeByThreeKeyFlag(fallbackFlag);
+            return false;
+        }
+
+        try {
+            var iosHideFlag = iosVersionInfo.data.joinHideYn; // 숨김여부 (관리자 환경변수에 설정)
+
+            // iOS + MHC App + 숨김 처리인 경우
+            if (iosHideFlag === 'Y' && flags.isIOS && flags.isMHCApp) {
+                // iOS App Version check
+                var appVersion = getAppVersion(userAgent);
+                var targetVersion = iosVersionInfo.data.latestAppVer;
+
+                // app Update 필요한 경우 (기존 로직 유지)
+                if (appVersion && isHideByVersion(appVersion, targetVersion)) {
+                    go3keyLogin();
+                }
+
+                // 3key 로그인/SSO 분기
+                var flag = getThreeKeyFlag(requestParams);
+                routeByThreeKeyFlag(flag);
+                return false;
+            }
+
+            // 숨김처리 N 또는 조건 불충족 시 동일 처리
+            var defaultFlag = getThreeKeyFlag(requestParams);
+            routeByThreeKeyFlag(defaultFlag);
+        } catch (e) {
+            //console.error('goLogin error:', e);
+        }
+    }
+
+	//APP Version Check ( 현재버전 < 타겟 버전 = true )
+	function isHideByVersion(currentVersion, targetVersion) {
+		var versionParts = currentVersion.split('.').map(Number);
+		var targetVersionParts = targetVersion.split('.').map(Number);
+
+		for (var i = 0; i < Math.max(versionParts.length, targetVersionParts.length); i++) {
+			var versionPart = versionParts[i] || 0;
+			var targetVersionPart = targetVersionParts[i] || 0;
+
+			if (versionPart > targetVersionPart) {
+				return true;
+			} else if (versionPart < targetVersionPart) {
+				return false;
+			}
+		}
+		// equal
+		return false;
+	}
+
+	//App Version ( User Agent )
+	function getAppVersion(userAgent) {
+		var pattern = /\/(\d+\.\d+\.\d+)$/;
+		var match = userAgent.match(pattern);
+		if (match) {
+			return match[1];
+		} else {
+			return null;
+		}
+	}
+
+
+	function goSsoLogin(){
+
+        var url = window.location.pathname + window.location.search;
+
+		//Return URL
+		var returnURL = window.location.protocol + '//' + window.location.host + '/appLoginAfter?rtnUrl=' + encodeURIComponent(url);
+
+
+        var href = "https://sso.homeplus.co.kr/login";
+
+		var loginForm = $('<form>', {'id':'ssoLoginForm', 'action':'', 'method':'POST'});
+
+		loginForm.append($('<input>', {'type':'hidden','name': 'procSystem', 'value':'APP10'}));
+		loginForm.append($('<input>', {'type':'hidden','name': 'loginType', 'value':'threelogin'}));
+		loginForm.append($('<input>', {'type':'hidden','name': 'returnURL', 'value':'' +returnURL}));
+
+		// app 접속여부
+		if (isAppAccess){
+			loginForm.append($('<input>', {'type':'hidden','name': 'jointype', 'value': 'Mobile'}));
+		} else{
+			loginForm.append($('<input>', {'type':'hidden','name': 'jointype', 'value': 'PC'}));
+		}
+
+		$(document.body).append(loginForm);
+
+		$('#ssoLoginForm').attr('action', href);
+		$('#ssoLoginForm').submit();
+
+	}
+
+	function checkLogin(url){
+			if (confirm('로그인이 필요한 서비스입니다.\n로그인하시겠습니까?')) {
+				goLogin(url);
+			}
+	}
+
+
+
+	function goLogout(){
+		if (confirm('로그아웃 하시겠습니까?')) {
+			if (isAppAccess) {
+				location.href = "toApp://logout";
+			}else{
+                sendLoginLog(true, 0, 'logout');
+				location.href = '/system/authentication/logout';
+			}
+		}
+	}
+
+
+    //로그인 로그
+    function sendLoginLog(success, errorCode, loginType) {
+
+        //APP 성공 Case 제외
+        if (isAppAccess && success) {
+            return;
+        }
+
+        var domain = "https://mfront-api.my.homeplus.co.kr";
+        var path = "/front-api/app/common/system/login-log";
+
+        try {
+            $.ajax({
+                url: domain + path,
+                method: "POST",
+                contentType: "application/json; charset=UTF-8",
+                dataType: "json",
+                timeout: 3000,
+                data: JSON.stringify({
+                    isSuccess: success,
+                    errorCode: errorCode,
+                    loginType: loginType
+                }),
+                success : function(result) {}
+            });
+        } catch(e) {
+            // ignore
+        }
+    }
+
+
+	/*
+     * IOS 심사버전 회원가입 버튼 숨김처리
+     */
+	function hideJoinBtn() {
+		var isHide = false;
+		var paramData ={};
+		paramData.osType = 'I'; // IOS만 숨김처리
+
+		try {
+			$.ajax({
+				type : 'post',
+				data : paramData,
+				url: '/system/getIOSVerInfo',
+				async : false,
+				success : function(result) {
+					if(result.success) {
+						try {
+							var hideYn = result.data.joinHideYn;	// 숨김여부 (관리자 환경변수에 설정)
+							var agentFlag = navigator.userAgent;
+							var isIOS = agentFlag.match(/iPhone|iPad|iPod/i) == null ? false : true;
+
+							if(hideYn == 'Y' && isIOS && agentFlag.indexOf('MHC') != -1) {
+								//IOS App Version check
+								var appVersion = getAppVersion(agentFlag);
+								var targetVersion = result.data.latestAppVer;
+
+								if (isHideByVersion(appVersion, targetVersion)) {
+									isHide = true;
+								}
+							}
+						} catch(e) {
+
+						}
+					} // result.success
+				} // success
+			}); // ajax
+		} catch(e) {
+
+		}
+
+		return isHide;
+	}
+
+
+	function cs_DownloadCouponWithCouponCode(couponCode) {
+		if (confirm('쿠폰 다운로드를 위해 로그인 하시겠습니까?')) {
+			goLogin();
+		}
+	}
+
+
+	function cs_DownloadCouponWithMenuType(menuType) {
+		if (confirm('쿠폰 다운로드를 위해 로그인 하시겠습니까?')) {
+			goLogin();
+		}
+	}
+
+	//미성년자 여부 체크
+	function cs_CheckUnderAge(){
+		var result = 'N';
+		if (userId != '' && userBirth != '') {
+			var nowDate = new Date();
+			var nowYear = nowDate.getFullYear();
+			var nowMonth = (nowDate.getMonth() + 1);
+			var nowDay = nowDate.getDate();
+
+			var userYear = userBirth.substr(0, 4);
+			var userMonthDay = userBirth.substr(4, 4);
+
+			if (nowMonth < 10) nowMonth = '0' + nowMonth;
+			if (nowDay < 10) nowDay = '0' + nowDay;
+			var nowMonthDay = nowMonth + nowDay;
+			var age = nowMonthDay < userMonthDay ? nowYear - userYear - 1 : nowYear - userYear;
+
+			if (age > 18) result = 'Y';
+		}
+
+		return result;
+	}
+
+	//GHS 앱투앱 이동 전용
+	function cs_AppToAppGHS(link){
+		if (link == '' || link == null || link == undefined) return false;
+
+		var webUrl = '';
+		var aosUrl = '';
+		var iosUrl = '';
+
+		//자동 로그인 처리
+		webUrl = link;
+		aosUrl = g_appScheme.ghs_basic.android.run + link;
+
+		iosUrl = g_appScheme.ghs_basic.ios.run + encodeURIComponent(encodeURIComponent(link)); //ios는 인코딩 2번 해야 됨 (ghs가이드)
+
+		openAppURL(webUrl,aosUrl,iosUrl);
+	}
+
+	//GHS 앱투앱 이동 - 디지털전단
+	function cs_AppToAppGHSDigital(link) {
+		if (link == '' || link == null || link == undefined) return false;
+
+		var webUrl = '';
+		var aosUrl = '';
+		var iosUrl = '';
+
+		// Refit 대응 임시 코드  20210210
+		webUrl = link;
+		aosUrl = link.replace("item?","bridge?pageUrl=item&status=1&");
+		iosUrl = aosUrl;
+
+		//자동 로그인 처리
+// 	< # if CUST_INFO?exists && CUST_INFO.stk?exists && CUST_INFO.stk?? >
+// 		webUrl = g_appScheme.ghs_digital.web + encodeURIComponent(link);
+// 		aosUrl = g_appScheme.ghs_digital.android.run + encodeURIComponent(link);
+
+// 	< # else >
+// 		webUrl = link;
+// 		aosUrl = g_appScheme.ghs_digital.android.run + link;
+
+// 	< / #if >
+
+// 	iosUrl = g_appScheme.ghs_digital.ios.run + encodeURIComponent(encodeURIComponent(link)); //ios는 인코딩 2번 해야 됨 (ghs가이드)
+
+		openAppURL(webUrl,aosUrl,iosUrl);
+	}
+
+	//THE CLUB 앱투앱 이동 전용
+	function cs_AppToAppTHECLUB(link){
+		if (link == '' || link == null || link == undefined) return false;
+
+		var webUrl = '';
+		var aosUrl = '';
+		var iosUrl = '';
+
+		//자동 로그인 처리
+		webUrl = link;
+		iosUrl = g_appScheme.theclub.ios.run + "&target=" + link;
+		aosUrl = g_appScheme.theclub.android.run + "&target=" + link;
+		console.log(webUrl);
+		console.log(aosUrl);
+		console.log(iosUrl);
+		openAppURL(webUrl,aosUrl,iosUrl);
+	}
+
+	//각 앱스토어 이동 함수
+	function cs_goAppStore(){
+		var storeUrl = '';
+		var userAgent = navigator.userAgent;
+
+		if (userAgent.match(/android/i)) {
+			storeUrl = 'market://details?id=com.homeplus.myhomeplus';
+			window.open(storeUrl);
+			return false;
+		} else if (userAgent.match(/iPhone|iPad|iPod/)) {
+			storeUrl = '//itunes.apple.com/kr/app/id1297108925?mt=8';
+			window.open(storeUrl);
+			return false;
+		} else{
+			alert('모바일폰에서 이용 바랍니다.');
+		}
+	}
+	// 자동적용 쿠폰 리스트 추출
+	function setInitCouponData(couponList){
+		var resultList = "";
+		if(couponList == null) {
+			return resultList;
+		}
+		// 상품쿠폰 이외에 모두 제외처리
+		//사은 : G, 할인 : D, 포인트 : P, 제시형 : V && 사용대기 N
+		couponList.forEach(function(v){
+			if((v.couponAuto == "D" || v.couponAuto == "P") && v.isUseReadyYn != "Y"){
+				resultList += v.couponCode + ':' + v.couponAuto + ';';
+			}
+		});
+
+		return resultList;
+	}
+	// 쿠폰 적용 함수
+	function setApplyUserCoupon(userCouponList,callback){
+		var paramData ={};
+		paramData.userCouponList = userCouponList;
+		$.ajax({
+			type : "post",
+			data : paramData,
+			url : '/coupon/setApplyUserCouponList',
+			async : true,
+			success : function(){
+				if(typeof(callback) != "undefined" && callback != null){
+					callback();
+				}
+			},
+			error : function(){
+			}
+		}); // ajax
+	}
+
+	// 바코드 팝업 관련 함수
+	function openBarcodePopup(popupType) {
+		if (isAppAccess){
+			if(getMobileOsType() == "AOS"){
+				getAosInterface() ? getAosInterface().showBarcodeDialog('','') : '';
+			}else{
+				getIosInterface() ? getIosInterface("showBarcodeDialog",{"couponCode":"","couponAuto":""}) : '';
+			}
+		}else{
+			if (confirm('앱에서 로그인 후\n사용하실 수 있는 기능입니다.\n확인 버튼을 누르시면 앱스토어로 이동합니다.\n이동하시겠습니까?')) {
+				cs_goAppStore();
+			}
+		}
+	}
+
+	$(window).load(function(){
+
+		//공지 확인
+		$.ajax({
+			type : "post",
+			url: '/isNotice',
+			success : function(data){
+				if (data.success) {
+					//공지 노출
+					if(data.data){
+						location.href="/system/notice";
+					}
+				}
+			},
+			error : function(e) {
+				//
+			}
+		}); // ajax
+
+		// 장차법관련 개선
+		$('.btn_header_back').attr('role','button');
+		$('.btn_header_home').attr('role','button');
+		$('.seet_layer, .full_popup, .friend_popup').attr('tabindex', '-1').attr('aria-hidden', true).blur();
+		if($('div.seet_layer').hasClass('seet_active')) { // seet_layer로 포커스 이동
+
+			focusOut();
+			$('.seet_active').attr('tabindex','0').attr('aria-hidden', false).focus();
+			$('html, body').addClass('scroll_hidden'); // 팝업창 활성화시 스크롤 방지
+
+			$('.pop_close, .bg').click(function(){
+
+				$('html, body').removeClass('scroll_hidden'); // 팝업창 활성화시 스크롤 방지 해제
+				if(!$("div.seet_layer").hasClass("seet_active")) {
+					$(".seet_layer").blur().removeAttr("tabindex","-1").attr("aria-hidden", true);
+				} else {
+					$(".seet_layer").focus().attr("tabindex","0").attr("aria-hidden", false);
+				}
+
+				if($('div').hasClass('top_banner')){
+					if($('div.top_banner').hasClass('hidden')){
+						$('.top_banner').focus();
+						focusIn();
+					} else {
+						$('.top_banner').blur().attr('tabindex','-1').attr('aria-hidden', true);
+						$('.re_header').focus();
+						focusIn();
+					}
+				} else {
+					$('.re_header > a').focus();
+					focusIn();
+				}
+
+				if($('.snb_menu_cont').hasClass('active')){
+					$('.snb_menu_cont').attr('tabindex','0').attr('aria-hidden',false).focus();
+				} else {
+					$('.snb_menu_cont').attr('tabindex','-1').attr('aria-hidden',true).blur();
+				}
+
+			});
+
+			if(!$('div.top_banner').hasClass('hidden')){
+				$('.top_banner').attr('tabindex','-1').attr('aria-hidden', true).blur();
+			}
+
+		}
+
+		$('.pop_close').attr('role','button');
+
+		// 장차법관련 개선
+
+	});
+
+	function focusIn(){
+		$(".re_header, .re_content, .re_footer, .snb_menu_cont, .btm_fixed_floating, .floating_right").attr("tabindex","0").attr("aria-hidden", false);
+	}
+	function focusOut(){
+		$(".re_header, .re_content, .re_footer, .snb_menu_cont, .btm_fixed_floating, .floating_right").blur().attr("tabindex","-1").attr("aria-hidden", true);
+	}
+
+	/* 넷퍼넬적용 */
+	/* 쿠폰 */
+	function goCoupon(){
+    location.href = '/coupon';
+	}
+
+	/* 디지털전단 */
+	function goDigital(){
+		location.href = '/digital';
+	}
+
+	/* 마이페이지 */
+	function goMypage(){
+		location.href = '/mypage';
+	}
+
+	/* 영수증 */
+	function goPurchase(){
+		location.href = '/mypage/purchase';
+	}
+
+	/* vip라운지 */
+	function goViplounge(){
+		location.href = '/viplounge';
+	}
+
+	/* vip라운지 아코디언Y */
+	function goVipAccordion(){
+		location.href = '/viplounge?accordion=Y';
+	}
+
+	/* vip쿠폰 */
+	function goVipCoupon(){
+		location.href = '/vip/coupon';
+	}
+
+	/* 포인트 */
+	function goPoint(){
+		location.href = '/point';
+	}
+
+	/* 넷퍼넬적용끝 */
+
+	function cs_storeConfirm(){
+		if (confirm('앱에서만 확인 가능한 메뉴입니다.\n마이홈플러스 앱을 설치하시겠습니까?')) {
+			cs_goAppStore();
+		}
+	}
+
+	function goHplmny(extinctionYn) {
+		var url = 'hplmoney/history';
+
+		if(extinctionYn){
+			url='/hplmoney/extinction-history';
+		} else {
+			url='/hplmoney/history';
+		}
+
+		if (confirm('로그인이 필요한 서비스입니다.\n로그인하시겠습니까?')) {
+			goLogin(url);
+		}
+	}
+
+	/**
+	 * APP -> WEB interface
+	 * top 버튼 클릭시 해당 함수 호출
+	 */
+	function showHeaderByApp(){
+		var header = document.querySelector('.re_header');
+		header.classList.remove('src');
+	}
+
+	/**
+	 * APP -> WEB interface
+	 * background -> foreground 전환시 호출
+	 * @param backgroundTime
+	 */
+	function reloadPageByApp(backgroundTime){
+		var pathName = document.location.pathname;
+		if( pathName == "/coupon" ||
+			pathName == "/mypage" ||
+			pathName == "/hplmoney/history" ||
+			pathName == "/hplmoney/extinction-history" ||
+			pathName == "/point"
+		){
+			document.location.reload();
+		}
+	}
+
+	function removeParam(){
+		const url = new URL(window.location.href);
+		const params = new URLSearchParams(url.search);
+		if (params.has("stk")) {
+			// 'stk' 파라미터 제거
+			params.delete("stk");
+
+			// 변경된 검색 문자열을 다시 설정
+			url.search = params.toString();
+
+			// 주소창의 URL만 변경 (페이지 리로드 없음)
+			window.history.replaceState({}, "", url);
+		}
+	}
+
+    // 문자열 중에 포함된 모든 콤마(,) 제거
+    function removeComma(str) {
+        if (str == null) return '';
+        return String(str).replace(/,/g, '');
+    }
+
+
+    // 값이 없으면 NA로 치환
+    function replaceNullToNA(str){
+        if (str === null || str === undefined) {
+            return 'NA';
+        }
+        var rStr = String(str).trim();
+        return rStr === '' ? 'NA' : rStr;
+    }
+
+    // null, undefined, '' 등을 0으로 치환
+    function replaceNullToZero(value) {
+        if (value === null || value === undefined) {
+            return 0;
+        }
+
+        var str = String(value).trim();
+        if (str === '') {
+            return 0;
+        }
+
+        // 숫자로 변환 가능한 경우 숫자 반환, 아니면 0
+        return isNaN(Number(str)) ? 0 : Number(str);
+    }
+
+
+
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) ga4 tag-->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W97HTG9"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+	<div class="wrap web renewal">
+		<!-- 헤더 영역 -->
+		<header class="re_header ">
+			<div class="header_link-wrap">
+				<button onclick="navigateBack();" class="header_link-back" data-gtm-label="gtmValue" data-gtm-content="상단_뒤로가기">
+					<span class="blind">뒤로가기</span>
+				</button>
+				<a href="javascript:goMain();" class="header_link-home" data-gtm-label="gtmValue" data-gtm-content="상단_메인">
+					<span class="blind">메인페이지 이동</span>
+				</a>
+			</div>
+			<h1 class="header_tit">매장 안내</h1>
+			<div class="header_menu-wrap">
+				<button type="button" class="header_menu" data-gtm-label="gtmValue" data-gtm-content="상단_전체메뉴">
+					<span class="blind">전체메뉴 열기</span>
+				</button>
+			</div>
+		</header>
+		<!-- //헤더 영역 -->
+    
+    
+<script type="text/javascript" src="https://openapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=aw5vti6ged"></script>
+
+
+
+
+<section class="hp_section re_content">
+	<div class="hp_wrap">
+		<div class="hp_top">
+			<span class="tag-store">준비중</span>
+	<h2>
+	간석점
+	</h2>
+	<a href="#" onclick="GA_Event('매장 상세', '단골매장 설정하기 버튼 클릭', '');setFavStore();" class="btn_set_mystore">
+		<!-- dev : 단골매장이면 active 클래스 넣어주세요. -->
+		<i class="icon-my-store"></i>
+		<span>단골매장</span>
+		<!-- dev : blind 텍스트에 '점포명 + 단골매장으로 설정하기' 로 출력해주세요. -->
+		<span class="blind">가양점 단골 매장으로 설정하기</span>
+	</a>
+<button type="button" onclick="location.href='/leaflet/online?storId=592&initSlide=0&storDivCd=H';" class="n-btn--icon n-btn--icon-full icon-pdf" data-ga="매장 상세|전단PDF보기 버튼 클릭|_간석점"><span>종이 전단</span></button>
+</div>
+<div class="shop_mid">
+	<div class="shop_tab_bx">
+		<div class="shop_tab">
+			<ul class="tab_lst">
+				<li>
+					<a href="#" class="btn_tab shop_information_btn01">매장 정보</a>
+				</li>
+				<li>
+					<a href="#" class="btn_tab shop_information_btn02">층별 안내</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+	<!-- 매장정보 -->
+	<dl class="shop_detail_01">
+		<dt>운영시간</dt>
+		<dd>10:00~22:00 </dd>
+
+	<dt>휴무일</dt>
+	<dd id="dayOffHoliday">12/13(일), 12/27(일)</dd>
+
+<dt>고객센터</dt>
+<dd>
+	<a href="tel:032-870-8000" class="btn_tel" title="전화연결" data-gtm-label="gtmValue" data-gtm-content="고객센터 전화연결" data-ga="매장 상세|고객센터 버튼 클릭|_간석점">032-870-8000</a>
+</dd>
+
+
+	<!-- 하이퍼만 노출 -->
+		<dt>주차 정보</dt>
+		<dd>주차장 이용 : 유료</dd>
+	<!-- //하이퍼만 노출 -->
+
+<dt>주소</dt>
+<dd>인천광역시 남동구 경원대로 971<a href="javascript:getCustomerLocate()" id="naverLoadFind" class="btn_map-link" data-gtm-label="gtmValue" data-gtm-content="주소 길찾기" data-ga="매장 상세|길 찾기 버튼 클릭|_간석점" >길 찾기</a></dd>
+
+<dt>오시는 길</dt>
+<dd>
+	<section>
+		<div id="map" class="store_map_box"></div>
+		<a href="javascript:viewExpand('126.689', '37.47', '간석점');" class="zoomIn">지도 크게보기</a>
+	</section>
+</dd>
+<dt>자가용 이용 시</dt>
+<dd>
+	<p>석정삼거리 - 신원아침도시 맞은편 / 파밀리에 명품아파트 옆</p>
+</dd>
+
+<dt>지하철 이용 시</dt>
+<dd>
+	<p>간석역 2번 출구 도보 10분주안역 4번 출구 도보 20분'</p>
+</dd>
+<dt>버스 이용 시</dt>
+<dd id="publicTransit"></dd>
+</dl>
+<!-- //매장정보 -->
+<!-- 층별안내 -->
+<dl class="shop_detail_02">
+	<dt class="more">
+	<dl>
+		<dt>2F</dt>
+	<dd>
+		<div>
+			<p>주차장, 편의시설</p>
+			<p>전문식당가/뷰티존/키즈존/패스트푸드/병원/주얼리</p>
+		</div>
+	</dd>
+</dl>
+</dt>
+<dd class="hp_call_num">
+	<div>
+		<h4>도그플러스(퇴점)</h4>
+		<div>
+			<a href="tel:032-862-0975" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_도그플러스(퇴점)">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>메리디움</h4>
+		<div>
+			<a href="tel:032-875-0722" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_메리디움">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>온누리약국</h4>
+		<div>
+			<a href="tel:032-868-6682" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_온누리약국">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>홈돌이로또</h4>
+		<div>
+			<a href="tel:032-876-8081" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_홈돌이로또">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>OPI네일(영업중단)</h4>
+		<div>
+			<a href="tel:070-7012-9333" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_OPI네일(영업중단)">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>플러스치과(퇴점)</h4>
+		<div>
+			<a href="tel:032-876-2900" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_플러스치과(퇴점)">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>서울피부과(퇴점)</h4>
+		<div>
+			<a href="tel:032-874-0983" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_서울피부과(퇴점)">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>배스킨라빈스</h4>
+		<div>
+			<a href="tel:032-876-7894" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_배스킨라빈스">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>KFC</h4>
+		<div>
+			<a href="tel:032-875-0795" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_KFC">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>던킨도너츠</h4>
+		<div>
+			<a href="tel:032-868-8977" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_던킨도너츠">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>다이소</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>세탁을위한사람들</h4>
+		<div>
+			<a href="tel:032-876-4637" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_세탁을위한사람들">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>GS오토오아시스</h4>
+		<div>
+			<a href="tel:032-870-8050" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_GS오토오아시스">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>불스원</h4>
+		<div>
+			<a href="tel:032-872-2475" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_불스원">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>에프씨엔에드(수선)</h4>
+		<div>
+			<a href="tel:032-876-3683" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_에프씨엔에드(수선)">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>스위스</h4>
+		<div>
+			<a href="tel:032-874-0721" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_스위스">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>앤티앤스</h4>
+		<div>
+			<a href="tel:032-323-1018" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_앤티앤스">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>알로뷰안경</h4>
+		<div>
+			<a href="tel:070-4148-7942" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_알로뷰안경">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>두끼 </h4>
+		<div>
+			<a href="tel:032-875-2771" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_두끼 ">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>반포식스</h4>
+		<div>
+			<a href="tel:032-875-6609" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_반포식스">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>콩순이키즈카페</h4>
+		<div>
+			<a href="tel:032-875-1231" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_콩순이키즈카페">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>아르페지오</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>좋은숨</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>제주스브런치</h4>
+		<div>
+			<a href="tel:032-875-8884" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_제주스브런치">전화하기</a>
+	</div>
+	</div>
+</dd>
+	<dt class="more">
+	<dl>
+		<dt>1F</dt>
+	<dd>
+		<div>
+			<p>매장, 스포츠, 푸드코트</p>
+			<p>의류/잡화/아웃도어/스포츠/캐쥬얼/보험/여행/민팃</p>
+		</div>
+	</dd>
+</dl>
+</dt>
+<dd class="hp_call_num">
+	<div>
+		<h4>지센</h4>
+		<div>
+			<a href="tel:032-000-0000" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_지센">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>세리아</h4>
+		<div>
+			<a href="tel:032-868-8001" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_세리아">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>밀스튜디오</h4>
+		<div>
+			<a href="tel:032-866-5355" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_밀스튜디오">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>미센스</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>폴햄</h4>
+		<div>
+			<a href="tel:032-876-8545" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_폴햄">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>뱅뱅</h4>
+		<div>
+			<a href="tel:032-875-2326" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_뱅뱅">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>루이까스텔</h4>
+		<div>
+			<a href="tel:032-876-7570" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_루이까스텔">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>오스틴리드(파크랜드)</h4>
+		<div>
+			<a href="tel:032-866-2469" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_오스틴리드(파크랜드)">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>레드페이스</h4>
+		<div>
+			<a href="tel:032-862-0702" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_레드페이스">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>올리브영(7/21일 퇴점)</h4>
+		<div>
+			<a href="tel:032-876-9612" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_올리브영(7/21일 퇴점)">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>에스마켓</h4>
+		<div>
+			<a href="tel:010-7725-6730" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_에스마켓">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>카츠남바5</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>카마타케제면소</h4>
+		<div>
+			<a href="tel:032-870-8091" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_카마타케제면소">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>해피랜드(퇴점)</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>아가방갤러리</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>에스핏</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>소이</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>에어워크(7/11일 퇴점)</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>더샘</h4>
+		<div>
+			<a href="tel:032-874-7083" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_더샘">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>제임스딘</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>에스콰이아</h4>
+		<div>
+			<a href="tel:032-875-6600" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_에스콰이아">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>휠라티바(퇴점)</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>이디야</h4>
+		<div>
+			<a href="tel:032-434-9955" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_이디야">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>에잇컨셉</h4>
+		<div>
+			<a href="tel:032-873-2391" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_에잇컨셉">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>엘칸토</h4>
+		<div>
+			<a href="tel:032-868-9184" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_엘칸토">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>스테파니</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>롯데리아</h4>
+		<div>
+			<a href="tel:032-861-1979" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_롯데리아">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>멜로디가든</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>써드케이</h4>
+		<div>
+			<a href="tel:032-873-3001" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_써드케이">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>프로월드컵/바로인</h4>
+		<div>
+			<a href="tel:032-868-5660" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_프로월드컵/바로인">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>그린조이</h4>
+		<div>
+			<a href="tel:032-872-3840" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_그린조이">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>탑텐</h4>
+		<div>
+			<a href="tel:032-867-4920" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_탑텐">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>인터크루</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>엔프라니</h4>
+		<div>
+			<a href="tel:032-213-3351" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_엔프라니">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>북촌손만두(퇴점)</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>육반면가</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>짬뽕GO(영업중단)</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>한옥마을전주비빔밥</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>황금순두부(영업중단)</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>모던하우스</h4>
+		<div>
+			<a href="tel:032-201-2280" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_모던하우스">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>SKT(퇴점)</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>올리비아하슬러(7/21일 퇴점)</h4>
+		<div>
+			<a href="tel:032-875-1570" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_올리비아하슬러(7/21일 퇴점)">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>무자크</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>모두투어</h4>
+		<div>
+			<a href="tel:032-582-9400" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_모두투어">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>제니스옴므(런던포그)</h4>
+		<div>
+			<a href="tel:032-875-2291" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_제니스옴므(런던포그)">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>행텐(퇴점)</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>오프리미츠</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>하나투어</h4>
+		<div>
+			<a href="tel:032-715-7979" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_하나투어">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>댑코리아</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>스튜디오 에이지</h4>
+		<div>
+			없음
+	</div>
+	</div>
+	<div>
+		<h4>유에이치 북</h4>
+		<div>
+			<a href="tel:032-000-0000" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_유에이치 북">전화하기</a>
+	</div>
+	</div>
+	<div>
+		<h4>달퐁</h4>
+		<div>
+			<a href="tel:032-000-0000" data-ga="매장 상세|층별안내 Tab_안내상세 전화 클릭|_간석점_달퐁">전화하기</a>
+	</div>
+	</div>
+</dd>
+</dl>
+<!-- //층별안내 -->
+</div>
+</div>
+
+<!-- 페이지 전체 팝업 -->
+<div class="full_popup jidoPopup">
+	<div class="popup_header">
+		<h1 class="tit">지도 크게보기</h1>
+		<a href="javascript:;" class="pop_close"><span class="blind">페이지 닫기</span></a>
+	</div><!-- re_header -->
+
+	<div class="re_content">
+		<div id="zoomJido" style="display:block;border:1px solid #ddd;"></div>
+	</div>
+</div><!-- wrap -->
+<!-- ///페이지 전체 팝업 -->
+
+<!-- 위치기반 서비스 이용약관 동의 팝업 -->
+<div id="modalLocationAgree" class="seet_layer btm-layer location-terms location-terms--agree">
+	<div class="btm-layer__inner">
+		<div class="btm-layer__cont">
+			<strong class="location-terms__tit cont-txt--tit">위치 기반 서비스 이용 약관 동의</strong>
+			<p class="location-terms__desc cont-txt--sub-tit">위치 정보의 보호 및 이용 등에 관한 법률에 따라 위치 기반 서비스 이용 약관 동의가 필요합니다. 동의하지 않을 경우 위치 기반 서비스 이용에 제약을 받을 수 있습니다.</p>
+			<ul class="blt-list blt-list--default">
+				<li><strong>위치 기반 서비스 </strong>매장찾기, 무료주차, 매장안내</li>
+			</ul>
+			<p class="cont-txt--caption01">※ 위치 기반 서비스 이용 약관에 동의하지 않아도 다른 메뉴 이용은 가능하며, <strong>설정 > 위치 기반 서비스 이용 약관 동의</strong> 탭에서 철회가 가능합니다.</p>
+			<button type="button" class="n-btn--arrow-s" data-event-btn="modalLocationOpen"><span>위치 기반 서비스 이용 약관 보기</span></button>
+		</div>
+		<div class="n-btn-wrap">
+			<!-- dev : resultPopControl.layerOpen() 함수 호출. 'disagree'/'agree'를 인자로 넘겨주세요. -->
+			<button type="button" class="n-btn--medium n-btn--full n-btn--black" data-event-btn="btnLBSDisagree"><span>동의 거부</span></button>
+			<button type="button" class="n-btn--medium n-btn--full n-btn--red" data-event-btn="btnLBSAgree" ><span>약관 동의</span></button>
+		</div>
+		<!-- dev : 7일간 보기 않기 기능 추가해주세요. 팝업 닫기 기능만 걸었습니다. -->
+		<button type="button" class="n-btn--underline" data-event-btn="btnNotShowForWeek"><span>7일 간 보지 않기</span></button>
+	</div>
+	<div class="bg none-close">&nbsp;</div>
+</div>
+
+<!-- 위치기반 서비스 이용약관 내용 팝업-->
+<div id="modalLocation" class="layer-popup location-terms">
+	<div class="layer-popup__inner">
+		<div class="layer-popup__header">
+			<h2>위치 기반 서비스 이용 약관</h2>
+		</div>
+		<div class="layer-popup__content pb">
+			<section class="location-terms__inner">
+				<div class="cla_tab_wrap">
+					<div class="cla_tab_container">
+						<div class="cla_tab_cont" id="clp_lbsTerms">
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+		<a href="javascript:;" class="pop_close"><span class="blind">팝업 닫기</span></a>
+	</div>
+	<div class="bg">&nbsp;</div>
+</div>
+<!-- 위치기반 서비스 이용약관 내용 팝업-->
+<!-- dev : resultPopControl.layerOpen('agree'/'disagree')함수 호출로 팝업 오픈 -->
+<div class="seet_layer btm-layer agree-result-modal">
+	<!-- dev : seet_layer에 data-result="agree"이면 하위요소들 중 data-result="disagree"요소는 가려집니다. -->
+	<div class="btm-layer__inner">
+		<div class="btm-layer__cont">
+			<strong class="cont-txt--tit">처리 결과 안내</strong>
+			<ul class="blt-list blt-list--default">
+				<li>전송자 : 마이홈플러스</li>
+								<li>처리일자 : 2026.12.04</li>
+				<li> 처리내용 <ul>
+						<li data-result="agree">- 위치 기반 서비스 이용 약관 동의 처리 완료</li>
+						<li data-result="disagree">- 위치 기반 서비스 이용 약관 미동의 처리 완료</li>
+					</ul>
+				</li>
+			</ul>
+			<div class="agree-result-info">
+				<p data-result="disagree">※ 미동의 시 위치 기반 서비스 이용이 불가합니다.</p>
+				<p>※ 위치 기반 서비스 이용에 대한 동의, 철회는 APP 내 설정 메뉴 또는 마이홈플러스콜센터(1800-9701)에서 변경 가능합니다.</p>
+			</div>
+			<div class="n-btn-wrap--maxi mt20">
+				<button type="button" class="n-btn n-btn--black" data-result="agree" data-event-btn="btnResultMsg"><span>확인했어요</span></button>
+				<button type="button" class="n-btn n-btn--black" data-result="disagree" data-event-btn="btnResultMsg"><span>확인했어요</span></button>
+			</div>
+		</div>
+	</div>
+	<div class="bg none-close">&nbsp;</div>
+</div>
+<!-- //처리 결과 팝업 -->
+
+
+
+<script type="text/javascript">
+	var modalLocation = modalAnimate(".agree-result-modal"); // 동의 결과 팝업 animation
+	var g_modalLocationAgree = modalAnimate("#modalLocationAgree");
+	var g_modalLocation = modalAnimate("#modalLocation");
+	var resultPopControl = resultPop();
+
+	function resultPop(prop) {
+		var resultPop = document.querySelector('.agree-result-modal');
+		var modalResult = modalAnimate(".agree-result-modal"); // 동의 결과 팝업 animatie
+		function open(prop) {
+			resultPop.dataset.result = prop;
+			g_modalLocationAgree.hide();
+			setTimeout(function() {
+				modalResult.show();
+			}, 200);
+		};
+
+		function close() {
+			modalResult.hide();
+		};
+		return {
+			layerOpen: open,
+			layerClose: close
+		};
+	}
+
+//common-lbs-popup
+//c.l.p
+	//이용약관 내용 가져오기 
+	$(function() {
+		var paramData = {};
+    	paramData.agrmDivCd = "0023";//위치기반 서비스 이용약관
+    	
+    	$.ajax({
+    	    type : 'post',  
+    	    url: '/setting/get_terms',  
+    	    async : true,
+    	    data : paramData,
+    	    success : function(data){
+    	    	if (data.success){
+    	    		$('#clp_lbsTerms').html(data.data.agrmCntt);
+					/** 스크롤 **/
+					var iscroll = new IScroll(".location-terms__inner", {
+						click: false,
+						scrollbars: true,
+						mouseWheel: true,
+						preventDefault: false,
+						bounce:false
+					});
+    	    	} 
+    		}
+    	});
+	});
+
+	$('[data-event-btn="modalLocationOpen"]').on("click", function(){
+		// 약관 영역 스크롤 후 닫고 다시 열 때 스크롤 탑 0으로 돌아가게 처리
+		const locationTerms = document.querySelector("#modalLocation .location-terms__inner");
+		locationTerms.scrollTop = 0; 
+		// 팝업 오픈
+		g_modalLocation.show();
+	});
+
+	var g_funcAfterAgree = null;//약관 동의 후 실행 할 함수 바인딩.
+	var g_funcAfterDiagree = null;//약관 미동의 후 실행 할 함수 바인딩.
+	
+	var $btnAgree = $("[data-event-btn='btnLBSAgree']");// 동의 버튼 
+	var $btnDisgree = $("[data-event-btn='btnLBSDisagree']"); // 동의 거부 버튼
+	var $btnNotShowForWeek = $("[data-event-btn='btnNotShowForWeek']"); // 7일간 보지 않기 버튼
+	var $btnResultMsg = $("[data-event-btn='btnResultMsg']"); // 확인했어요
+
+	var g_AgreeYn = false;	//동의 여부 
+	// 동의
+	$btnAgree.on("click", function(){
+		g_AgreeYn = true;
+		// 동의 처리
+		if(!fnLbsagrSet('Y')){
+			alert("위치기반 서비스 이용약관 동의가 정상적으로 처리되지 않았습니다.");
+			//동의 팝업 hide
+			g_modalLocationAgree.hide();
+		}
+		//동의 팝업 hide
+		g_modalLocationAgree.hide();
+		//처리 결과 안내 팝업 show
+		resultPopControl.layerOpen('agree');
+	});
+	// 동의 거부 
+	$btnDisgree.on("click", function(){
+		setCookieExpireWeek("LOC_AGR");
+		//동의 팝업 hide
+		g_modalLocationAgree.hide();
+		//처리 결과 안내 팝업 show
+		resultPopControl.layerOpen('disagree');
+	});
+	// 7일간 보지 않기
+	$btnNotShowForWeek.on("click",function(){
+		setCookieExpireWeek("LOC_AGR");
+		//동의 팝업 hide
+		g_modalLocationAgree.hide();
+		//미동의 후 callback 함수 실행
+		if (g_funcAfterDiagree != null){
+			g_funcAfterDiagree();
+		}
+	});
+
+	// 확인했어요
+	$btnResultMsg.on("click",function(){
+		if(g_AgreeYn) {
+			//동의 후 callback 함수 실행
+			if (g_funcAfterAgree != null){
+				g_funcAfterAgree();
+			}
+		} else {
+			//미동의 후 callback 함수 실행
+			if (g_funcAfterDiagree != null){
+				g_funcAfterDiagree();
+			}
+		}
+		resultPopControl.layerClose();
+	});
+
+	// 동의하기 변경
+	var fnLbsagrSet = function(lbsAgrYn) {
+	    var paramData ={};
+	    paramData.lbsAgrYn = lbsAgrYn;
+		var result = false;
+	    $.ajax({
+	        type : 'post',
+	        data : paramData,
+	        url: '/lbsagr/insertLbsAgrHistory',
+	        async : false,
+	        success : function(data) {
+	            if(data.success && data.data > 0) {
+					result = true;
+	            } else {
+					result = false;
+	            }
+	        },
+	        error:function(request, status, error){
+	            // alert("code:"+request.status+"\n"+"message:"+request.responseText+"\n"+"error:"+error);
+	        }
+	    });
+		g_modalLocationAgree.hide();
+		return result;
+	}
+	
+	//위치기반 서비스 이용약관 동의 팝업
+	var clp_lbsPopup = function (funcAfterAgree,funcAfterDisagree){
+		g_AgreeYn = false;
+		g_funcAfterAgree = funcAfterAgree;		//동의  후 실행 할 함수 바인딩.
+		g_funcAfterDiagree = funcAfterDisagree;	//미동의  후 실행 할 함수 바인딩.
+		$btnNotShowForWeek.hide();
+		g_modalLocationAgree.show();
+	}
+	//위치기반 서비스 이용약관 동의 팝업 쿠키 이용
+	var clp_lbsCookiePopup = function(funcAfterAgree,funcAfterDisagree){
+		g_AgreeYn = false;
+		g_funcAfterAgree = funcAfterAgree;		//동의  후 실행 할 함수 바인딩.
+		g_funcAfterDiagree = funcAfterDisagree;	//미동의  후 실행 할 함수 바인딩.
+
+		var weekVisible = getCookie('LOC_AGR');
+		// 쿠키 미존재 시 false
+		if(weekVisible == false){
+			$btnNotShowForWeek.show();
+			g_modalLocationAgree.show();
+		}else{
+			//미동의 후 callback 함수 실행
+			if (g_funcAfterDiagree != null){
+				g_funcAfterDiagree();
+			}
+		}
+	}
+
+
+		
+	//위치기반 서비스 이용약관 동의 여부 
+	var clp_isAgree = function (){
+		var result = false;
+		$.ajax({
+		    type : 'post',
+		    data : paramData,
+		    url: '/lbsagr/selectLbsAgrYnByCustId',
+		    async : false,
+		    success : function(data) {
+		    	if(data.success) {
+		    		if(data.data.lbsAgrYn == 'Y') {
+		    			result = true;
+		    		}
+		    	} else {
+		    	}
+			},
+			error:function(request, status, error){
+		    	// alert("code:"+request.status+"\n"+"message:"+request.responseText+"\n"+"error:"+error);
+			}
+		});
+		
+		return result;
+	}
+	var setCookieExpireWeek = function (name){
+		var expires = "";
+		var time = new Date();
+		time.setDate(time.getDate() + 6);
+		time.setHours(24,0,0,0);
+		expires = "; expires=" + time.toGMTString();
+		var value = "Y";
+
+		document.cookie = name + "=" + value + expires + "; path=/;domain=.my.homeplus.co.kr;";
+		//안드로이드 쿠키 동기화 처리
+		try {
+			if(getMobileOsType() == "AOS"){
+				getAosInterface() ? getAosInterface().cookieSync() : '';
+			}
+		}catch (e){
+		}
+	}
+</script>
+<!-- 2021-01-26 : 단골매장 스크립트 추가 시작 -->
+<script type="text/javascript">
+	var g_StoreNotiNo = '';
+	var naverMapMoveStoreObj = {
+		storeLatitude : '37.47',
+		storeLongitude : '126.689',
+		storeName : '간석점'
+	};
+
+	function cbGetLocate(res) {
+		var result = JSON.parse(res);
+		if (result.code == '0') {
+			var latitude = JSON.parse(res).data.latitude;
+			var longitude = JSON.parse(res).data.longitude;
+			goNaverMapPage(latitude, longitude);
+		}else{
+			goNaverMapPage();
+		}
+	}
+
+	function goNaverMapPage(latitude, longitude){
+
+		/* 길찾기 */
+		if(typeof latitude == "undefined" || latitude === "" || typeof longitude == "undefined" || longitude === ""){
+			location.href = 'http://m.map.naver.com/route.nhn?menu=route&sname=' + '' + '&sx='+''+'&sy='+''+'&ename='+ encodeURIComponent(naverMapMoveStoreObj.storeName) +'&ex='+naverMapMoveStoreObj.storeLongitude+'&ey='+naverMapMoveStoreObj.storeLatitude+'&pathType=0&showMap=true';
+		}else{
+			location.href = 'http://m.map.naver.com/route.nhn?menu=route&sname=' + encodeURIComponent('현재위치') + '&sx='+longitude+'&sy='+latitude+'&ename='+ encodeURIComponent(naverMapMoveStoreObj.storeName) +'&ex='+naverMapMoveStoreObj.storeLongitude+'&ey='+naverMapMoveStoreObj.storeLatitude+'&pathType=0&showMap=true';
+		}
+	}
+
+	function getCustomerLocate(){
+			/* 미로그인 -> 길 찾기 */
+			goNaverMapPage();
+	}
+
+	function moveAgreeNaverMap(){
+		navigator.geolocation.getCurrentPosition(
+				function(pos) {
+					var latitude = pos.coords.latitude;
+					var longitude = pos.coords.longitude;
+					goNaverMapPage(latitude, longitude);
+				},
+				function(failure) {
+					alert("현재의 위치 정보를 확인할 수 없습니다.","goNaverMapPage()");
+				}
+		);
+	}
+	function moveNoAgreeNaverMap(){
+		goNaverMapPage();
+	}
+
+	var storId = '592';
+	var userId = '';
+
+	$(document).ready(function(){
+		tabControl();
+		$("#zoomJido").height(window.innerHeight);
+		/* 초기화 */
+		init();
+
+		function init(){
+
+			/* 네이버지도 */
+			if('H' == 'H' || 'H' == 'S'){
+				jido('126.689', '37.47', '간석점','map');
+			}
+
+			/* 대중교통 */
+			if('H' == 'H'  || 'H' == 'S'){
+				if('신동아아파트 하차(도보 5분)|23번, 3-2번, 35번|주안역센트레빌아파트 하차(도보 5분)|510번|광명아파트 하차(도보 10분)|10번, 28-1번, 62번, 566번|홈플러스 하차(도보 5분) |23번, 3-2번, 35번|린나이코리아 하차(도보 10분) |306번, 307번||||||||||' != ''){
+					var html = '';
+					var storBusCntt = new Array();
+					var storBus = '신동아아파트 하차(도보 5분)|23번, 3-2번, 35번|주안역센트레빌아파트 하차(도보 5분)|510번|광명아파트 하차(도보 10분)|10번, 28-1번, 62번, 566번|홈플러스 하차(도보 5분) |23번, 3-2번, 35번|린나이코리아 하차(도보 10분) |306번, 307번||||||||||';
+					var storBusCntt = storBus.split('|');
+					var cntt1 = '';
+					var cntt2 = '';
+					$.each(storBusCntt, function (key) {
+						var cntt = storBusCntt[key];
+
+						if (cntt !='' && cntt != null){
+							if(key%2 == 0){
+								cntt1 = cntt;
+							}else{
+								cntt2 = '<p> - ' + cntt + ' : '+cntt1+'</p>';
+								html += cntt2;
+							}
+						}
+					});
+
+					$("#publicTransit").append(html);
+				}
+			}
+		}
+	});
+
+	function setFavStore(){
+		if(userId == ''){
+			if (confirm('로그인이 필요한 기능입니다.\n로그인 하시겠습니까?')) {
+				goLogin();
+			}
+			return false;
+		} else {
+			if (!confirm('\'간석점\'을 단골 매장으로 설정하시겠습니까?')) return;
+			var paramData ={};
+			paramData.favStorId = storId;
+			paramData.favStorNm = '간석점';
+			paramData.storCd = '0018';
+
+			$.ajax({
+				type : 'post',
+				data : paramData,
+				url: '/member/update_cust_info',
+				async : false,
+				success : function(result){
+					if (result.success){
+						changeFavorityStore();
+					} else {
+						alert(result.errMessage);
+					}
+				}
+			}); // ajax
+		}
+	}
+
+	function goToMain(){
+		try {
+			goMain();
+		} catch(e) {
+			goMain();
+		}
+	}
+
+	function changeFavorityStore(){
+		try {
+			location.href = location.href;
+		}catch (e){
+			goMain();
+		}
+	}
+
+	function replaceEmpty(value,result){
+		if(isEmpty(value) == ""){
+			return result;
+		}
+		return isEmpty(value);
+	}
+
+	function viewExpand(p, p1, p2) {
+		modalAnimate(".jidoPopup").show();
+		jido(p, p1, p2, 'zoomJido');
+	}
+
+	function jido(x, y, storKorNm, mapNm) {
+		// 좌표
+		var position = new naver.maps.LatLng(y, x);
+
+		// 지도 옵션
+		var mapOptions = {
+			center: position,
+			zoom: 13,
+			scaleControl: false,
+			logoControl: false,
+			mapDataControl: false,
+			zoomControl: false,
+			minZoom: 1
+		};
+
+		// 화면정의
+		var map = new naver.maps.Map(mapNm, mapOptions);
+		var marker = new naver.maps.Marker({position : position, map : map});
+	}
+
+
+	function changeFavstore(){
+		var userId = '';
+
+		if(userId == ''){
+			if (confirm('로그인이 필요한 기능입니다.\n로그인 하시겠습니까?')) {
+				goLogin();
+			}
+			e.preventDefault();
+			return false;
+		} else {
+			if (!confirm('단골 매장을 변경하시겠습니까?')) return;
+			location.href = '/store';
+		}
+	}
+
+	function tabControl() {
+		var tabLiAll = document.querySelectorAll(".tab_lst li a");
+		var tabContAll = document.querySelectorAll(".shop_mid dl");
+		// 초기 세팅
+		if (tabLiAll.length === 1) {
+			document.querySelector(".shop_tab_bx").style.display = "none";
+		}
+		tabLiAll[0].classList.add("on");
+		tabContAll[0].classList.add("on");
+		// 탭 클릭
+		tabLiAll.forEach(function(tabLi, idx) {
+			tabLi.addEventListener('click', function(e) {
+				e.preventDefault();
+				tabLiAll.forEach(function(list) {
+					list.classList.remove("on");
+				});
+				tabContAll.forEach(function(cont) {
+					cont.classList.remove("on");
+				});
+				tabLiAll[idx].classList.add("on");
+				tabContAll[idx].classList.add("on");
+			});
+		});
+	};
+
+	(function(){
+		$('.shop_information_btn01').click(function(){
+			$('.shop_information_btn02, .shop_detail_02').removeClass('on');
+			$('.shop_information_btn03, .shop_detail_03').removeClass('on');
+			$('.shop_information_btn04, .shop_detail_04').removeClass('on');
+			$('.shop_information_btn01, .shop_detail_01').addClass('on');
+			return false;
+		});
+
+		$('.shop_information_btn02').click(function(){
+			$('.shop_information_btn02, .shop_detail_02').addClass('on');
+			$('.shop_information_btn01, .shop_detail_01').removeClass('on');
+			$('.shop_information_btn03, .shop_detail_03').removeClass('on');
+			return false;
+		});
+
+		$('.shop_information_btn03').click(function(){
+			$('.shop_information_btn03, .shop_detail_03').addClass('on');
+			$('.shop_information_btn01, .shop_detail_01').removeClass('on');
+			$('.shop_information_btn02, .shop_detail_02').removeClass('on');
+			return false;
+		});
+
+		$('.shop_information_btn04').click(function(){
+			$('.shop_information_btn04, .shop_detail_04').addClass('on');
+			$('.shop_information_btn01, .shop_detail_01').removeClass('on');
+			return false;
+		});
+
+		$('.shop_information_btn01, .shop_detail_01').addClass('on');
+		$('.shop_information_btn02, .shop_detail_02').removeClass('on');
+		$('.shop_information_btn03, .shop_detail_03').removeClass('on');
+		$('.shop_information_btn04, .shop_detail_04').removeClass('on');
+
+		var shopTab = $(".shop_tab_bx");
+		var shopTabLi = shopTab.find(".shop_tab .tab_lst > li");
+		var shopTabLnk = shopTabLi.find(".btn_tab");
+		var shopTabLength = shopTabLi.length;
+		if(shopTabLength == 1){
+			shopTabLnk.css("text-align","left");
+			shopTabLnk.css("justify-content","left");
+			shopTabLnk.css("padding-left","16px");
+		}
+	})();
+
+	function setfloorPlans() { // 매장정보 > 층별 안내
+		$(".shop_detail_02 dt.more").click(function () {
+			if ($(this).hasClass("on")){
+				$(this).removeClass("on").next().slideUp();
+			} else {
+				$(".shop_detail_02 dt.more.on").next().slideUp();
+				$(this).siblings().removeClass("on");
+				$(this).addClass("on").next().slideDown();
+
+				GA_Event('매장 상세','층별안내 Tab_안내목록 클릭','_간석점_'+$(this).attr("data-flrNm"));
+			}
+		});
+	};
+</script>	
+<!-- 사이드 메뉴 -->
+<div class="snb_menu_cont ">
+
+	<div class="snb_top_info">
+		<a href="javascript:goMain();" class="ico_home close" data-gtm-label="gtmValue" data-gtm-content="상단_메인" role="button"><span class="blind">메인이동</span></a>
+		<ul class="snb_info_lst">
+			<!-- dev : 메시지, 설정하기 버튼은 app에서만 노출 -->
+			<li>
+				<button type="button" class="btn_snb_close">
+					<span class="blind">전체메뉴닫기</span>
+				</button>
+			</li>
+		</ul>
+	</div>
+
+	<div class="side_scr" id="sideMenuScrollDiv">
+		<div class="snb_my_info">
+			<!-- 비로그인시 -->
+			<div class="non-login">
+				<div class="content_head">
+					<div class="head_left">
+						<span class="content_title"><strong>로그인</strong> 하시고</span>
+						<span class="content_sub_title">다양한 쇼핑 혜택 정보 받아가세요.</span>
+					</div>
+				</div>
+				<div class="info_status_grid login_item">
+					<li class="grid_item">
+						<a href="javascript:goLogin();" class="grid_item_inner" data-ga="전체메뉴|로그인 클릭|로그인 하기" data-gtm-label="gtmValue" data-gtm-content="전체_로그인">
+							<div class="grid_item_icon"></div>
+							<div class="grid_item_text">
+								<strong class="item_title">로그인 하기</strong>
+							</div>
+						</a>
+					</li>
+				</div>
+			</div>
+			<!-- //비로그인시 -->
+		</div><!-- snb_info_inner -->
+
+		<div class="snb_lnk_lst">
+			<ul class="btn_lst_wrap" id="ul_total_quick_menu">
+			</ul>
+		</div><!-- snb_lnk_bx -->
+
+		<!-- 스팟베너 -->
+		<div class="index_lnk_banner" id="sidemenuSpotBanner">
+			<a href="javascript:;" class="banner_lnk" id="sidemenuSpotBannerLink" data-gtm-label="gtmValue" data-gtm-content="전체_스팟배너">
+				<img id="sidemenuSpotBannerImg" src="" alt="" style="display: none;"/>
+			</a>
+		</div>
+		<!-- //스팟베너 -->
+
+		<div class="snb_menu">
+			<ul class="snb_menu__inner">
+				<li>
+					<strong class="snb-tit">마이 홈플러스</strong>
+					<ul class="snb_menu__list">
+						<li><a href="javascript:checkLogin('/point');" class="point_link" data-ga="전체메뉴|나의 포인트 메뉴 클릭|포인트 적립/사용 이동하기">포인트 조회</a></li>
+						<li><a href="javascript:checkLogin('/mypage/card');" data-ga="전체메뉴|나의 멤버십카드 메뉴 클릭|멤버십카드 이동하기">나의 멤버십카드</a></li>
+							<li><a href="javascript:;" onclick="alert('앱에서만 사용하실 수 있는 기능입니다.')">포인트 선물하기</a></li>
+							<li><a href="javascript:;" onclick="alert('앱에서만 사용하실 수 있는 기능입니다.')">포인트 선물함</a></li>
+						<li><a href="javascript:checkLogin('/mypage/purchase')" data-ga="전체메뉴|나의 영수증 메뉴 클릭|영수증 이동하기">영수증 보기</a></li>
+						<li><a href="javascript:checkLogin('/mypage/point_rsv')" data-ga="전체메뉴|포인트 추후적립 메뉴 클릭|포인트 추후적립 이동하기">포인트 추후적립</a></li>
+						<li><a href="javascript:checkLogin('/mypage/point_auth')" data-ga="전체메뉴|포인트 사용 인증번호 설정 메뉴 클릭|포인트 사용 인증번호 설정 이동하기">사용인증번호 설정</a></li>
+						<li><a href="javascript:checkLogin('/mypage/myclub_list')" data-ga="전체메뉴|나의 관심클럽 메뉴 클릭|관심클럽 이동하기">가입한 클럽</a></li>
+							<li><a href="javascript:;" onclick="alert('앱에서만 사용하실 수 있는 기능입니다.')">스마트 상품권</a></li>
+					</ul>
+				</li>
+				<li>
+					<strong class="snb-tit">홈플머니</strong>
+					<ul class="snb_menu__list">
+						<li><a href="javascript:goHplmny(false);" data-ga="전체메뉴|홈플머니 조회 클릭|">홈플머니 조회</a></li>
+						<li><a href="javascript:goHplmny(true);" data-ga="전체메뉴|홈플머니 소멸예정 클릭|">홈플머니 소멸 예정</a></li>
+					</ul>
+				</li>
+				<li>
+					<strong class="snb-tit">이벤트 & 쿠폰</strong>
+					<!-- MHCDEV-257 : 홈플퀴즈 메뉴 삭제 -->
+					<ul class="snb_menu__list">
+						<li><a href="/event">행사안내</a></li>
+						<li><a href="javascript:checkLogin('/event/event_join_list');" data-ga="전체메뉴|참여이벤트 메뉴 클릭|참여이벤트 이동하기">참여이벤트</a></li>
+						<li><a href="javascript:checkLogin('/coupon');" data-ga="전체메뉴|나의 쿠폰 메뉴 클릭|쿠폰 이동하기">보유 쿠폰함</a></li>
+						<li><a href="javascript:checkLogin('/estamp')" data-ga="전체메뉴|모바일 스탬프 메뉴 클릭|모바일 스탬프 이동하기">모바일 스탬프</a></li>
+							<li><a href="javascript:;" onclick="alert('앱에서만 사용하실 수 있는 기능입니다.')">포인트+</a></li>
+					</ul>
+				</li>
+				<li>
+					<strong class="snb-tit">전단</strong>
+					<ul class="snb_menu__list">
+						<li><a href="/leaflet">종이 전단</a></li>
+						<li><a href="/digital" class="link">전단 상품</a></li>
+						<li><a href="javascript:checkLogin('/lft/shopping')">장보기 메모장</a></li>
+					</ul>
+				</li>
+				<li>
+					<strong class="snb-tit">매장 찾기</strong>
+					<ul class="snb_menu__list">
+						<li><a href="/store">마트/익스프레스</a></li>
+						<li><a href="/store/brand">입점 브랜드</a></li>
+					</ul>
+				</li>
+				<li>
+					<strong class="snb-tit">고객센터</strong>
+					<ul class="snb_menu__list">
+						<li><a href="/help/faq/list" data-ga="전체메뉴|자주 찾는 질문(FAQ) 메뉴 클릭|자주 찾는 질문(FAQ) 이동하기">자주 찾는 질문(FAQ)</a></li>
+						<li><a href="/help/notice/list" data-ga="전체메뉴|공지사항 메뉴 클릭|공지사항 이동하기">공지사항</a></li>
+                        <li><a href="javascript:checkLogin('/agreement/express')">익스프레스 이용동의</a></li>
+					</ul>
+				</li>
+				<li>
+					<strong class="snb-tit">패밀리 사이트 & SNS</strong>
+					<ul class="snb_menu__list">
+						<li><a href="https://corporate.homeplus.co.kr/" data-msg="공식 홈페이지" target="_blank" data-ga="전체메뉴|공식 홈페이지|공식 홈페이지 이동하기">공식 홈페이지</a></li>
+						<li><a href="https://www.facebook.com/homeplus365" data-msg="공식 페이스북" target="_blank" data-ga="전체메뉴|공식 페이스북|공식 페이스북 이동하기">공식 페이스북</a></li>
+							<li><a href="https://mfront.homeplus.co.kr/" data-msg="홈플러스 온라인몰" target="_blank" data-ga="전체메뉴|홈플러스 온라인몰|홈플러스 온라인몰 이동하기">홈플러스 온라인몰</a></li>
+						<li><a href="https://www.instagram.com/homeplus_life/" data-msg="공식 인스타그램" target="_blank" data-ga="전체메뉴|공식 인스타그램|공식 인스타그램 이동하기">공식 인스타그램</a></li>
+                        <!-- [HMP-1520] 문화센터 삭제 -->
+					</ul>
+				</li>
+			</ul><!-- acd_menu_lst -->
+		</div><!-- snb_menu -->
+	</div><!-- side_scr -->
+	
+	<div class="content_notice" id="sideMenuSlideNotice">
+		<strong class="blind">공지사항</strong>
+		<div class="swiper-container swiper-pointer-events" id="swiper-container-snb">
+			<div class="swiper-wrapper" id="sideMenuSlideNoticeSwiper">
+			</div>
+		</div>
+	</div>
+
+<!-- <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"> -->
+<!-- <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>  --> 
+<div class="seet_layer modal-loaded" id="minpriceInfoPopup" tabindex="0">
+            <div class="pop_seet_layer seet_layer_club_setting pfsavinglayer renewal_pricefloor renewal_hom">
+                <div class="pop_cont">
+                    <div class="pfsaving_top">
+                        최저가 보상제
+                    </div>
+                    <div class="pop_homelowscroll">
+                        <div class="pop_homelowscrollwrap"></div>                   
+                	</div>
+            	</div>
+                <a href="javascript:closeMinRewardPopup();" class="pop_close close_type01"><span class="blind">모달팝업 닫기</span></a>
+        	</div>
+            <div class="bg">&nbsp;</div>
+</div>
+        <script>
+		function goToHplmnyStart() {
+
+									if (confirm('로그인이 필요한 서비스입니다.\n로그인하시겠습니까?')) {
+						goLogin();
+					}
+					return false;
+				location.href='/hplmoney/history'
+		}
+		
+        var moveToReceiptAfterClose = false;
+        	function showMinpricePopup(param) {
+        		moveToReceiptAfterClose = param;
+        		$.ajax({
+				    type : "GET",
+				    url: '/mypage/getServiceInform',
+				    success : function(data){
+				    	if (data.success) {
+				    		var serviceInfo = data.data;
+							console.log(serviceInfo);
+							var box;
+							if (serviceInfo.prllxImgUseYn == 'Y') {
+								box = '<div class="low1st">' + 
+                                '<div class="suptt"><img src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral1_1.png" alt="물가안정" /></div>'+
+                                '<div class="tt"><img src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral1_2.png" alt="최저가보상제" /></div>' +
+                                '<div class="textdiv">' + 
+                                (serviceInfo.prllxImgPath1?
+                					'<img src="' +serviceInfo.prllxImgPath1 + '" alt="' + serviceInfo.prllxImgAlt1 + '"/>':
+                					'<img src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral1_3.png" />') + 
+                                '</div>' + 
+                                '<div class="texthow">' + 
+                                (serviceInfo.prllxImgPath2?
+                					'<img src="' + serviceInfo.prllxImgPath2 + '" alt="' + serviceInfo.prllxImgAlt2 + '"/>':
+                					'<img src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral1_4.png" />') + 
+                                '</div>' +
+                            '</div>' + 
+                            '<div class="homewrap">' + 
+                                '<div class="home2st">' + 
+                                    '<div class="low-palimg layerpl" ><img alt="이용동의 이미지" src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral2_1.png" /></div>' + 
+                                    '<div class="low-step s1 layerpl" ><img alt="스탭 1" src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral2_2.png" /></div>' + 
+                                    '<div class="low-tt t1 layerpl" ><img alt="홈플머니 이용 동의하기" src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral2_3.png" /></div>' +
+                                    '<div class="low-text tx1 layerpl" >' +
+                                    	(serviceInfo.prllxImgPath3?
+                						'<img src="' + serviceInfo.prllxImgPath3 + '" alt="' + serviceInfo.prllxImgAlt3 + '"/>':
+                						'<img src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral2_4.png" />') +
+                                    '</div>' + 
+                                '</div>' + 
+                                '<div class="home2st">' + 
+                                    '<div class="low-palimg layerpl" ><img alt="장바구니 이미지" src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral3_1.png" /></div>' + 
+                                    '<div class="low-step s2 layerpl" ><img alt="스탭 2" src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral3_2.png" /></div>' +
+                                    '<div class="low-tt t2 layerpl" ><img alt="최저가보상 대상상품 구매 및 마이 홈플러스 포인트 적립" src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral3_3.png" /></div>' + 
+                                    '<div class="low-text tx2 layerpl" >' + 
+                                    	(serviceInfo.prllxImgPath4?
+                						'<img src="' + serviceInfo.prllxImgPath4 + '" alt="' + serviceInfo.prllxImgAlt4 + '"/>':
+                						'<img src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral3_4.png" />') + 
+                                    '</div>' + 
+                                '</div>' + 
+                                '<div class="home2st">' + 
+                                    '<div class="low-palimg layerpl" ><img alt="최저가 이미지" src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral4_1.png" /></div>' + 
+                                    '<div class="low-step s3 layerpl" ><img alt="스탭 3" src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral4_2.png" /></div>' + 
+                                    '<div class="low-tt t3 layerpl" ><img alt="최저가 보상" src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral4_3.png" /></div>' + 
+                                    '<div class="low-text tx3 layerpl" >' + 
+                                    	(serviceInfo.prllxImgPath5?
+                    						'<img src="' + serviceInfo.prllxImgPath5 + '" alt="' + serviceInfo.prllxImgAlt5 + '"/>':
+                    						'<img src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral4_4.png" />') + 
+                                        '</div>' + 
+                                	'</div>' + 
+                                '<div class="home2st">' +
+                                    '<div class="low-palimg layerpl" ><img alt="적립내역 이미지" src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral5_1.png" /></div>' + 
+                                    '<div class="low-step s4 layerpl" ><img alt="스탭 4" src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral5_2.png" /></div>' + 
+                                    '<div class="low-tt t4 layerpl" ><img alt="적립 내역 확인" src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral5_3.png" /></div>' + 
+                                    '<div class="low-text tx4 layerpl" >' + 
+                                    	(serviceInfo.prllxImgPath6?
+                    						'<img src="' + serviceInfo.prllxImgPath6 + '" alt="' + serviceInfo.prllxImgAlt6 + '"/>':
+                    						'<img src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/low_paral5_4.png" />') + 
+                                        '</div>' + 
+                                	'</div>' + 
+                                '</div>' + 
+                            '</div>';
+							} else {
+								box = '<img src="' + serviceInfo.lwprcImgPath + '" alt="' + serviceInfo.lwprcImgAlt +'" style="width: 100%"/>'; 
+							}
+							
+							box += '<div class="lowbtn st2">'
+                            box +=  '<a href="javascript:location.href=\'/minprice/product-list\'" class="link1">최저가 보상 상품 보기</a>';
+                            box += '<a href="javascript:goToHplmnyStart()" class="link2">홈플머니 바로가기</a>';
+                            box += '</div>';
+                            box += '<div class="notice_info_toggle active" style="padding: 50px 16px 10px;">'
+                            box +=     '<a href="javascript:;" class="btn_notice">유의사항</a>'
+                            box +=     '<div class="slide_info_bx" style="display: none;">'
+                            box +=      '<div class="evt_notice_bx">'
+                            box +=     ('<div><img src="' + serviceInfo.noticeImgPath + '" alt="' + serviceInfo.noticeImgAlt + '" style="width: 100%;display: block;" /></div>')
+                            box +=    '</div>'
+                            box +=     '</div>'
+                            box +=     '<a href="javascript:location.href=\'/help/faq/list?referrer=lwprc\';" class="notice_link" style="margin-bottom: 80px;">고객센터 > 자주묻는질문</a>' 
+                            box +=     '</div>'   
+                            box +=     (serviceInfo.tdayStopvwYn == 'Y' && moveToReceiptAfterClose)?'<a href="javascript:#" class="btn_skip">오늘 그만 보기</a>':'';
+                                    <!-- notice_info_lst -->
+                                <!-- slide_info_bx -->
+                            $('#minpriceInfoPopup .pop_homelowscrollwrap').empty();
+							$('#minpriceInfoPopup .pop_homelowscrollwrap').append(box);
+							$('#minpriceInfoPopup').addClass('seet_active');
+							//$('#minpriceInfoPopup').show();
+							// 장차법 관련 개선
+							$('#minpriceInfoPopup').attr('tabindex','0').attr('aria-hidden',false).focus();
+
+							$("body").addClass("fixed");
+							$('.pop_homelowscroll').scrollTop(0, 0)
+							
+						    var $nm=$(".layerpl");
+						    var nl=$nm.length;
+						    $(".pop_homelowscroll").scroll(function() {
+						        //var yPos = ".pop_homelowscroll".scrollTop(); 
+						        var sc = $(".pop_homelowscroll").scrollTop();
+						        for(var i=0;i<nl;i++){
+						            j=i+1;
+						            var tval=$nm.init().eq(i).offset().top;
+						            //tval= tval - $(".pop_homelowscroll").height() + 1200;
+						            if ( sc > tval) {
+						                $nm.init().eq(i).addClass("aos-animate");
+						            } else {
+						                $nm.init().eq(i).removeClass("aos-animate");
+						            }
+						        }
+						    });
+						} else {
+				    		//location.reload();
+				    	}
+					}
+				}); // ajax
+        	}
+        	
+        	$(document).on('click', '.btn_skip', function () {
+        		setCookieAt00('minpriceInfoPopup');
+
+        		// 장차법 관련 개선
+				$('#minpriceInfoPopup').attr('tabindex','-1').attr('aria-hidden',true).blur();
+				$('#minpriceInfoPopup').removeClass('seet_active');
+        		//$('#minpriceInfoPopup').hide();
+        		if (moveToReceiptAfterClose) {
+        			location.href = '/mypage/purchase'
+        		}
+        	})
+        	
+        	$(document).on('click', '#minpriceInfoPopup .btn_notice', function () {
+        		var toggleWrap = $(this).closest(".notice_info_toggle");
+        		var toggleTxt = $(this).siblings(".slide_info_bx");
+        		if(toggleWrap.hasClass('active')){
+        			toggleWrap.removeClass('active');
+        			toggleTxt.slideDown(100);
+        		}else{
+        			toggleWrap.addClass('active');
+        			toggleTxt.slideUp(100);
+        		}
+        	})
+        
+        	function closeMinRewardPopup() {
+        		// 장차법관련 개선
+				$('#minpriceInfoPopup').attr('tabindex','-1').attr('aria-hidden', true).blur();
+        		$("body").removeClass("fixed");
+				$('#minpriceInfoPopup').removeClass('seet_active');
+        		if (moveToReceiptAfterClose) {
+        			location.href = '/mypage/purchase'
+        		}
+        		//$('#minpriceInfoPopup').hide();
+        	}
+        	
+	
+	// 00:00 시 기준 쿠키 설정하기  
+	// expiredays 의 새벽  00:00:00 까지 쿠키 설정  
+	function setCookieAt00(name){ 
+		var value = 'noAdToday';
+		var expiredays = 1;
+   
+		var todayDate = new Date();   
+		todayDate = new Date(parseInt(todayDate.getTime() / 86400000) * 86400000 + 54000000);  
+		if ( todayDate > new Date() ){  
+			expiredays = expiredays - 1;  
+		}  
+		todayDate.setDate( todayDate.getDate() + expiredays );   
+		document.cookie = name + "=" + escape( value ) + "; path=/; expires=" + todayDate.toGMTString() + ";"   
+	}
+        </script></div><!-- snb_menu_cont -->
+<!-- //사이드 메뉴 -->
+
+<div id="popup_mhcGHSCheckNoti" class="layerPopup" style="top:18% !important;">
+	<a href="javascript:;" onclick="closemhcGHSCheckNoti();">
+    	<img style="width:100%; display:block;" src="//mres.my.homeplus.co.kr/resources/img/mobile/main/mhc_ghsnoti1.jpg" />
+    </a>
+</div>
+
+<script type="text/javascript">
+	var GHSCheckStartTime = '';
+	var GHSCheckEndTime = '';
+	var g_notiNo = '';
+	var url_type ='';
+
+	var startDate 	= ''; //경고창 뜨는 start날짜
+	var endDate 	= ''; //경고창 뜨는 end  날짜
+	//MHC admin에서 start날짜, end날짜 값 호출
+	var paramData  = {};//쿼리에서 사용할 변수 값 선언
+	paramData.cdTyIds = "MHC_WEB_NOTICE_TIME_CHECK";
+	$.ajax({
+		type : "post",
+		data : paramData,
+		url: '/system/common-data/multiple-common-code',
+		async : false,
+		success : function(data) {
+			startDate  = data.data[0].cdNm;
+			endDate    = data.data[1].cdNm;
+		},
+		fail:function(data) {
+			return false;
+		}
+	}); // ajax
+
+	startDate = startDate == '' ? '20210617000000' : startDate; //API CALL 오류 시 초기 값 선언
+	endDate   = endDate == '' ? '20210617040000' : endDate;		//API CALL 오류 시 초기 값 선언
+	var now = new moment(new Date()).format('YYYYMMDDHHmmss');
+	$('.point_link').on('click',function() {
+		if(now - startDate > 0 && now - endDate < 0){
+			alert('시스템 작업으로 영수증 보기가 제한됩니다.\n(제한시간 : 6/17(목) '
+					+ startDate.substr(8, 2) + ':' + startDate.substr(10, 2)
+					+ '~' + endDate.substr(8, 2) + ':' + endDate.substr(10, 2) +')');
+			return false;
+		}
+	});
+
+	function closemhcGHSCheckNoti() {
+		$('#popup_mhcGHSCheckNoti').fadeOut();
+	}
+
+	function goStoreDetail(){
+		var favStorId = null;
+		$.ajax({
+			type : "post",
+			data : paramData,
+			url: '/store/get_fav_store_info',
+			async : false,
+			success : function(data) {
+				if(data.data != null){
+					favStorId = data.data.favStorId;
+				}
+			},
+			fail:function(data) {
+			}
+		}); // ajax
+		if(favStorId != null){
+			checkLogin('/store/store_detail?storId=' + favStorId);
+		}else{
+			checkLogin('/store');
+		}
+
+	}
+
+	/*function goLeaflet(){
+		var favStorId = 606;
+		var favStorCd = 'H';
+		$.ajax({
+			type : "post",
+			data : paramData,
+			url: '/store/get_fav_store_info',
+			async : false,
+			success : function(data) {
+				if(data.data != null){
+					favStorId = data.data.favStorId != null ? data.data.favStorId : favStorId;
+					favStorCd = data.data.favStorCd != null ? data.data.favStorCd : favStorCd;
+				}
+			},
+			fail:function(data) {
+			}
+		}); // ajax
+		checkLogin('/leaflet?storId=' + favStorId + '&storDivCd=' + favStorCd);
+
+	}*/
+
+	$(function() {
+		// osj 2018-06-26
+		var startTime = { "ty_cd": "MHC_WEB_GHS_CHECK_START"};
+		var endTime = { "ty_cd": "MHC_WEB_GHS_CHECK_END"};
+
+		$.ajax({
+			type : 'post',
+			data : startTime,
+			url : '/check_time',
+			async : true,
+			success : function(data1) {
+				$.ajax({
+					type : 'post',
+					data : endTime,
+					url : '/check_time',
+					async : true,
+					success : function(data2) {
+						GHSCheckStartTime = data1;
+						GHSCheckEndTime = data2;
+					}
+				}); // ajax
+			}
+		}); // ajax
+		// osj 2018-06-26
+
+		var sidemenuParam = {};
+		sidemenuParam.userId = '';
+		$.ajax({
+			type : 'post',
+			data : sidemenuParam,
+			url : '/getSidemenuDatas',
+			async : true,
+			success : function(data) {
+				//스팟배너
+				if( data.data.spotBanner != null && data.data.spotBanner.banImgPath != null ){
+					$('#sidemenuSpotBannerLink').attr('href', data.data.spotBanner.banLinkUrl);
+					$('#sidemenuSpotBannerLink').attr('data-ga', '전체메뉴|스팟배너 클릭|' + data.data.spotBanner.banTtl);
+					$('#sidemenuSpotBannerImg').attr('src', data.data.spotBanner.banImgPath);
+					$('#sidemenuSpotBannerImg').show();
+				} else {
+					$('#sidemenuSpotBanner').remove();
+				}
+
+				if( data.data.noticeList != null && data.data.noticeList.length > 0 ){
+					var slideNoti = data.data.noticeList;
+					for(var i in data.data.noticeList){
+						var attrHtml = '<div class="swiper-slide">'
+									+ '<a href="/help/notice/view?notiNo='+ slideNoti[i].notiNo +'" class="txt" data-ga="전체메뉴|롤링 공지 배너 클릭|'+ slideNoti[i].notiTtl+'">'
+									+ slideNoti[i].notiTtl + '</a>' + '</div>'
+						$('#sideMenuSlideNoticeSwiper').append(attrHtml);
+					}
+
+					// 공지사항 swiper
+					var snbNotice = document.querySelector('.snb_menu_cont .content_notice');
+					if (snbNotice) {
+						var snbNoticeSwiper = snbNotice.querySelector('.swiper-container');
+						var snbNoticeSlide = snbNoticeSwiper.querySelectorAll('.swiper-slide');
+						if (snbNoticeSlide.length > 1) {
+							var noticeSlide = new Swiper(snbNoticeSwiper, {
+								loop: true,
+								direction: 'vertical',
+								autoplay: {
+									delay: 3000,
+									disableOnInteraction: false,
+								},
+								allowTouchMove: false
+							}); //슬라이드
+						};
+					}
+				} else {
+					$('#sideMenuSlideNotice').remove();
+					$('#sideMenuScrollDiv').resize();
+				}
+
+			}
+		}); // ajax
+
+		$.ajax({
+			type : 'post',
+			data : {"qikmnTypeCd":"1"},
+			url : '/getQuickmenuBadgeList',
+			async : true,
+			success : function(data) {
+				if(data.data.length > 0){
+					var quickMenuList =  data.data;
+					quickMenuList.forEach(function(v){
+						var quickLiHtml = '';
+						quickLiHtml += '<li class="btn_lst ' + (v.badgeShowYn == "Y"?'update':'') +'">';
+						if(v.loginYn == "Y"){
+							quickLiHtml += '<a href="javascript:checkLogin(\''+v.qikmnLinkUrl+'\')" data-ga="전체메뉴|퀵 메뉴_' +v.qikmnNm + ' 클릭|' + v.qikmnNm + ' 이동하기">';
+						}else{
+							quickLiHtml += '<a href="' + v.qikmnLinkUrl + '" data-ga="전체메뉴|퀵 메뉴_' +v.qikmnNm + ' 클릭|' + v.qikmnNm + ' 이동하기">';
+						}
+						quickLiHtml += '		<img src="'+v.qikmnImgPath+'" alt="'+v.qikmnImgAlt+'">';
+						quickLiHtml += '		<span>' + v.qikmnNm + '</span>';
+						quickLiHtml += '	</a>';
+						quickLiHtml += '</li>';
+
+						$("#ul_total_quick_menu").append(quickLiHtml);
+					});
+				}
+			}
+		});
+
+	});
+
+	function pageLink(pageUrl) {
+		var userAgent = navigator.userAgent;
+
+		if (userAgent.match(/MSIE/i)) {
+			alert("인터넷 익스플로러는 해당 기능을 지원하지 않습니다.");
+		}else{
+			location.href = pageUrl;
+		}
+	}
+
+	function accessChkPopup(type, url){
+		var msg = '';
+		switch (type) {
+			case 'nick':
+				msg = '닉네임보기로 이동하시겠습니까?';
+				GA_Event('전체메뉴','닉네임 설정하기','');
+				break;
+			case 'info':
+				msg = '회원정보를 변경하시겠습니까?'
+				GA_Event('전체메뉴','내 정보 관리 버튼 클릭','내 정보 관리 이동하기');
+				break;
+			default:
+				return false;
+				break;
+		}
+
+		if(msg != '') {
+			$.confirm(msg, function(result) {
+				if(result) {
+					location.href = url;
+				}
+			});
+			return false;
+		}
+
+	}
+
+	$('a[name=snbClose]').on('click', function(e) {
+		GA_Event('전체메뉴','닫기 버튼 클릭','전체메뉴 닫기');
+	});
+
+	//메뉴 홈
+	$('header>a.home').on('click', function(e) {
+		userHistory('ME01');
+	});
+	//메뉴 닫기
+	$('header>a.closeMenu').on('click', function(e) {
+		userHistory('ME02');
+	});
+	//메뉴 포인트선물함
+	$('div>p.btn_gift').on('click', function(e) {
+		userHistory('ME03');
+	});
+	//메뉴 메시지수신함
+	$('div>p.btn_alert').on('click', function(e) {
+		userHistory('ME04');
+	});
+	//메뉴 포인트
+	$('#menuPoint').on('click', function(e) {
+		userHistory('ME05');
+	});
+	//메뉴 쿠폰
+	$('#menuCoupon').on('click', function(e) {
+		userHistory('ME06');
+	});
+	//메뉴 모바일 스탬프
+	$('#menuEstamp').on('click', function(e) {
+		userHistory('ME07');
+	});
+	//메뉴 이벤트
+	$('#menuEvent').on('click', function(e) {
+		userHistory('ME08');
+	});
+	//메뉴 매장안내
+	$('#menuStore').on('click', function(e) {
+		userHistory('ME09');
+	});
+	//메뉴 마이페이지
+	$('#menuMypage').on('click', function(e) {
+		userHistory('ME10');
+	});
+	//메뉴 멤버십소개
+	$('#menuMembership_benefits').on('click', function(e) {
+		userHistory('ME11');
+	});
+	//메뉴 스마트상품권
+	$('#menuGift').on('click', function(e) {
+		userHistory('ME12');
+	});
+	//메뉴 고객센터
+	$('#menuCustomer').on('click', function(e) {
+		GA_Event('고객센터','신규 문의 등록','고객센터 연결');//2020.12.01 클럽 가입 GA태깅 이벤트 추가
+		userHistory('ME13');
+	});
+	//메뉴 설정
+	$('#menuSetting').on('click', function(e) {
+		userHistory('ME14');
+	});
+
+	$('#favStorLink').on('click', function(e){
+		var fslGaData = this.dataset.ga;
+		var fslGaDataSp = fslGaData.split('|');
+		GA_Event(fslGaDataSp[0],fslGaDataSp[1],fslGaDataSp[2]);
+	});
+</script>
+<div class="barcode_popup_overlay"></div>
+
+<div id="barcodeModal" class="seet_layer barcode_popup modal-loaded">
+	<div class="pop_seet_layer">
+		<div class="pop_cont">
+			<ul class="barcode_point">
+				<li>
+					<strong>사용가능 포인트</strong>
+					<span id="barcode-point">0<span> P</span></span>
+				</li>
+				<li id="hplmny_barcode_li">
+					<strong>홈플머니</strong>
+									</li>
+			</ul>
+            <div class="c-loading--ajax" style="display: none;">
+                <img src="//mres.my.homeplus.co.kr/resources/img/ajax-loader.gif" alt="loading">
+            </div>
+			<div class="barcode_coupon">
+				<div class="n-acd hide">
+					<button id="btnBarcodeTab" class="btn_coupoun_open n-acd__btn barcode_coupon_btn" type="button">
+						<span>쿠폰을 선택해 주세요</span>
+					</button>
+
+					<div class="n-acd__cont">
+						<div class="n-acd__cont-inner">
+							<p class="barcode_coupon_info">상품할인 쿠폰은 자동 적용됩니다.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="voucher">
+				<div class="voucher__left">
+					<div class="red-check red-check--square">
+						<label class="red-check__label">
+							<input name="myFavCheckBox" class="red-check__input" type="checkbox" value="">
+							<span class="red-check__txt">디지털 상품권</span>
+						</label>
+					</div>
+				</div>
+				<div class="voucher__right">
+					<!-- dev : 디지털 상품권 있을 때 -->
+					<button type="button" id="gift-refresh" class="voucher__refresh n-btn--refresh"><span class="blind">새로고침</span></button>
+					<span class="voucher__amount" id="myFavRefresh" value=""></span>
+					<button type="button" class="voucher__change n-btn n-btn--xsmall n-btn--border-gray" onclick="goLinkAfterSetLight('/gift')">
+                        <span id="voucherBtnText">변경</span>
+                    </button>
+				</div>
+			</div>
+		</div>
+		<a href="javascript:;" class="pop_close close_type01"><span class="blind">바코드 보기 팝업 닫기</span></a>
+	</div>
+	<div class="bg">&nbsp;</div>
+</div>
+
+<!-- 바코드 확대 시작 -->
+<div id="popup_mainBarcode" class="full_popup full_popup_barcode" style="z-index: 0">
+    <div class="popup_header">
+		<h4 class="tit">바코드 확대</h4>
+		<a href="javascript:closeMainBardcode();" class="pop_close"><span class="blind">바코드 확대 닫기</span></a>
+	</div><!-- re_header -->
+	<div class="re_content">
+	    <section class="barcode_closeUp">
+	        <div>
+	            <div class="top">
+	                <dl>
+	                    <dt class="barcode">
+	                        <img class="barcodeImg" src="//mres.my.homeplus.co.kr/resources/img/mobile/temp/barcode.png">
+	                    </dt>
+	                    <dd class="barcode">
+	                    </dd>
+	                </dl>
+                    <p class="barcode_closeUp_desc">관련 법규에 의해 담배, 주류, 종량제봉투, 복권은 <br>결제 시 포인트 및 홈플머니 사용이 불가합니다.</p>
+	            </div>
+	        </div>
+	    </section>
+	</div>
+</div>
+<!-- 바코드 확대 끝 -->
+
+<!-- 토스트 팝업 -->
+<!-- dev : active 클래스로 on/off 제어 -->
+<div class="btm_toarst_popup barcode_toast">
+	<!-- dev : 쿠폰 한번에 다운로드 후 노출 -->
+	<span class="toarst_txt" id="barcode_toast_msg">결제 시 상품권이 사용됩니다.</span>
+	<!-- dev : 쿠폰 개별 다운로드 후 노출 -->
+	<!-- <span class="toarst_txt">상품권이 해제되었습니다.</span> -->
+</div>
+<!-- //토스트 팝업 -->
+
+<!-- 스마트바코드 모바일 결제 이용 동의 팝업 시작 -->
+<div id="popup_agreeAppcard" class="layerPopup onFixedBar scrollPopup">
+    <dl>
+        <dt>모바일 결제 이용 동의</dt>
+        <dd>
+            <form>
+                <fieldset>
+                    <p class="t1">모바일 결제 시, 포인트 적립을 위한<br />제 3자 정보제공 동의(선택)</p>
+                    <div class="inputArea">
+                        <input type="radio" id="pay_agree" name="pay" checked="checked" />
+                        <label for="pay_agree">동의</label>
+                        <input type="radio" id="pay_disagree" name="pay"/>
+                        <label for="pay_disagree">동의 안함</label>
+                    </div>
+                    <div class="borderArea">
+                        <div class="contentArea_agreeAppcard">
+                            <div class="scrollArea">
+                                                                <p>모바일 결제 APP을 통한 마이 홈플러스카드 포인트 적립(적립 바코드 생성)을 위하여 다음의 회사 중 결제 서비스를 선택하신 회사에 한하여 고객님의 홈플러스 마이 홈플러스카드 번호가 제공되며, 제공된 정보는 모바일 결제 APP을 통한 포인트 적립 완료 후 파기됩니다.<br /><br />모바일 결제 APP을 통한 마이 홈플러스카드 포인트 적립(적립 바코드 생성)을 위하여 다음의 회사 중 결제 서비스를 선택하신 회사에 한하여 고객님의 홈플러스 마이 홈플러스카드 번호가 제공되며, 제공된 정보는 모바일 결제 APP을 통한 포인트 적립 완료 후 파기됩니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </form>
+            <div class="buttonArea">
+                <a href="javascript:" class="grayButton closePopup_3" title="모바일 결제 시, 포인트 적립을 위한 제3자 정보제공 동의 취소">취소</a>
+                <button id="btnAgreeAppcrd" data="" class="normalButton">확인</button>
+            </div>
+        </dd>
+    </dl>
+    <a class="closeLayerPopup top" href="javascript:" title="모달팝업 닫기">모달팝업 닫기</a>
+</div>
+<!-- 스마트바코드 모바일 결제 이용 동의 팝업 끝 -->
+
+<!-- 스마트 결제안내 팝업 시작 -->
+<div id="popup_smartBarcodeGuidePopup" class="popup smartBarcodeGuidePopup">
+    <div class="header">
+        <a href="javascript:" class="closePopup" onclick="mySwiper['smartpay'].init();">닫기</a>
+    </div>
+    <div class="swiper-container smartpay-container tutorial-container">
+        <div class="parallax-bg" data-swiper-parallax="-23%"></div>
+        <div class="swiper-wrapper">
+            <div class="swiper-slide">
+                <div class="tuto_bg01">
+                    <div class="tut_txtwrap">
+                        <h1 class="tut_tit">바코드안내</h1>
+                        <p class="tut_txt">앱 로그인 후 노출되는 바코드는 포인트 적립 뿐만<br />아니라 고객님이 사용 설정한 쿠폰과 디지털상품권이<br />자동으로 적용되어 이용할 수 있는 스마트바코드 입니다.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="tuto_bg01 tuto_bg02">
+                    <div class="tut_txtwrap">
+                        <h1 class="tut_tit">결제서비스</h1>
+                        <p class="tut_txt">하단 결제 메뉴 선택 시 스마트바코드와<br />앱카드 연동을 통해 포인트 적립, 쿠폰, 상품권과<br />결제 서비스를 원스톱으로 이용할 수 있습니다.<br />단 스마트바코드 단독 결제서비스는 지원하지 않습니다.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="tuto_bg01 tuto_bg03">
+                    <div class="tut_txtwrap">
+                        <h1 class="tut_tit">결제순서 안내</h1>
+                        <p class="tut_txt">STEP 1<br/><br/>스마트결제 화면에서 결제할<br />카드사앱을 실행시킵니다.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="tuto_bg01 tuto_bg04">
+                    <div class="tut_txtwrap">
+                        <h1 class="tut_tit">결제순서 안내</h1>
+                        <p class="tut_txt">STEP 2<br /><br />연결된 앱카드에서 홈플러스<br />멤버십 카드 바코드를 확인합니다.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="tuto_bg01 tuto_bg05">
+                    <div class="tut_txtwrap">
+                        <h1 class="tut_tit">결제순서 안내</h1>
+                        <p class="tut_txt">STEP 3<br /><br />계산대에서 POS스캔을 통해<br />스마트결제가 완료됩니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="swiper-pagination smartpay-pagination"></div>
+
+    </div>
+</div>
+<!-- 스마트 결제안내 팝업 끝 -->
+
+<!-- 자이로센서 바코드 설정 팝업 시작 -->
+<div id="popup_gyroAlert" class="layerPopup agreeAlert" style="display:none;">
+    <dl>
+    	<dt>흔들어 바코드 설정</dt>
+        <dd>
+            <ul class="t1">
+                <li style="text-align:center;"></li>
+            </ul>
+            <div class="buttonArea">
+                <a href="javascript:" class="grayButton closePopup_3" onclick="$('#popup_gyroAlert').fadeOut()" title="창 닫기">확인</a>
+            </div>
+        </dd>
+    </dl>
+    <a href="javascript:" class="closeLayerPopup top" title="모달팝업 닫기">모달팝업 닫기</a>
+</div>
+<!-- 자이로센서 바코드 설정 팝업 시작 -->
+
+<!-- 홈플러스몰 회원과 멤버십 회원이 상이한 경우 -->
+<div id="popup_onlineMart_alert" class="layerPopup">
+    <dl>
+        <dt>안내</dt>
+        <dd>
+            <p class="t1">마이 홈플러스 멤버십 앱과 로그인 정보가 다를 경우, 조회하신 쿠폰 및 포인트 정보가 마이 홈플러스 멤버십 앱과 상이할 수 있습니다.</p>
+            <div class="buttonArea">
+                <a href="javascript:" onclick="$('#popup_recept').fadeOut()" class="grayButton closePopup_3" title="창 닫기">확인</a>
+            </div>
+        </dd>
+    </dl>
+    <a href="javascript:" class="closeLayerPopup top" title="모달팝업 닫기">모달팝업 닫기</a>
+</div>
+
+<div class="popup coachmark" id="popup_coachmark">
+    <div class="coachmark__inner">
+        <div class="coachmark__desc blind"> 바코드에서의 쿠폰 사용이 더욱 간편해졌어요. 사용 가능한 쿠폰은 쿠폰을 선택해 주세요 터치하여 확인. 사용하려는 쿠폰을 선택 및 변경. 다음에 쿠폰을 사용하고 싶다면 쿠폰 사용 안함 선택. </div>
+        <button class="coachmark__close"><span class="blind">코치마크 닫기</span></button>
+    </div>
+</div>
+
+<script type="text/javascript">
+    //  Web에서 튜토리얼 popup 노출
+    $(document).ready(function() {
+        $("#popup_coachmark").bind('touchmove', function(e) {
+            e.preventDefault()
+        }); //모달 바닥스크롤막기
+    });
+    $('.coachmark__close').click(function() {
+        $.scrollLock(false);
+        $('#popup_coachmark').hide();
+    });
+
+    function showCoachmartPopup(){
+        callAppFunc('101', null, 'isViewCoachmark', 'Y');
+        openPopup('coachmark');
+    }
+
+</script>
+<script type="text/javascript">
+
+$(function() {
+	callAppFunc('102', 'cbGetPrefShakeBarcode', 'pref_shakebarcode');
+	
+	var $bacordSwitch = $("[data-checkbox='bacordSwitch']");
+	$bacordSwitch.on("change", function(){
+		var $this = $(this);
+		var $text = $this.next(".bacord_switch_text");
+		var isChecked = $this.is(":checked");
+		
+		$text.html(
+			isChecked ? "흔들어 바코드 보기 끄기" : "흔들어 바코드 보기 켜기"
+		);
+		
+		if (isChecked) {
+			GA_Event('바코드', '흔들어 바코드 보기 켜기', '흔들어 바코드 보기');
+			
+			callAppFunc('101', null , 'pref_shakebarcode', 'ON');
+			
+			$('#popup_gyroAlert li').text('흔들어 바코드 보기 기능이 활성화 되었습니다.')
+			
+			$('#popup_gyroAlert').fadeIn()
+		} else {
+			GA_Event('바코드', '흔들어 바코드 보기 끄기', '흔들어 바코드 보기 취소');
+			
+			callAppFunc('101', null , 'pref_shakebarcode', 'OFF');
+			
+			$('#popup_gyroAlert li').text('흔들어 바코드 보기 기능이 비활성화 되었습니다.')
+			
+			$('#popup_gyroAlert').fadeIn()
+		}
+	});
+	$("#btnBarcodeTab").click(function(){
+		couponListScroll();
+
+		var couponArea = document.querySelector('.barcode_coupon');
+		var couponAcd = couponArea.querySelector('.n-acd');
+
+		if(couponAcd.classList.contains('hide')){
+			GA_Event('바코드 팝업','쿠폰 영역 선택','닫기');
+		}else{
+			GA_Event('바코드 팝업','쿠폰 영역 선택','열기');
+		}
+	});
+});
+
+function cbGetPrefShakeBarcode(res) {
+	var valShakeBarcode = JSON.parse(res).data.value == 'OFF'? false:true;
+	
+	var $bacordSwitch = $("[data-checkbox='bacordSwitch']");
+	$bacordSwitch.prop('checked', valShakeBarcode);
+	
+	var $text = $bacordSwitch.next(".bacord_switch_text");
+	$text.html(
+		valShakeBarcode ? "흔들어 바코드 보기 끄기" : "흔들어 바코드 보기 켜기"
+	);
+}
+
+/*포인트 선물하기 클릭 20.09.25 추가*/
+function pointGift(){	
+	callAppFunc('129', null, 'OFF');
+	location.href = "/point/gift"; /* 제약조건 체크안하고 바로 이동*/
+}
+
+function point(){
+	callAppFunc('129', null, 'OFF');
+	location.href = "/point";
+}
+
+function endPopup(){
+	callAppFunc('129', null, 'OFF');
+}
+
+function changeCard(){
+	callAppFunc('129', null, 'OFF');
+	location.href = "/mypage/card";	
+}
+
+function coupon(){
+	callAppFunc('129', null, 'OFF');
+	location.href = "/coupon"; 	
+}
+
+function goLinkAfterSetLight(link){
+	callAppFunc('129', null, 'OFF');
+
+    if(link == "/gift"){
+        if($("#voucherBtnText").text() == "변경"){
+            GA_Event('바코드 팝업','디지털상품권 변경하기',"");
+        }else{
+            GA_Event('바코드 팝업','디지털상품권 등록하기',"");
+        }
+    }else if("/hplmoney-start"){
+        GA_Event('바코드 팝업','홈플머니 시작하기',"");
+    }
+
+	location.href = link;
+}
+
+
+// 전역 변수 선언
+var appScheme = null;
+var isShAppcrdAgr = false;
+var isSamAppcrdAgr = false;
+var isKbAppcrdAgr = false;
+var storeUrl = '';
+var myFavDigCrd = '';
+var myFavDigCrdAmt = '';
+
+var g_couponList = "";
+
+/*
+ * App 구동 후, 최초 화면 진입시 스마트 바코드 Open 기능
+ * homeplus.mobile.main.web.MainMController.main 에서
+ * App 최초 접근 URL인 "/system/gate" 로 접속하였을때 APP_STARTUP 세션 생성
+ * FreeMarkerModelAndView.java 에서 APP_STARTUP 객체에 값을 설정하여 아래 코드 수행
+ */
+
+
+
+$(function() {
+    
+	callAppFunc('100', 'cbGetInfo');								// App 설정값 불러오기
+	callAppFunc('102', 'cbGetPrefFirstDrive', 'isFirstDrive');		// App 최초 실행 체크
+	callAppFunc('102', 'cbGetPrefSH', 'shAppcrdAgrYn');				// 앱카드 이용동의 확인
+	callAppFunc('102', 'cbGetPrefSAM', 'samAppcrdAgrYn');			// 앱카드 이용동의 확인
+	callAppFunc('102', 'cbGetPrefKB', 'kbAppcrdAgrYn');				// 앱카드 이용동의 확인
+	
+	/*
+	 * 모바일 결제 이용 동의 확인 버튼 클릭
+	 * 자동으로 앱카드 실행 버튼 클릭 이벤트 발생
+	 * 모바일 결제 이용 동의 여부 AppDB 에 저장
+	 */
+	$('#btnAgreeAppcrd').click(function(){
+		if ($('#pay_agree').is(':checked')) {
+			var appNm = $(this).attr('data');
+			setAppcrdAgr(appNm);
+			switch (appNm) {
+			case 'shinhancard':
+	    		$('#appCardListDd li.shinhan a').trigger('click');
+	    		callAppFunc('101', null, 'shAppcrdAgrYn', '1');
+				break;
+			case 'samsungcard':
+	    		$('#appCardListDd li.samsung a').trigger('click');
+	    		callAppFunc('101', null, 'samAppcrdAgrYn', '1');
+				break;
+			case 'kbcard':
+	    		$('#appCardListDd li.kb a').trigger('click');
+	    		callAppFunc('101', null, 'kbAppcrdAgrYn', '1');
+				break;
+			default:
+				break;
+			}
+		} else {
+        	$(".barcode_popup_overlay").removeClass("active").removeAttr("style");
+		}
+		$('#popup_agreeAppcard').fadeOut();
+	});
+
+	/* 상품권 몰 이동 시, confirm 레이어 호출	 */
+	$('#myDgvDiv a').click(function(e){
+		var dom = $(this);
+		var msg = dom.attr('data-msg');
+		if (msg) {
+			if (msg.indexOf('?') < 0) {
+				msg = Josa(msg, '로') + ' 이동하시겠습니까?';
+			}
+			$.confirm(msg, function(result) {
+				if (result) {
+					goMove(dom);
+				}
+			});
+			e.preventDefault();
+			return false;
+		}
+	});
+
+});
+
+/**
+ * UMS 메세지 조회
+ */
+function getPushMessageCount() {
+	var paramData = {};
+	$.ajax({
+		type: 'post',
+		data: paramData,
+		url: '/mypage/getPushMessage',
+		async: false,
+		success: function (data) {
+			if(data.success){
+				//var header = data.data.header;
+				var body = data.data.body;
+				//count
+				var resultCount = body.resultCount;
+				var resultList = body.resultList;
+				if (resultCount > 0) {
+
+					var newMessageCount = 0;
+					$.each(resultList, function(index, item){
+						if(item.readYn !== 'Y'){
+							newMessageCount ++;
+						}
+					});
+
+					if(newMessageCount > 0){
+						$('p.btn_alert a, a.btn_alert').html('<span>'+ resultCount +'</span>');
+						$('#headerAlarm').addClass('ico_alerm');
+						$('#headerAlarmSet').text('new');
+						$('#menuAlarm').addClass('ico_alerm');
+						$('#menuAlarmSet').text('new');
+					}
+				}
+			}
+		}
+	});
+}
+
+/*
+ * App 설정값 불러오기
+ * App device ID, OS type 전역변수 설정
+ */
+function cbGetInfo(res) {
+	deviceId = JSON.parse(res).data.deviceId;
+	osType = JSON.parse(res).data.osName;
+	getAppSchemeInfo();
+}
+
+/*
+ * App 최초 실행 체크
+ * 최초 실행 일 경우, 튜토리얼 레이어 오픈
+ * AppDB 에 자동로그인 및 최조 실행 여부 값 저장 
+ */
+function cbGetPrefFirstDrive(res) {
+	//2021.01 리뉴얼 후 모든 사용자 듀토리얼 보여주기위해 value 2로 변경
+	//2021.02 jsji 튜토리얼 리뉴얼 적용 digital_tutorial 추가
+	var isFirstDrive = JSON.parse(res).data.value == '2'? false:true;
+	if (isFirstDrive) {
+		callAppFunc('101', null, 'isFirstDrive', '2');
+		callAppFunc('101', null, 'pref_autologin', '1');
+		
+		/*$('.layerPopup').hide();//튜토리얼 진행시  팝업 뜨지 않게 처리
+		$(".barcode_popup_overlay").hide();//튜토리얼 진행시  팝업 뜨지 않게 처리
+
+		$("#popup_tutorial").bind('touchmove', function (e) { e.preventDefault() }); //모달 바닥스크롤막기
+
+        // 해당 부분 추가
+// 		$.scrollLock(true);
+		openPopup('tutorial');
+
+		setTutorialSwiper();*/
+	}
+}
+// coachmark 팝업 조회 여부 확인
+function cbGetPrefCoachmark(res){
+	var isViewCoachmark = JSON.parse(res).data.value == 'Y'? true : false;
+	if(typeof isViewCoachmark  != "undefined" && isViewCoachmark == false){
+		showCoachmartPopup();
+	}
+
+}
+
+// 신한앱카드 이용동의 확인, 전역변수 설정
+function cbGetPrefSH(res) {
+	isShAppcrdAgr = JSON.parse(res).data.value == '1'? true : false;
+}
+
+// 삼성앱카드 이용동의 확인, 전역변수 설정
+function cbGetPrefSAM(res) {
+	isSamAppcrdAgr = JSON.parse(res).data.value == '1'? true : false;
+}
+
+// 국민앱카드 이용동의 확인, 전역변수 설정
+function cbGetPrefKB(res) {
+	isKbAppcrdAgr = JSON.parse(res).data.value == '1'? true : false;
+}
+
+/*
+ * 앱투앱 실행 콜백
+ * 실행 실패 시, 앱스토어 URL로 연결
+ */
+function cbAppExists(data) {
+	var rtnVal = JSON.parse(data).code;
+	if(rtnVal != '0') {
+		callAppFunc('123', null, storeUrl);
+	}
+}
+
+/*
+ * 앱투앱 실행
+ * 앱스키마 JSON 에서 호출하려는 앱의 앱스키마를 추출 후, 사용자 STK 값을 파라미터 변수로 전달 
+ */
+function openAppToApp(appNm, runUrl) {
+	var stk = encodeURIComponent('');	
+	
+	var isOsType = null;
+	
+	if (isIPHONE || isIPAD) {
+		osType = '.ios';
+        stk = encodeURIComponent(stk); 
+	} else {
+		osType = '.android'
+	}
+	storeUrl = eval('appScheme.' + appNm.toLowerCase() + osType + '.store');
+	if (!runUrl) {
+		runUrl = eval('appScheme.' + appNm.toLowerCase() + osType + '.run');
+		runUrl = runUrl.replace('[stk]', stk);
+	}
+
+	callAppFunc('123', 'cbAppExists', runUrl);
+}
+
+/* 모바일 결제 동의 여부 */
+function getAppcrdAgr(appNm) {
+	switch (appNm) {
+	case 'shinhancard':
+		return isShAppcrdAgr;
+		break;
+	case 'samsungcard':
+		return isSamAppcrdAgr;
+		break;
+	case 'kbcard':
+		return isKbAppcrdAgr;
+		break;
+	default:
+		break;
+	}
+}
+
+/* 모바일 결제 동의 여부 설정 */
+function setAppcrdAgr(appNm) {
+	switch (appNm) {
+	case 'shinhancard':
+		isShAppcrdAgr = true;
+		break;
+	case 'samsungcard':
+		isSamAppcrdAgr = true;
+		break;
+	case 'kbcard':
+		isKbAppcrdAgr = true;
+		break;
+	default:
+		break;
+	}
+}
+
+/* 앱카드 AppToApp 실행 */
+function openAppcard(appNm, runUrl) {
+	var confirmMsg = null;
+	switch (appNm) {
+	case 'shinhancard':
+		confirmMsg = '신한FAN 앱카드';
+		break;
+	case 'samsungcard':
+		confirmMsg = '삼성 앱카드';
+		break;
+	case 'kbcard':
+		confirmMsg = 'KB 앱카드';
+		break;
+	default:
+		break;
+	}
+	
+	if ('shinhancard|samsungcard|kbcard'.indexOf(appNm) > -1) {
+		// 모바일 결제 이용 체크, 미동의 시 모바일 결제 이용 동의 팝업 오픈
+		if (!getAppcrdAgr(appNm)) {
+			$('#popup_agreeAppcard #btnAgreeAppcrd').attr('data', appNm);
+			$('#popup_agreeAppcard #pay_agree').trigger('click');
+			openPopup('agreeAppcard');
+			return;
+		}
+		$.confirm(confirmMsg + '로 결제하시겠습니까?', function(result) {
+			if (result) {
+				openAppToApp(appNm, runUrl);
+			}
+		});
+	}
+}
+
+/*
+ * App 호출 Scheme JSON 로드, 전역변수 설정
+ */
+function getAppSchemeInfo() {
+	
+	$.ajax({
+	    type : "post",
+	    url: '/get_app_scheme_info',  
+	    async : true,
+    	data : {
+            deviceId : deviceId,
+            osType : osType
+        },
+	    success : function(result){
+	    	appScheme = JSON.parse(result);
+		}
+	});
+}
+
+// 초기화 쿠폰 바코드 오픈
+function setInitBarcodeCoupon(){
+	$.ajax({
+		type : "post",
+		url: '/coupon/getCouponList',
+		async : true,
+		beforeSend : function(){
+            $(".barcode_coupon .n-acd").addClass("hide");
+            barcodeLayerLoading('barcode',true);
+		},
+		complete : function(){
+            barcodeLayerLoading('barcode',false);
+		},
+		success : function(result){
+			if (result.success) {
+                var couponList = sortBarcodeCoupons(result.data);
+				//쿠폰 초기화 적용.
+				g_couponList = setInitCouponData(couponList);
+				//쿠폰 적용 테이블 초기화
+				setApplyUserCoupon(g_couponList,function(){
+                    //바코드 쿠폰리스트 dom 생성.
+                    setBarcodeCouponMakeDom("init",couponList);
+                });
+
+			}
+		}
+	});
+}
+
+// 적용 쿠폰 바코드 오픈
+function setApplyBarcodeCoupon(){
+	$.ajax({
+		type : "post",
+		url: '/coupon/getCouponList',
+		async : true,
+		beforeSend : function(){
+            $(".barcode_coupon .n-acd").addClass("hide");
+            barcodeLayerLoading('all',true);
+		},
+		complete : function(){
+            barcodeLayerLoading('all',false);
+			couponListScroll(true);
+		},
+		success : function(result){
+			if (result.success) {
+                var couponList = sortBarcodeCoupons(result.data);
+				setBarcodeCouponMakeDom("apply",couponList);
+			}
+		}
+	});
+}
+
+// 바코드 쿠폰 적용
+function applyCoupon(couponVal,obj){
+    if(obj.getAttribute("pre") == "on") return;
+
+    barcodeLayerLoading('barcode',true);
+
+    setApplyUserCoupon(couponVal + ';' + g_couponList ,function(){
+        $.ajax({
+            type : "post",
+            url: '/coupon/getCouponList',
+            async : true,
+            complete : function(){
+                barcodeLayerLoading('barcode',false);
+                showBarcodeToast(hideBarcodeToast,1000,"cp_on");
+            },
+            success : function(result){
+                if (result.success) {
+                    var couponList = sortBarcodeCoupons(result.data);
+                    setBarcodeCouponMakeDom("apply",couponList);
+                    GA_Event('바코드 팝업','쿠폰 선택하기',isEmpty(obj.getAttribute("couponName")));
+                }
+            }
+        });
+        callAppFunc('135',null,null);
+    });
+}
+/* 쿠폰 적용 해제 함수 */
+function releaseCoupon(obj){
+    if(obj.getAttribute("pre") == "on") return;
+
+    barcodeLayerLoading('barcode',true);
+
+    setApplyUserCoupon(g_couponList,function(){
+        $.ajax({
+            type : "post",
+            url: '/coupon/getCouponList',
+            async : true,
+            complete : function(){
+                barcodeLayerLoading('barcode',false);
+                showBarcodeToast(hideBarcodeToast,1000,"cp_off");
+            },
+            success : function(result){
+                if (result.success) {
+                    var couponList = sortBarcodeCoupons(result.data);
+                    setBarcodeCouponMakeDom("apply",couponList);
+
+                    $('#noRadio').attr("checked",true);
+                    $('#noRadio').attr("pre","on");
+                    GA_Event('바코드 팝업','쿠폰 선택하기',"쿠폰사용안함");
+                }
+            },error : function(){
+
+            }
+        });
+        callAppFunc('135',null,null);
+    });
+}
+
+/* 바코드 쿠폰 dom rendering */
+function setBarcodeCouponMakeDom(mode ,couponList){
+    $(".barcode_coupon .n-acd__cont-inner").html('');
+
+    var filterCoupons =  couponList.filter(function(v){
+        return v.couponAuto == "G" && v.isUseReadyYn != "Y";
+    });
+
+    var html = "";
+    html +='<p class="barcode_coupon_info">상품할인 쿠폰은 자동 적용됩니다.</p>';
+    if(filterCoupons != null && filterCoupons.length > 0){
+		html +='<ul id="barcodeCoupons">';
+
+        $.each(filterCoupons, function(index, item){
+            html +='<li class="red-radio" >';
+            html +='	<label class="red-radio__label">';
+            if(mode == "init"){
+                html +='		<input class="red-radio__input" name = "cpRadio" type="radio" onclick="applyCoupon(\'' +  item.couponCode+ ":" + item.couponAuto +'\',this)" data-couponVal = "'+ item.couponCode+ ":" + item.couponAuto+'" couponName ="' + escapeHTML(item.couponName) + '">';
+            }else{
+                if(item.payCouponCode != ""){
+                    html +='	<input class="red-radio__input" name = "cpRadio" type="radio" onclick="applyCoupon(\'' +  item.couponCode+ ":" + item.couponAuto +'\',this)" pre="on" data-couponVal = "'+ item.couponCode+ ":" + item.couponAuto+'" couponName ="' + escapeHTML(item.couponName) + '" checked>';
+                }else{
+                    html +='	<input class="red-radio__input" name = "cpRadio" type="radio" onclick="applyCoupon(\'' +  item.couponCode+ ":" + item.couponAuto +'\',this)" data-couponVal = "'+ item.couponCode+ ":" + item.couponAuto+'" couponName ="' + escapeHTML(item.couponName) + '">';
+                }
+            }
+            html +='			<div class="red-radio__txt">'
+            html +='				<strong class="barcode_coupon_tit">'+escapeHTML(item.couponName)+'</strong>';
+            html +='				<p class="barcode_coupon_desc"><span class="c-primary">'+setStoreGb(item.chnlGb)+'</span>&nbsp;&nbsp;<span class="c-grayScale6">'+escapeHTML(item.couponValueInfo)+'</span>&nbsp;&nbsp;<span class="c-grayScale6">(~'+ item.couponEdate.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$2/$3') +')</span></p>';
+            html +='			</div>';
+            html +='	</label>';
+            html +='</li>';
+		});
+
+		html +='			<li class="red-radio">';
+		html +='				<label class="red-radio__label">';
+		html +='					<input class="red-radio__input" name = "cpRadio" id="noRadio" type="radio" onclick="releaseCoupon(this)">';
+		html +='						<div class="red-radio__txt">';
+		html +='							<strong class="barcode_coupon_tit">쿠폰 사용 안 함</strong>';
+		html +='						</div>';
+		html +='				</label>';
+		html +='			</li>';
+		html +='	</ul>';
+	}else{
+		html += '<p class="barcode_coupon_nodata">선택 가능한 장바구니 쿠폰이 없습니다.</p>';
+	}
+	$(".barcode_coupon .n-acd__cont-inner").append(html);
+}
+
+/* 앱카드 링크 설정 */
+function setAppcrdLink(){
+	$.ajax({
+	    type : "post",
+	    url: '/mypage/getAppcrdLink',  
+	    async : true,
+	    success : function(result){
+	    	if (result.success) {
+	    		var html = "";
+	    		html += '<ul>'
+	    		html += '<li class="kb"><a href="javascript:;" onclick="openAppcard(\'kbcard\',\''+result.data.kbAppcrdLink+'\')">'
+	    		html += '<img src="//mres.my.homeplus.co.kr/resources/img/mobile/common/btn_card_kb.png" alt="KB카드" />'
+	    		html += '</a></li>'
+	    			
+	    		html += '<li class="samsung"><a href="javascript:;" onclick="openAppcard(\'samsungcard\',\''+result.data.smsgAppcrdLink+'\')">'
+		    	html += '<img src="//mres.my.homeplus.co.kr/resources/img/mobile/common/btn_card_samsung.png" alt="삼성카드" />'
+		    	html += '</a></li>'
+		    	
+	    		html += '<li class="shinhan"><a href="javascript:;" onclick="openAppcard(\'shinhancard\',\''+result.data.snhnAppcrdLink+'\')">'
+		    	html += '<img src="//mres.my.homeplus.co.kr/resources/img/mobile/common/btn_card_shinhan_20220111.png" alt="신한카드" />'
+		    	html += '</a></li>'
+		    	html += '</ul>'
+		    	
+		    	$('#appCardListDd').html(html);
+
+		    	/* 앱카드 설치 여부 체크 후, 아이콘 활성화 처리 */
+				callAppFunc('126', 'cbAppToAppCheckShinhan', result.data.snhnAppcrdLink);
+				callAppFunc('126', 'cbAppToAppCheckSamsung', result.data.smsgAppcrdLink);
+				callAppFunc('126', 'cbAppToAppCheckKb', result.data.kbAppcrdLink);
+				
+	    	} else {
+	    		//alert(result.errMessage);
+	    	}
+		}
+	});
+}
+
+/* 상품권 html 세팅 */
+function setMyFavDigGiftCrd() {
+	var paramData = {};
+	paramData.giftcrdTyCd = "1";
+	$.ajax({
+	    type : "post",  
+	    url: '/mypage/getMyFavDigGiftCrd',  
+	    data : paramData,
+	    async : true,
+	    success : function(result){
+		    var html = "";
+	    	if (result.success && result.data != null) {
+		    	var item = result.data;
+		    	myFavDigCrd = item.giftcrdNo+item.giftcrdPinNo;
+		    	myFavDigCrdAmt = item.giftcrdBalAmt.replace(/[^\d]+/g, '');
+
+				$("#myFavRefresh").text(numberWithCommas(item.giftcrdBalAmt)+"원");
+				$("#myFavRefresh").val(item.giftcrdNo+':'+item.giftcrdPinNo);
+                $("#voucherBtnText").text("변경");
+                $("#gift-refresh").show();
+	    	}else{
+				$("#myFavRefresh").text("");
+				$("#myFavRefresh").val("");
+                $("#voucherBtnText").text("등록");
+                $("#gift-refresh").hide();
+			}
+
+	    	// 디지털상품권 금액새로고침 아이콘 클릭 시, NICE 연동 금액정보 세팅
+    		$('#gift-refresh').on('click', function(){
+    			var paramData = {};
+    	 		paramData.giftcrdNo = $('#myFavRefresh').val().split(":")[0];
+    	 		paramData.giftcrdPinNo = $('#myFavRefresh').val().split(":")[1];
+    	 		paramData.giftcrdTyCd = "1";	// 디지털상품권
+    	 		
+            	if (isAppAccess) mhm.ajax.hideProgress = true;
+    			$.ajax ({
+    			    dataSrc : 'data',
+    			    type : 'POST',
+    			    url : '/gift/giftSumRefresh',
+    			    data : paramData,
+    			    beforeSend : function() {callAppFunc('125', null, 'on');},
+    			    complete : function() {callAppFunc('125', null, 'off');},
+    			    success: function(data) {
+    					if (!data.success){
+    			    		alert("NICE연동 실패.");
+    			    	}else{
+    			    		if(data.data.resultCode == "0000") {
+	    			    		// 신규금액 다시 세팅
+								var refAmount =  numberWithCommas(data.data.giftcrdBalAmt) + '원';
+								$('#myFavRefresh').text(refAmount);
+	    			    		myFavDigCrdAmt = data.data.giftcrdBalAmt.replace(/[^\d]+/g, '');
+    			    		} else {
+    			    			alert(data.data.resultMessage);
+    			    		}
+    			    	}
+    			    }
+    			});
+                GA_Event('바코드 팝업','디지털상품권 새로고침',"");
+    		});
+
+	    	// 디지털상품권 적용여부 변경 시, 스마트결제 테이블의 디지털상품권 정보 업데이트 처리
+    		$('input[name=myFavCheckBox]').change(function(e) {
+                if(myFavDigCrd == '') {
+                    $('input[name=myFavCheckBox]')[0].checked = false;
+                    return goLinkAfterSetLight('/gift');
+                }
+   				var paramData = {};
+   				paramData.dgvNumber = $('input[name=myFavCheckBox]').is(":checked")? myFavDigCrd : '';
+   				paramData.giftcrdBalAmt = $('input[name=myFavCheckBox]').is(":checked")? myFavDigCrdAmt : '';
+   	        	if (isAppAccess) mhm.ajax.hideProgress = true;
+   				$.ajax({
+   				    type : "post",  
+   				    url: '/mypage/favDigGiftInsert',  
+   				    data : paramData,
+   				    async : true,
+   				    beforeSend : function() {callAppFunc('125', null, 'on');},
+   				    complete : function() {callAppFunc('125', null, 'off');},
+   				    success : function(result){
+   				    	if (result.success) {
+
+                            if($('input[name=myFavCheckBox]').is(":checked")){
+                                showBarcodeToast(hideBarcodeToast,1000,"dt_on");
+                                GA_Event('바코드 팝업','디지털상품권 사용하기',"선택");
+                            }else{
+                                showBarcodeToast(hideBarcodeToast,1000,"dt_off");
+                                GA_Event('바코드 팝업','디지털상품권 사용하기',"해제");
+                            }
+   				    	} else {
+   				    		e.preventDefault();
+   				    		return false;
+   				    	}
+   				    }
+   				});
+    		});
+		} // success END
+	}); // ajax END
+} // setMyFavDigGiftCrd END
+
+// $('.point_container > dt').on('click', function () {
+// 	//  $(".point_container").toggleClass("on");
+// 	//  $(".hplmny_container").removeClass("on");
+// 	 callAppFunc('135',null,null);
+// })
+//
+// $('.hplmny_container > dt').on('click', function () {
+// 	// $(".hplmny_container").toggleClass("on");
+// 	// $(".point_container").removeClass("on");
+// 	callAppFunc('135',null,null);
+// })
+
+//$(".ps_pointbox").on("click",function(){
+//    $(".ps_pointbox").toggleClass("on");
+//})
+/* 대체카드 번호 바코드 이미지 */
+function setMyCardBarcode(){
+	$.ajax({
+	    type : "post",  
+	    url: '/mypage/getMyCardBarcode',  
+	    async : true,
+	    success : function(barcode){
+    		$('#myMainCardBarcode').attr('src','data:image/jpg;base64,'+ barcode);
+   			$('#popup_mainBarcode dt.barcode img').attr('src','data:image/jpg;base64,'+ barcode);
+			$("#barcodeLoading").hide();
+			$(".barcode_wrap").show();
+		}
+	});
+	 
+	$.ajax({
+	    type : "post",  
+	    url: '/mypage/getMyCardBarcodeForHplmny',
+	    async : true,
+	    success : function(barcode){
+    		$('#myMainCardBarcode2').attr('src','data:image/jpg;base64,'+ barcode);
+   			$('#popup_mainHpmnyBarcode dt.barcode img').attr('src','data:image/jpg;base64,'+ barcode);
+		}
+	});
+}
+
+/*
+ * 디지털상품권 사용여부 AppData추출 - 콜백
+ * AppData 값에 따라 체크박스 on/off 처리
+ */
+
+var dgvUseYn = null;
+function cbGetPrefDgvUseYn(res) {
+	dgvUseYn = JSON.parse(res).data.value;
+	$('input[name=myFavCheckBox]').prop('checked', dgvUseYn == 'Y'? true : false);
+}
+
+/* 앱카드 설치 여부 체크 후, 아이콘 활성화 처리 */
+function cbAppToAppCheckShinhan(res) {
+	if (JSON.parse(res).code == '0') {
+		$('#appCardListDd li.shinhan img').attr('src', $('#appCardListDd li.shinhan img').attr('src').replace('.png', '_active.png'));
+	}
+}
+/* 앱카드 설치 여부 체크 후, 아이콘 활성화 처리 */
+function cbAppToAppCheckSamsung(res) {
+	if (JSON.parse(res).code == '0') {
+		$('#appCardListDd li.samsung img').attr('src', $('#appCardListDd li.samsung img').attr('src').replace('.png', '_active.png'));
+	}
+}
+/* 앱카드 설치 여부 체크 후, 아이콘 활성화 처리 */
+function cbAppToAppCheckKb(res) {
+	if (JSON.parse(res).code == '0') {
+		$('#appCardListDd li.kb img').attr('src', $('#appCardListDd li.kb img').attr('src').replace('.png', '_active.png'));
+	}
+}
+
+
+function setUserGiftCard(callback){
+
+    var paramData ={};
+	paramData.dgvUseYn = "N";
+	$.ajax({
+		type : "post",
+		data : paramData,
+		url : '/mypage/setUserGiftCrdList',
+		async : true,
+		success : function(res){
+            // 바코드 open시 N 초기화
+            $('input[name=myFavCheckBox]')[0].checked = false;
+            if(typeof callback != "undefined" && callback != null){
+                callback();
+            }
+		}
+	}); // ajax
+}
+
+
+//인트로 바코드 
+$('div[name=barcode]').on('click', function(e) {
+	userHistory('IN01');
+});
+//인트로 쿠폰
+$('#barcodeCouponDt').on('click', function(e) {
+	userHistory('IN02');
+	// $(".point_container").removeClass("on");
+	// $(".hplmny_container").removeClass("on");
+	callAppFunc('135',null,null);
+});
+//인트로 결제카드
+$('#barcodeCardDt').on('click', function(e) {
+	userHistory('IN03');
+	// $(".point_container").removeClass("on");
+	// $(".hplmny_container").removeClass("on");
+	    callAppFunc('135',null,null);
+});
+//인트로 디지털상품권
+$('#barcodeDgvDt').on('click', function(e) {
+	userHistory('IN04');
+	// $(".point_container").removeClass("on");
+	// $(".hplmny_container").removeClass("on");
+	callAppFunc('135',null,null);
+});
+
+
+//GNB 포인트
+$('ul>li.point').on('click', function(e) {
+	userHistory('GN01');
+	callAppFunc('129', null, 'OFF');
+});
+//GNB 쿠폰
+$('ul>li.coupon').on('click', function(e) {
+	userHistory('GN02');
+	callAppFunc('129', null, 'OFF');
+});
+/* //GNB 바코드
+$('ul>li.barcode').on('click', function(e) {
+	userHistory('GN03');
+	
+}); */
+//GNB 매장찾기
+$('ul>li.location').on('click', function(e) {
+	userHistory('GN04');
+	callAppFunc('129', null, 'OFF');
+});
+//GNB 단골매장
+$('ul>li.favStor').on('click', function(e) {
+	userHistory('GN04');
+	callAppFunc('129', null, 'OFF');
+});
+//GNB 온라인
+$('#linkOnline').on('click', function(e) {
+	userHistory('GN05');
+	callAppFunc('129', null, 'OFF');
+});
+//GNB 바코드
+function barcode(type){
+	userHistory('GN03');
+	if(type == '1'){
+		callAppFunc('129', null, 'ON');
+	}
+}
+
+function openMainBarcode() {
+	$('.full_popup.full_popup_barcode').css({'z-index': '1000000000'})
+	focusFullBarcode();	
+}
+
+function openMainHpmnyBarcode() {
+	$('.full_popup.full_popup_barcode').css({'z-index': '1000000000'})
+	focusFullBarcode();
+}
+
+function closeMainBardcode() {
+	$('.full_popup.full_popup_barcode').css({'z-index': '0'})
+	focusOutFullBarcode();
+}
+
+function closeMainHpmnyBarcode() {
+	$('.full_popup.full_popup_barcode').css({'z-index': '0'})
+	focusOutFullBarcode();
+}
+
+function focusFullBarcode() {
+	// 포커스 이동 바코드팝업 > 바코드확대팝업
+	if($('div.full_popup_barcode').hasClass('seet_active')) {
+		$('.barcode_popup').attr('tabindex','-1').attr('aria-hidden',true).blur();
+		$('.full_popup').attr('tabindex','0').attr('aria-hidden', false).focus();
+	}
+}
+
+function focusOutFullBarcode() {
+	//바코드 확대 팝업 닫을때 포커스 바코드팝업으로이동
+	if(!$('div.full_popup_barcode').hasClass('seet_active')) {
+		$('.barcode_popup').attr('tabindex','0').attr('aria-hidden',false).focus();
+		$('.full_popup').attr('tabindex','-1').attr('aria-hidden', true).blur();
+		
+		// pop_close 버튼 누를때 포커스 메인페이지로 이동 방지
+		$(".re_header, .re_content, .re_footer, .btm_fixed_floating, .floating_right").blur().removeAttr("tabindex","-1").attr("aria-hidden", true)
+	}
+}
+
+/* store tag */
+function setStoreGb(chnlGb){
+    if (chnlGb == null || chnlGb.length == 0) {
+        return '마트';
+    }
+    var storeTypes = {
+        'H': '마트',
+        'M': '몰',
+        'E': '익스프레스',
+        'O': '온라인',
+        'C': '문화센터'
+    };
+
+    var selectedStoreTypes = Object.keys(storeTypes)
+        .filter(function(code){
+            return chnlGb.indexOf(code)>-1;
+        })
+        .map(function(code){
+            return storeTypes[code];
+        })
+        .join(' · ');
+
+    return selectedStoreTypes;
+}
+
+/*
+* 특수문자 치환
+*/
+function escapeHTML(str) {
+	if (str == null) {
+		return '';
+	}
+	return str.replace(/[&<>"'\/\\`]/g, function(match) {
+		return {
+			'&': '&amp;',
+			'<': '&lt;',
+			'>': '&gt;',
+			'"': '&quot;',
+			"'": '&#39;',
+			'/': '&#x2F;',
+			'\\': '&#x5C;',
+			'`': '&#x60;'
+		}[match];
+	});
+}
+
+var couponScroll = new IScroll(".barcode_coupon .n-acd__cont", {
+	click: false,
+	scrollbars: true,
+	mouseWheel: true,
+	preventDefault: false,
+	behavior:"instant",
+	bounce: false
+});
+// iScroll 세팅
+function couponListScroll(status) {
+	var couponArea = document.querySelector('.barcode_coupon');
+	var couponAcd = couponArea.querySelector('.n-acd');
+	var couponAcdCont = couponAcd.querySelector('.n-acd__cont');
+	if (status) {
+		// 쿠폰 열림 상태로 레이어팝업 오픈
+		couponAcd.classList.remove('hide');
+		couponAcdCont.style.height = "auto";
+		couponScroll.refresh();
+		// checked 상태인 리스트 찾아서 스크롤 이동
+		var couponListAll = document.querySelectorAll(".red-radio");
+		couponListAll.forEach(function(couponList) {
+			var couponInput = couponList.querySelector('.red-radio__input');
+			if (couponInput.checked) {
+				couponScroll.scrollToElement(couponList,0);
+			}
+		});
+	} else {
+		if($('input[name="cpRadio"]:checked').length  == 0){
+            couponScroll.scrollTo(0, 0);
+            // 쿠폰 닫힘 상태
+            setTimeout(function(){
+                couponScroll.refresh();
+            }, 200);
+		}
+	}
+
+    callAppFunc('135',null,null);
+}
+
+
+function barcodeLayerLoading(type,isShow) {
+    var barcode = document.querySelector('.barcode_popup');
+    var loading = barcode.querySelector('.c-loading--ajax');
+    var couponDom = barcode.querySelector('.barcode_coupon');
+    var barcodeDom = document.querySelector('.barcode_wrap');
+
+    var sectionW = document.querySelector('.re_content').clientWidth;
+    var barcodeHSet = Math.round((window.outerWidth - 88) * 17.93 / 100) + 60; // 60 = 번호영역 높이값 30 + top margin 30
+    var barcodeH = sectionW > 448 ? 125 : barcodeHSet // 448 = 바코드 영역 최대 width 400 + 사이드여백 48, 125 = 바코드 영역 최대 높이
+    if (type === "all") {
+        loading.style.height = (barcodeH + 202) + "px";
+        if(isShow){
+            loading.style.display = "";
+            barcodeDom.style.display = "none";
+            couponDom.style.display = "none";
+        }else{
+            loading.style.display = "none";
+            barcodeDom.style.display = "";
+            couponDom.style.display = "";
+        }
+    } else if (type === "barcode") {
+        loading.style.height = barcodeH + "px";
+        if(isShow){
+            loading.style.display = "";
+            barcodeDom.style.display = "none";
+        }else{
+            loading.style.display = "none";
+            barcodeDom.style.display = "";
+        }
+    } else {
+        return false;
+    }
+}
+
+var barcodeToastId;
+function showBarcodeToast(func,timeout,msgCd){
+    var toastMsg = "";
+
+    if(msgCd == "cp_on"){
+        toastMsg = "쿠폰이 선택되었습니다.";
+    }else if(msgCd == "cp_off"){
+        toastMsg = "쿠폰이 해제되었습니다.";
+    }else if(msgCd == "dt_on"){
+        toastMsg = "결제 시 상품권이 사용됩니다.";
+    }else if(msgCd == "dt_off"){
+        toastMsg = "상품권이 해제되었습니다.";
+    }
+
+    $("#barcode_toast_msg").text(toastMsg);
+
+    $(".barcode_toast").addClass('active');
+	clearTimeout(barcodeToastId);
+	barcodeToastId = setTimeout(func,timeout)
+}
+
+function hideBarcodeToast(){
+	$(".barcode_toast").removeClass('active');
+}
+
+//coupon list sorting method
+function sortBarcodeCoupons(couponList){
+    var sortNewObj = {"dataNm":"couponSdate","type":'b'};
+    var sortOldObj = {"dataNm":"remainDay","type":'a'};
+    var sortDiscTypeObj = {"dataNm":"discType","type":'a'};
+    var sortDiscValueObj = {"dataNm":"discValue","type":'b'};
+    var sortChnlGbSizeObj = {"dataNm":"chnlGbSize","type":'b'};
+
+    var sortArr = [sortOldObj,sortNewObj,sortDiscTypeObj,sortDiscValueObj,sortChnlGbSizeObj];
+
+    couponList.forEach(function(v){
+        v.chnlGbSize = isEmpty(v.chnlGb).length;
+    });
+
+    var sortList = couponList.sort(function(a,b){
+        for(var i = 0; i < sortArr.length; i++){
+            var result = 0;
+
+            if(sortArr[i].type == "a"){
+                result = a[sortArr[i].dataNm] - b[sortArr[i].dataNm];
+            }else{
+                result = b[sortArr[i].dataNm] - a[sortArr[i].dataNm];
+            }
+            if(result !== 0){
+                return result;
+            }
+        }
+        return 0;
+    });
+    return sortList;
+}
+
+</script><div class="barcode_popup_overlay active" id="popup_common_popup_overlay" style="z-index: 2147483647; opacity: 0.6; display:none;"></div>
+
+<!-- 홈플러스몰 회원과 멤버십 회원이 상이한 경우 -->
+<div id="popup_onlineMart_alert" class="layerPopup">
+    <dl>
+        <dt>안내</dt>
+        <dd>
+            <p class="t1">마이 홈플러스 멤버십 앱과 로그인 정보가 다를 경우, 조회하신 쿠폰 및 포인트 정보가 마이 홈플러스 멤버십 앱과 상이할 수 있습니다.</p>
+            <div class="buttonArea">
+                <a href="javascript:" onclick="$('#popup_recept').fadeOut()" class="grayButton closePopup_3" title="창 닫기">확인</a>
+            </div>
+        </dd>
+    </dl>
+    <a href="javascript:" class="closeLayerPopup top" title="모달팝업 닫기">모달팝업 닫기</a>
+</div>
+
+<!-- 고객 동의 요청 팝업 시작 -->
+<div id="popup_disagreeAlert" class="layerPopup disagreeAlert" style="display:none;">
+    <dl>
+        <dt>고객 동의 요청 안내</dt>
+        <dd>
+            <ul class="t1">
+                <li><p>포인트 조회 또는  포인트 보내기/받기를 위해  개인정보 제3자 제공에 동의 해주세요</p></li>
+                <li><p>포인트  받기 서비스 이용시  제휴사 포인트 를  먼저 조회해 주세요</p></li>                
+            </ul>
+            <div class="buttonArea">
+                <a href="javascript:;" class="grayButton closePopup_3" onclick="$('#popup_disagreeAlert').fadeOut()" title="창 닫기">확인</a>
+            </div>
+        </dd>
+    </dl>
+</div>
+<!-- 고객 동의 요청 팝업 시작 -->
+
+<!-- 온라인 이동 팝업-->
+<div class="seet_layer modal_mall modal-loaded">
+	<div class="pop_seet_layer">
+		<div class="pop_cont">
+			<strong class="modal_tit">이동하시려는 서비스를 선택해주세요.</strong>
+			<div class="mall_modal_cont">
+				<ul class="mall_lnk_lst">
+					<li>
+						<a href="https://mfront.homeplus.co.kr/ssoLoginCallback?rtnUrl=%2F&utm_source=mhc&utm_medium=gnb&utm_campaign=gnb_floating" target="_blank" title="온라인 쇼핑바로가기" class="mall_lnk">
+							<span class="mall_img"><img src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/digital/ico_service_mall.png" alt="&nbsp;" class="mall_ico"></span>
+							<span class="mall_txt">Homeplus 온라인몰</span>
+						</a>
+					</li>
+					<li>
+						<a href="http://club.homeplus.co.kr/identity/other/sso/login.do?utm_source=MHC&utm_medium=gnb&utm_campaign=gnb&stk=[stk]" target="_blank" class="mall_lnk">
+							<span class="mall_img"><img src="//mres.my.homeplus.co.kr/resources/img/mobile/renewal/digital/ico_service_club.png" alt="&nbsp;" class="mall_ico"></span>
+							<span class="mall_txt">The Club</span>
+						</a>
+					</li>
+				</ul><!-- mall_lnk_lst -->
+			</div><!-- memo_modal_cont -->
+		</div><!-- pop_cont -->
+		<a href="javascript:;" class="pop_close close_type01" role="button"><span class="blind">모달팝업 닫기</span></a>
+	</div><!-- pop_layer -->
+	<div class="bg">&nbsp;</div>
+</div>	
+<!-- 온라인 이동 팝업-->
+
+<style type="text/css">
+	.layerPopup.privacy .lst-btn{overflow:hidden;width:100%;text-align:center;margin:-15px 0 30px;}
+	.layerPopup.privacy .lst-btn li{display:inline-block;max-width:100px;margin-left:5px;}
+	.layerPopup.privacy .lst-btn li:first-child{margin-left:0;}
+	.layerPopup.privacy .lst-btn li a{display:block;}
+	.layerPopup.privacy .lst-btn li a img{margin-bottom:10px;}
+
+	.benefits-check_btn3{color:#fff !important;background:#e60012;display:inline-block;box-sizing:border-box;width:85%;text-align:center;font-size:1.2em;font-family:"HomeplusL";letter-spacing:0px;padding:5px 0 5px;margin-top:7px;margin-bottom:14px;}
+	.benefits-btn3{color:#fff !important;border-radius:18px;background:#4a4944;display:inline-block;box-sizing:border-box;width:40%;text-align:center;font-family:"HomeplusR";letter-spacing:0px;padding:7px 0 7px;margin-top:20px;margin-bottom:20px;}
+	
+	.wrap-check > div{overflow:hidden;width:auto;padding:5px 0 0;}
+	.wrap-check > div:first-child{padding:0;}
+	.wrap-check > div input{display:block;float:left;margin:0 5px 0 0;}
+	
+	.wrap-check > div label{display:block;float:left;}
+	.popup_btm_bx{overflow:hidden;width:auto;padding:20px 26px 15px;}
+	.popup_btm_bx > p{float:left;width:50%;height:35px;text-align:center;position:relative;box-sizing:border-box;padding:0 5px;}
+	.popup_btm_bx > p >   a{display:block;width:100%;height:30px;text-align:center;margin-top:0;padding:0;margin-bottom:0;line-height:32px;font-family:"HomeplusR";color:#4a4944;}
+	.popup_btm_bx > p > a.btn_line{border:1px solid #999999;height:30px;line-height:30px;color:#999999 !important;background:#fff;}
+	.popup_btm_bx > p > .form_bx{display:inline-block;padding:8px 0 0;}
+</style>
+
+<div id="popup_story_term_agree" class="layerPopup privacy" style="display:none;">
+	<dl>						
+		<dd>
+			<img src="//mres.my.homeplus.co.kr/resources/img/mobile/story/PrivatAgree_homeplstory.jpg" alt="">
+			<div style="color:#000000; margin-bottom:5px; font-family:HomeplusR">서비스 이용 약관 동의</div>
+			<div style="overflow: scroll;height: 70px;-webkit-overflow-scrolling: touch; border:1px solid #999999; margin-bottom:5px">
+				<span style="font-size:7pt; ">
+					<b>홈플스토리 서비스 약관</b><br><br>
+					제1조 (목적)<br>
+					본 약관은 홈플러스 주식회사 (이하 “당사”라 함)가 운영하는 마이홈플러스 어플리케이션(이하 “마이홈플러스앱”이라 함)에서 제공하는 “홈플스토리 서비스”를 이용함에 있어 “회원”과 “당사”의 제반 권리, 의무, 책임 및 관련 절차 등을 규정하는데 그 목적이 있습니다.<br><br>
+					
+					제2조 (용어 정의)<br>
+					1. 홈플스토리 서비스 : 마이홈플러스앱에서 제공하는 고객과 단골점포의 양방향 커뮤니케이션 서비스로 소비자들이 홈플러스 또는 일반 고객들이 제작, 업로드한 컨텐츠를 확인할 수 있습니다. 당사가 회원에게 제공하는 서비스는 다음 각 호에서 정하는 바와 같습니다.<br>
+					&nbsp;&nbsp;가. 컨텐츠 업로드 : 마이홈플러스앱 홈플스토리 서비스에서 회원 또는 당사가 컨텐츠를 업로드하여 홈플스토리 서비스를 이용하는 타 회원이 컨텐츠를 확인할 수 있도록 합니다.<br>
+					&nbsp;&nbsp;나. 컨텐츠 확인 : 마이홈플러스앱 홈플스토리 서비스에서 당사 또는 회원이 업로드 한 컨텐츠를 확인할 수 있습니다.<br>
+					&nbsp;&nbsp;다. 상세한 서비스의 내용 및 사용방법 등은 마이홈플러스앱의 해당 서비스에서 고지하는 내용에 따릅니다.<br>
+					2. 회원 : 어플리케이션 등을 통하여 본 약관에 정한 홈플스토리 서비스(이하 “서비스”라 함)를 제공받을 수 있는 이용자로, 마이홈플러스 회원 중 마이홈플러스앱에서 별도로 단골매장을 설정하신 분입니다.<br>
+					3. 마이홈플러스 회원 : 홈플러스㈜가 운영하는 회원 중 마이 홈플러스 멤버십 서비스 약관에 동의하고 "당사"의 마이 홈플러스 멤버십 회원으로 가입한 자를 의미합니다. 이때 마이 홈플러스 멤버십 회원 및  서비스의 정의 마이 홈플러스 멤버십 (통합) 서비스 이용 약관에 따릅니다.<br><br>
+					
+					제3조 (약관의 명시 및 개정)<br>
+					1. 당사는 본 약관의 내용을 이용자가 쉽게 알 수 있도록 마이홈플러스앱에 게시합니다. 마이홈플러스 회원 중 이에 동의하여 서비스 회원이 되었을 때 본 약관은 그 효력이 발생합니다.<br>
+					2. 당사는 「전자상거래 등에서의 소비자보호에 관한 법률」, 「약관의 규제에 관한 법률」, 「전자문서 및 전자거래기본법」, 「전자금융거래법」, 「전자서명법」, 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」, 「방문판매 등에 관한 법률」, 「소비자기본법」 등 관련법령을 위배하지 않는 범위에서 이 약관을 개정할 수 있습니다. <br>
+					3. 당사가 약관을 개정할 경우에는 적용일자 및 개정사유를 명시하여 현행약관과 함께 마이홈플러스앱에 그 적용일자 7일 이전부터 적용일자 전일까지 공지합니다. 다만, 회원에게 불리하게 약관내용을 변경하는 경우에는 최소한 30일 이상의 사전 유예기간을 두고 공지합니다. 이 경우 개정 전 내용과 개정 후 내용을 명확하게 비교하여 이용자가 알기 쉽도록 표시합니다. 회원이 위 적용일자 전일까지 거부의사를 표시하지 아니할 경우, 본 약관의 개정에 동의한 것으로 간주됩니다.<br>
+					4. 당사가 약관을 개정할 경우에는 그 개정약관은 그 적용일자 이후에 체결되는 계약에만 적용되고 그 이전에 이미 체결된 계약에 대해서는 개정 전의 약관조항이 그대로 적용됩니다. 다만, 이미 계약을 체결한 이용자가 개정약관 조항의 적용을 받기를 원하는 뜻을 제3항에 의한 개정약관의 공지기간 내에 당사에 송신하여 당사의 동의를 받은 경우에는 개정약관 조항이 적용됩니다.<br>
+					5. 본 약관에서 정하지 아니한 사항과 본 약관의 해석에 관하여는 마이홈플러스 멤버십 (통합) 서비스 이용약관, 약관의 규제에 관한 법률 및 관계법령 또는 상관례에 따릅니다.<br><br>
+
+					제4조 (서비스의 제공 및 변경)<br>
+					1. 당사는 회원에게 제2조 제1항의 서비스를 제공합니다.<br>
+					2. 당사는 기술적 사양의 변경 등의 경우 제공할 서비스의 내용을 변경할 수 있으며, 이 경우 변경된 서비스의 내용을 마이홈플러스앱을 통하여 즉시 회원에게 공지합니다.<br><br>
+					
+					제5조 (서비스의 중단)<br>
+					당사는 컴퓨터 등 정보통신설비의 보수, 점검, 교체, 고장, 통신의 두절 등의 사유가 발생한 경우에는 서비스의 제공을 일시적으로 중단할 수 있습니다.<br><br>
+					
+					제6조 (서비스 이용 동의)<br>
+					마이홈플러스 회원은 추가적인 회원가입 절차 없이 본 약관에 동의한다는 의사표시를 함으로써 서비스를 이용 할 수 있습니다.<br><br>
+					
+					제7조 (서비스의 이용)<br>
+					본 서비스 이용 동의 회원은 컨텐츠 (이미지 및 동영상)을 업로드 할 수 있고, 당사 또는 타 회원이 업로드한 컨텐츠를 마이홈플러스앱 내 서비스 화면에서 확인하실 수 있습니다. <br><br>
+					
+					제8조 (서비스 중단)<br>
+					1. 당사는 컴퓨터 등 정보통신설비의 보수점검, 교체 및 고장, 통신의 두절 등의 사유가 발생한 경우에는 서비스의 제공을 일시적으로 중단할 수 있습니다.<br>
+					2. 당사는 제1항의 사유로 서비스의 제공이 일시적으로 중단 시 마이홈플러스 앱에서 정한 방법으로 이용자에게 통지합니다.<br><br>
+
+					제9조 (회원 저작물 및 보증)<br>
+					1. 회원은 당사가 지정한 기준에 따라 회원 자신이 제작 또는 보유한 컨텐츠 (이하 “회원 저작물”)을 등록할 수 있습니다.<br>
+					&nbsp;&nbsp;가. 회원 저작물은 마이홈플러스앱을 통해 등록할 수 있습니다<br>
+					&nbsp;&nbsp;나. 등록된 컨텐츠가 공서양속을 저해하거나, 제3자의 지식재산권을 침해한 경우, 영상의 품질요건(분량, 화질, 용량)에 부합하지 않거나 필수 입력사항을 기재하지 않은 경우, 청소년보호법, 전기통신관련법 등 현행 법을 위반하는 경우, 관련 법에 따라 광고가 금지되거나 제한된 상품(주류, 담배, 건강기능식품, 의료기기, 정식 판매경로가 아닌 병행수입 상품 등)을 소재한 경우 회원 저작물은 등록이 취소될 수 있습니다.<br>
+					&nbsp;&nbsp;다. 정상 등록 완료된 회원 저작물은 당사가 컨텐츠 전시 규정에 따라 서비스 화면 내 전시합니다.<br>
+					2. 회원은 등록 과정에서 어떠한 사유도 숨김 없이 사실대로 당사에 정보를 제공해야 하며, 본인이 등록한 회원저작물에 대한 일체 “지식재산권”을 유효하게 보유하고 제3자의 저작권 등 권리 침해 사실이 없다는 점을 보증하여, 당사에 손해가 발생하지 않도록 해야 합니다.<br>
+					3. 등록취소된 회원 저작물은 고지 14일 후 별도 추가 고지 없이 삭제 처리됩니다.<br><br>
+
+					
+					제10조 (회원 저작물의 사용 동의)<br>
+					1. 제8조에 따라 등록된 회원 저작물에 대하여 저작권은 최초 등록한 회원이 보유하되 본 약관이 지정한 바에 따라 당사 또는 당사가 지정한자에게 저작물에 대한 사용 권한을 부여합니다. 당사가 회원의 저작물을 사용하는 용도와 방법은 다음과 같습니다.<br>
+					&nbsp;&nbsp;가. 회원이 등록한 회원 저작물을 타 회원이 시청하도록 함<br>
+					&nbsp;&nbsp;나. 회원 저작물을 당사 또는 당사가 지정한 자, 타 회원이 녹화/편집/변경하여 새로운 영상으로 제작하고 이를 서비스를 이용하는 타 회원들이 시청하도록 함<br>
+					&nbsp;&nbsp;다. 당사가 지정한 영역에서 서비스의 홍보를 위해 사용<br>
+					&nbsp;&nbsp;라. 상기 가~다호의 당사가 회원 저작물을 이용하는 조건은 다음과 같습니다.<br>
+					&nbsp;&nbsp;&nbsp;- 전시 매체/플랫폼 : 당사가 보유한 전체 오프라인 매장 내 DID 모니터, KIOSK, 무빙워크, 디지털 사이니지(이하 "오프라인 전시매체"라고 함) 및 온라인쇼핑몰, 더클럽앱, 마이홈플러스앱, 홈플러스의 SNS 마케팅 채널(이하 "온라인 사이트"라고 함) 배너, 플레이어(이하 "온라인 전시매체"라고 함)를 포함. 향후 신규로 생성될 오프라인 매장 내 오프라인 전시매체 및 온라인 사이트 내 온라인 전시매체까지 포함.<br>
+					&nbsp;&nbsp;&nbsp;- 이용 용도 : 서비스 홍보 및 상품 판매 촉진을 위한 상업적 용도 및 단순 서비스 소개 등의 비상업적 용도<br>
+					&nbsp;&nbsp;&nbsp;- 이용 범위 : 국내에서의 복제, 수정, 각색, 공연, 전시, 방송, 배포, 대여, 공중송신, 2차적 저작물 작성, 기타 이용<br>
+					&nbsp;&nbsp;&nbsp;- 이용 조건 : 비독점적, 지속적인 권리로서 양도 가능함<br>
+					&nbsp;&nbsp;마. 본 항 내 당사의 회원 저작물 이용의 범위에서 회원은 저작인격권을 행사하지 않습니다.<br><br>
+					
+					제11조 (지식재산권의 귀속 및 이용 제한)<br>
+					1. 당사가 작성한 저작물에 대한 저작권 및 기타 지식재산권은 당사에 귀속됩니다.<br>
+					2. 서비스에 등록된 저작물에 대한 저작권 및 기타 지식재산권은 업로드 한 회원에 귀속됩니다. 단, 서비스에 전시되는 기간 동안에는 본 약관에 명시된 저작권 기타 지식재산권 사용 동의에 따라, 전시된 저작물에 대한 사용권은 당사에 귀속됩니다. <br>
+					3. 회원은 "서비스" 내 당사 또는 파트너사, 저작물을 제작한 회원에게 지식재산권이 귀속된 저작물 및 정보를 당사의 사전 승낙 없이 복제, 송신, 출판, 배포, 방송 기타 방법에 의하여 영리목적으로 이용하거나 제3자에게 이용하게 하여서는 안됩니다.<br>
+					4. 회원이 서비스 내에 게시한 게시물이 타인의 저작권, 프로그램저작권 등을 침해하였음을 이유로 당사가 타인으로부터 손해배상청구 등 이의 제기를 받은 경우 원칙적으로 당사는 그에 대한 책임이 없습니다. 만일 당사가 그로 인해 손해를 입은 경우 회원은 당사를 면책시켜야 하며, 당사가 면책되지 못한 경우, 회원은 그로 인해 당사에 발생한 모든 손해를 배상하여야 합니다.<br>
+					5. 당사는 회원이 서비스 내에 등록한 저작물이 다음 각 호의 경우에 해당한다고 판단되는 경우 사전통지 없이 해당 저작물의 전시를 중단하거나 삭제할 수 있습니다.<br>
+					&nbsp;&nbsp;가. 제12조 ③~⑤항에 해당되는 게시물<br>
+					&nbsp;&nbsp;나. 스팸(spam)성 게시물, 선정성 및 사행성 게시물<br>
+					&nbsp;&nbsp;다. 타인을 비방할 목적으로 허위 사실을 유포하여 타인의 명예를 훼손하는 게시물<br>
+					&nbsp;&nbsp;라. 동의 없는 타인의 신상공개, 제3자의 저작권 등 권리를 침해하는 내용을 담은 게시물<br>
+					6. 회원 저작물이 관련 법에 위반되는 내용을 포함하는 경우 당사는 관련 법이 정한 절차에 따라 해당 게시물의 게시중단 및 삭제 할 수 있습니다.<br>
+					7. 당사는 회원 저작물로 발생할 수 있는 문제를 해결하기 위해 등록된 회원 저작물에 대한 검수 절차를 운영하며, 회원들이 서비스 내 전시된 저작물의 위법성 및 지식재산권 침해 등을 신고할 수 있는 기능을 운영하고 있습니다.<br>
+					8. 신고된 저작물은 전시가 중단되며, 위법성 및 지식재산권 침해 여부를 심사하여 이상이 없을 시 재전시 됩니다.<br><br>
+					
+					제12조 당사의 의무<br>
+					1. 당사는 계속적이고 안정적인 서비스의 제공을 위하여 설비에 장애가 생기거나 멸실된 때에는 이를 지체 없이 수리 또는 복구하며, 다음 각 호의 사유 발생 시 부득이한 경우 예고 없이 서비스의 전부 또는 일부의 제공을 일시 중지할 수 있습니다. 이 경우 그 사유 및 중지 기간 등을 이용자에게 지체 없이 사후 공지합니다.<br>
+					&nbsp;&nbsp;가. 긴급한 시스템 점검, 증설, 교체, 시설의 보수 또는 공사를 하기 위해 부득이한 경우<br>
+					&nbsp;&nbsp;나. 새로운 서비스 시스템으로의 교체 등을 위하여 당사가 필요하다고 판단하는 경우<br>
+					&nbsp;&nbsp;다. 시스템 또는 기타 서비스 설비의 장애, 유무선 Network 장애 등으로 정상적인 서비스 제공이 불가능할 경우<br>
+					&nbsp;&nbsp;라. 천재지변, 국가비상사태, 정전 등 회사가 통제할 수 없는 불가항력적 사유로 인한 경우<br><br>
+					
+					제13조 회원의 의무<br>
+					회원은 다음의 행위를 하여서는 안 됩니다.<br>
+					1. 당사의 사전 승낙 없이 서비스를 이용하여 영업활동을 하는 행위<br>
+					2. 당사로부터 승인 받지 아니하고 각 서비스의 클라이언트 프로그램을 변경하거나, 서버를 해킹하거나 또는 웹사이트의 일부분을 변경하는 행위, 또는 이러한 목적으로 개발, 유포되는 프로그램을 사용하거나 이의 사용을 장려 또는 광고하는 행위<br>
+					3. 당사의 게시물 또는 타 회원의 게시물 일부분 또는 전체를 임의로 변경하거나 삭제하는 행위<br>
+					4. 당사의 승인을 받지 않고 다른 회원의 개인정보를 수집 또는 저장하는 행위<br>
+					5. 당사가 제공하는 서비스 프로그램의 이용방식, 기획의도를 변경하거나 서비스에 비정상적으로 위해를 가하거나 고의로 방해하는 일체의 행위<br>
+					6. 본 서비스를 통해 얻은 정보를 당사의 사전 승낙 없이 서비스 이용 외의 목적으로 복제하거나, 이를 출판 및 방송 등에 사용하거나, 제3자에게 제공하는 행위<br>
+					7. 공공질서 및 미풍양속에 위반되는 저속하거나 음란한 내용의 정보, 문장, 도형, 음향, 동영상 또는 불법 복제된 소프트웨어를 전송, 게시, 전자우편 또는 기타 방법으로 타인에게 유포하는 등 불법적인 목적으로 서비스를 이용하는 행위<br>
+					8. 회원 저작물 등록 및 심사 과정에서 사실과 다른 정보를 제공하거나 보증하는 행위<br><br>
+					
+					제14조 면책조항<br>
+					
+					1. 당사는 다음과 같은 경우로 서비스를 제공할 수 없는 경우 이로 인하여 회원에게 발생한 손해에 대하여 책임을 지지 않습니다.<br>									
+					&nbsp;&nbsp;가. 천재지변 또는 이에 준하는 불가항력의 상태가 있는 경우<br>
+					&nbsp;&nbsp;나. 제3자의 고의적인 방해가 있는 경우<br>
+					&nbsp;&nbsp;다. 회원의 귀책사유로 서비스 이용에 장애가 있는 경우<br>
+					&nbsp;&nbsp;라. 기타 회사의 고의, 과실이 없는 사유로 인한 경우<br>
+					2. 당사는 회원이 서비스와 관련하여 제3자의 저작권 등을 침해하더라도 이에 대한 민, 형사상의 책임을 부담하지 않습니다. 만일 회원이 제3자의 저작권 등을 침해하였음을 이유로 회사가 제3자로부터 손해배상청구 등 이의제기를 받은 경우 회원은 당사를 면책시켜야 할 책임이 있고 회원의 비용과 책임으로 처리하여야 하며 이미 당사가 부담한 손해가 있다면 회원은 그로 인해 당사에 발생한 모든 손해를 배상하여야 합니다. 또한 아래의 다음과 같은 사유에 대해서도 책임을 지지 않습니다.<br>
+					&nbsp;&nbsp;가. 회원 상호간 또는 회원과 제3자 상호간에 서비스를 매개로 하여 물품거래 등을 한 경우 해당 거래로 인해 발생하는 어떠한 분쟁이나 손실에 대해 책임을 지지 않습니다.<br>
+					&nbsp;&nbsp;나. 회사는 서비스의 이용과 관련하여 개인정보보호정책에서 정하는 내용에 해당하지 않는 사항에 대하여는 어떠한 손해도 책임을 지지 않습니다.<br>
+					&nbsp;&nbsp;다. 회사는 컨텐츠 제휴사가 제공하거나 회원이 작성하는 등의 방법으로 서비스에 게재된 정보, 자료, 신뢰도, 정확성 등에 대해서는 보증을 하지 않으며 책임이 없습니다. 또한 이로 인해 발생한 “회원”의 손해에 대하여는 책임을 지지 않습니다.<br><br>
+					
+					제15조 (분쟁해결)<br>
+					1.	본 서비스 이용과 관련하여 당사와 회원 사이의 분쟁이 발생하면 당사와 회원은 분쟁의 해결을 위해 성실히 협의합니다.<br>
+					2.	당사는 회원으로부터 제출되는 불만사항 및 의견은 우선적으로 그 사항을 처리합니다. 다만, 신속한 처리가 곤란한 경우에는 회원에게 그 사유와 처리일정을 즉시 통보해 드립니다.<br><br>
+					
+					본 약관은 2020년 02월 06일부터 시행합니다.<br>
+				</span>
+			</div>
+			<div class="wrap-check" style="padding-left:1%; font-size:11px;margin-bottom:8px;">
+				<div>
+					<input type="checkbox" id="chk_story_term_agree_1">
+					<label for="chk_story_term_agree_1"><div style="color:#615f5f;"><b>서비스 이용 약관 동의 (필수)</b></div></label><br>
+				</div>
+			</div>
+			<div style="color:#000000; margin-bottom:5px; font-family:HomeplusR">개인정보 수집 동의</div>
+			<div style="overflow: scroll;height: 70px;-webkit-overflow-scrolling: touch; border:1px solid #999999; margin-bottom:5px">
+				<span style="font-size:7pt; ">
+					홈플러스 주식회사(이하 ‘회사’라 합니다.)는 고객님의 개인정보보호에 최선을 다하고 있으며, 홈플스토리 회원에 대한 서비스 제공을 위하여 『정보통신망 이용촉진 및 정보보호 등에 관한 법률』과 『개인정보보호법』에 따라 귀하의 개인정보를 아래와 같이 수집, 이용하고자 합니다. 아래의 사항에 대해 충분히 읽어보신 후 동의 여부를 체크하여 주시기 바랍니다 <br>
+					1. 개인정보 수집 및 이용 동의<br>
+					&nbsp;&nbsp;가. 수집항목 : 닉네임, 사진, 개인영상촬영정보(동영상 및 사진)<br>
+					&nbsp;&nbsp;나. 수집∙이용목적 : 컨텐츠 등록자 식별, 영상, 사진 등록 및 사용<br>
+					&nbsp;&nbsp;다. 이용∙보유기간 : <div style="font-size:14px;"> 동의철회시까지 또는 법정의무 보유기한까지</div><br>
+					고객님은 상기 개인정보의 수집•이용에 대한 동의를 거부할 권리가 있습니다.<br>
+					<br>
+					다만, 동의 거부 시 홈플스토리 서비스 이용이 불가합니다<br>
+				</span>
+			</div>
+			<div class="wrap-check" style="padding-left:1%; font-size:11px;margin-bottom:8px;">
+				<div>
+					<input type="checkbox" id="chk_story_term_agree_2">
+					<label for="chk_story_term_agree_2"><div style="color:#615f5f;"><b>개인정보 수집 동의 (필수)</b></div></label><br>
+				</div>
+			</div>
+			<div style="color:#000000; margin-bottom:5px; font-family:HomeplusR">업로드 시 유의사항</div>
+			<div style="overflow: scroll;height: 50px;-webkit-overflow-scrolling: touch; border:1px solid #999999; margin-bottom:5px">
+				<span style="font-size:7pt; ">
+					1) 회원님이 "홈플스토리" 서비스 내에 등록한 저작물(이미지 및 동영상)이 다음 각 호의 경우에 해당한다고 판단되는 경우 별도 추가 고지 없이 관리자에 의해 삭제 처리 됩니다.  <br>
+					&nbsp;&nbsp;가. 공공질서 및 미풍양속에 위반되는 저속하거나 음란한 내용의 정보, 문장, 도형, 음향, 동영상 등이  포함되어 있는 게시물<br>
+					&nbsp;&nbsp;나. 스팸(spam)성 게시물, 선정성 및 사행성 게시물<br>
+					&nbsp;&nbsp;다. 타인을 비방할 목적으로 허위 사실을 유포하여 타인의 명예를 훼손하는 게시물<br>
+					&nbsp;&nbsp;라. 동의 없는 타인의 신상공개, 제3자의 저작권 등 권리를 침해하는 내용을 담은 게시물<br>
+					&nbsp;&nbsp;마. 영상의 품질 요건(분량, 화질, 용량)에 부합하지 않는 게시물<br>
+					&nbsp;&nbsp;바. 청소년 보호법, 전기통신관련법 등 현행 법을 위반한 경우<br>
+					&nbsp;&nbsp;사. 관련법에 따라 광고가 금지되거나 제한된 상품(주류, 담배, 건강기능식품, 의료기기, 정식 판매경로가 아닌 병행수입 상품 등)을 소재한 게시물인 경우<br>
+					2) 회원님은 "홈플스토리"내 당사 또는 파트너사, 저작물을 제작한 회원에게 지식재산권이 귀속된 저작물 및 정보를 당사의 사전 승낙 없이 복제, 송신, 출판, 배포, 방송 기타 방법에 의하여 영리목적으로 이용하거나 제 3자에게 이용하게 하여서는 안됩니다.<br>
+					3) 회원이 서비스 내에 게시한 게시물이 타인의 저작권, 프로그램저작권 등을 침해하였음을 이유로 당사가 타인으로부터 손해배상청구 등 이의 제기를 받은 경우 원칙적으로 당사는 그에 대한 책임이 없습니다. 만일 당사가 그로 인해 손해를 입은 경우 회원은 당사를 면책시켜야 하며, 당사가 면책되지 못한 경우, 회원은 그로 인해 당사에 발생한 모든 손해를 배상하여야 합니다.<br>
+					4) 회원 저작물이 관련 법에 위반되는 내용을 포함하는 경우 당사는 관련 법이 정한 절차에 따라 해당 게시물의 게시중단 및 삭제 등을 요청할 수 있습니다.<br>
+					5) 당사는 회원 저작물로 발생할 수 있는 문제를 예방하기 위해 회원들이 "홈플스토리" 서비스 내 전시된 저작물의 위법성 및 지식재산권 침해 등을 신고할 수 있는 기능을 포함하고 있으며, 신고된 저작물은 전시 중단 후 위법성 및 지식재산권 침해 여부를 심사하여 이상이 없을 시 재전시 됩니다.<br>	
+				</span>
+			</div>
+			<div style="font-size:7pt;margin-top:13px;margin-bottom:2px">
+					<b>동의 거부 시 홈플스토리 서비스 이용이 불가합니다.</b><br>
+			</div>
+		</dd>
+		
+	</dl>
+	<div class="popup_btm_bx">
+		<p style="font-size:15px">
+			<a href="javascript:closeLayerPopup('popup_story_term_agree');" class="benefits-btn3 btn_line">취&nbsp;&nbsp;&nbsp;소</a>
+		</p>
+		<p style="font-size:15px">
+			<a href="javascript:setStoryTermAgree();" class="benefits-btn3">확&nbsp;&nbsp;&nbsp;인</a>
+		</p>
+	</div>	
+</div>
+
+<script type="text/javascript">
+	$(function(){
+
+         /*
+         * GHS AppToApp 연동 실패 처리
+         * SsoFilter.java 에서 로그인 연동 실패 및 다른 계정일 경우에
+         * FreeMarkerModelAndView.java 에서 MATCH 객체에 값을 설정하여 아래 코드 수행
+         * MATCH 값이 존재하면 안내 레이어 팝업 open
+         */
+	});
+
+	function openLayerPopup(popupId){
+		$.scrollLock(true);
+		$('#popup_common_popup_overlay').addClass('active');		
+		$('#popup_common_popup_overlay').show();
+		
+		$('#'+popupId).fadeIn();		
+	}
+	function couponOpenLayerPopup(popupId){
+		$.scrollLock(true);
+		$('.coupon_rg_popup_overlay').addClass('active');		
+		$('.coupon_rg_popup_overlay').show();
+		
+		$('#'+popupId).fadeIn();		
+	}
+
+	function closeLayerPopup(popupId){
+		$('#'+popupId).fadeOut();
+		
+		$('#popup_common_popup_overlay').removeClass('active');		
+		$('#popup_common_popup_overlay').hide();
+		$.scrollLock(false);
+	}
+	function couponCloseLayerPopup(popupId){
+		$('#'+popupId).fadeOut();
+		
+		$('.coupon_rg_popup_overlay').removeClass('active');		
+		$('.coupon_rg_popup_overlay').hide();
+		$.scrollLock(false);
+	}
+	
+	function setStoryTermAgree(){
+	}
+</script>	
+
+		<!-- 플로팅 버튼 -->
+		<div class="floating_right">
+			<div class="dim">&nbsp;</div>
+			<!-- 상단 이동버튼 / 몰이동 -->
+			<div class="floating_bx change">
+				<div class="floationg_animate">
+					<div class="animation_in">
+						<a href="javascript:;" class="btn_floating btn_top" data-gtm-label="gtmValue" data-gtm-content="플로팅_탑버튼">
+							<span class="ico_top">
+								<span class="blind">상단으로 이동</span>
+							</span>
+						</a>
+					</div><!-- animation_in -->
+				</div><!-- floationg_animate -->
+				<!-- //0201 수정 : 우측 플로팅 수정 -->
+			</div><!-- floating_bx -->
+			<!-- //상단 이동버튼 / 몰이동 -->
+		</div><!-- floating_right -->
+		<!-- //플로팅 버튼 -->
+	</div>
+</body>
+</html>
+
+<script type="text/javascript">
+
+//메뉴 홈
+$('a[name=mainHome]').on('click', function(e) {
+	userHistory('ME01');
+});
+
+//메인 메뉴
+$('a[name=mainMenuMore]').on('click', function(e) {
+	GA_Event('Web','전체메뉴 버튼 클릭','매장 안내');
+});
+</script>

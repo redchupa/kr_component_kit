@@ -32,6 +32,7 @@ Use Korean transit, weather, utility and school data in Home Assistant. Bus arri
 | **Transit** (대중교통) | Living | Partial | Subway (Seoul) + bus by KakaoMap stop-ID. Single integration entry for both |
 | **Seoul Bus** (서울버스) | Living | data.go.kr | Official Seoul Bus API (ARS-ID). Per-route arrival sensors + **low-floor + full-bus binary_sensors** + per-stop refresh button + activation switch. Add/remove stops from options menu |
 | **Korea Bus** (한국 버스) | Living | none | KakaoMap nationwide, **search by stop name**, configurable poll interval |
+| **Mart Holidays** (대형마트 휴무일) | Living | none | Next closing day per store: E-mart, Lotte Mart, Homeplus, Costco, GS the FRESH |
 
 ---
 
@@ -191,6 +192,20 @@ All three live under `data.go.kr`, operating agency **Korea Meteorological Admin
 > NEIS is also a **separate portal**. The HA config flow auto-searches schools by name — just type your school's Korean name into the dropdown.
 
 ---
+
+### Mart Holidays — no key, just a store code
+
+In **Settings → Devices & services → Add integration → KR Component Kit → Mart holidays**, pick the chain and enter the store code. The code is checked against the chain's website before saving.
+
+| Chain | Store code |
+|---|---|
+| E-mart | the `id` value in the branch page URL (e.g. `1042`) |
+| Lotte Mart | the store name exactly as in the store search (e.g. `시흥점`) |
+| Homeplus | the `storId` value in the store page URL (e.g. `0592`) |
+| Costco | pick from the list |
+| GS the FRESH | the shop code (e.g. `13326`) |
+
+Each store is its own entry, with a fixed entity ID `sensor.mart_<kind>_<code>` (e.g. Lotte Mart Siheung → `sensor.mart_l_siheungjeom`). If you used the old `mart_holiday` integration, delete its entries and add the same stores here: they take over the same entity IDs, so dashboards and automations keep working.
 
 ### Transit — keys depend on scenario
 
@@ -467,6 +482,7 @@ The relevant entry's **"Configure"** button → edit. *(No need to delete-and-re
 | Fuel | `전국 평균가`, `최저가` (per sido × fuel-type combo) | `ranking[]` (top 5 stations) |
 | School | `급식` ("Lunch"), `학교 정보` + calendar entities for academic schedule and timetable | Lunch: `menu`, `calorie`, `allergy_codes` |
 | Transit | `<station/stop> ... 도착` (TIMESTAMP — HA auto-shows "N min later") | — |
+| Mart Holidays | `휴무일` (DATE — next closing day, unknown if the store has closed). Fixed entity_id `sensor.mart_<kind>_<code>` | `holidays[]`, `holiday_1`…, `days_until`, `today_closed`, `store_closed`, `temporarily_closed`, `tel`, `address`, `bussiness_hours` (Homeplus: `opertime`), `syncdate` |
 
 ---
 
@@ -582,6 +598,7 @@ Each Home Assistant instance sends one request at a time per host. The first req
 | Environment/Utility | GasApp, KMA Forecast, AirKorea | 20–30 min |
 | Living | Arisu, Pharmacy, Fuel | 1 hour |
 | Living | School (meals/timetable) | 6 hours |
+| Living | Mart Holidays | 4 hours (state is recomputed at midnight without a request) |
 
 > Pharmacy `open_now` (currently open) is **recomputed live each dashboard render** independently of data refresh.
 
@@ -655,13 +672,14 @@ Some services use non-official paths (HTML scraping, mobile-app APIs). External-
 
 ## Credits & Acknowledgments
 
-The two bus modules in this integration are built on top of work by these open-source projects.  Deep thanks to the original authors.
+The two bus modules and the mart-holiday module in this integration are built on top of work by these open-source projects.  Deep thanks to the original authors.
 
 | Module | Author | Source |
 |---|---|---|
 | Korea Bus (`korea_bus/`) | **luiseok** | <https://github.com/luiseok/ha-korea-bus-arrival> |
 | Seoul Bus (`seoul_bus/`) — origin | **miumida** | <https://github.com/miumida/seoul_bus> |
 | Seoul Bus (`seoul_bus/`) — patterns | **Murianwind** | <https://github.com/Murianwind/seoul_bus> |
+| Mart Holidays (`mart_holiday/`) | **miumida** | <https://github.com/miumida/mart_holiday> |
 
 ## Contributing & License
 
