@@ -165,23 +165,25 @@ def parse_emart(html: str, today: date) -> MartData:
 
 def parse_lotte(html: str, today: date) -> MartData:
     """Parse the Lotte Mart store search result page."""
+    # find() rather than select_one(): CSS selectors go through soupsieve,
+    # which fails on some installs with "module 'bs4' has no attribute 'Tag'".
     soup = BeautifulSoup(html, "html.parser")
-    day_off_el = soup.select_one("span.day-off")
+    day_off_el = soup.find("span", class_="day-off")
     if day_off_el is None:
         if soup.find("td", class_="last") is not None:
             raise MartNotFound("Lotte Mart store search returned no result")
         raise MartParseError("Lotte Mart page has no span.day-off")
 
-    def _text(selector: str) -> str | None:
-        el = soup.select_one(selector)
+    def _text(tag: str, cls: str) -> str | None:
+        el = soup.find(tag, class_=cls)
         return _clean(el.get_text(" ")) if el is not None else None
 
     day_off = _clean(day_off_el.get_text(" "))
     return MartData(
         holidays=parse_month_days(day_off, today),
-        tel=_text("span.call"),
-        address=_text("div.address"),
-        business_hours=_text("span.time"),
+        tel=_text("span", "call"),
+        address=_text("div", "address"),
+        business_hours=_text("span", "time"),
         day_off_text=day_off,
     )
 
