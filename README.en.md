@@ -654,7 +654,7 @@ Some services use non-official paths (HTML scraping, mobile-app APIs). External-
 
 ## Requirements
 
-- **Home Assistant** 2023.1.0 or later
+- **Home Assistant** 2024.11.0 or later
 - **Python** 3.11+ (HA's own requirement)
 - Internet connection (each service hits its respective API)
 - Auto-installed Python packages: `curl_cffi>=0.7.0`, `beautifulsoup4>=4.13.0`, `xmltodict>=0.13.0` (declared in manifest.json)
