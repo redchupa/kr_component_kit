@@ -747,7 +747,7 @@ HACS로 설치하셨다면 새 릴리즈 시 **HACS → 통합 → KR Component 
 
 ## 요구사항
 
-- **Home Assistant** 2023.1.0 이상
+- **Home Assistant** 2024.11.0 이상
 - **Python** 3.11 이상 (HA 자체 요구사항)
 - **인터넷 연결** (각 서비스 API 접근)
 - 자동 설치 패키지: `curl_cffi>=0.7.0`, `beautifulsoup4>=4.13.0`, `xmltodict>=0.13.0` (manifest.json 정의)
