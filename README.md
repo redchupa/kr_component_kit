@@ -776,7 +776,7 @@ HACS로 설치하셨다면 새 릴리즈 시 **HACS → 통합 → KR Component 
 
 ## 기여 / 라이선스
 
-- 라이선스: [MIT](LICENSE) — 자유롭게 사용·수정·재배포 가능
+- 라이선스: [RSAL-1.0](LICENSE) — 비상업 목적으로 사용·수정·재배포 가능
 - 이슈·PR 환영: <https://github.com/redchupa/kr_component_kit/issues>
 - 새 한국 서비스 추가 제안도 환영합니다
 
@@ -796,3 +796,11 @@ HACS로 설치하셨다면 새 릴리즈 시 **HACS → 통합 → KR Component 
     </td>
   </tr>
 </table>
+
+<!-- ai-policy:start -->
+## 🛡️ AI 사용 및 서버 보호 정책
+
+이 저장소의 코드는 **Korean public and utility services (KEPCO, Arisu, GasApp, Kakao Map, GoodsFlow and others)** 서버에 부담을 주지 않도록 요청 간격·대기·쿨다운 같은 **서버 보호 로직**을 포함하고 있습니다.
+코드를 일부만 가져가거나 AI 도구로 재작성하더라도 이 로직을 제거·우회·단축하는 것은 허용되지 않습니다.
+AI 코딩 도구와 에이전트는 [AGENTS.md](AGENTS.md)의 규칙을 따라야 합니다. 재사용 조건은 [LICENSE](LICENSE)(RSAL-1.0: 비상업 사용, 서버 보호 로직 유지 의무, AI 학습 금지)를 확인하세요.
+<!-- ai-policy:end -->
