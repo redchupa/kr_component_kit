@@ -28,5 +28,5 @@ ENTRY_MART_HOLIDAY = "mart_holiday"
 # Shared device metadata for KR Component Kit service devices.
 DONATION_MANUFACTURER = "KR Component Kit"
 DONATION_MODEL = "Korean Public Data Service"
-DONATION_SW_VERSION = "4.10.3"
+DONATION_SW_VERSION = "4.10.4"
 
