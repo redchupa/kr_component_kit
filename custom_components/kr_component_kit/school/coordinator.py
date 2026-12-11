@@ -26,6 +26,14 @@ def _school_year_mondays(ref=None):
     return mondays
 
 
+def _semester_ranges(sy_start: date, sy_end: date) -> list[tuple[date, date]]:
+    """Split the school year into 1st semester (start~Aug 31) and 2nd (Sep 1~end)."""
+    split = date(sy_start.year, 8, 31)
+    if not sy_start <= split < sy_end:
+        return [(sy_start, sy_end)]
+    return [(sy_start, split), (split + timedelta(days=1), sy_end)]
+
+
 class SchoolCoordinator(DataUpdateCoordinator):
     def __init__(self, hass, entry):
         self.entry = entry
@@ -52,29 +60,26 @@ class SchoolCoordinator(DataUpdateCoordinator):
 
             lunch = await self.client.get_meal(self.rc, self.sc, sy_start, sy_end)
 
+            # Issue #19: one request for the year's calendar and one per
+            # semester for each timetable (was 12 + 52 per class), so a
+            # school refresh is a handful of paced requests instead of 65.
             cal = []
-            cur = sy_start
-            while cur <= sy_end:
-                try:
-                    cal.extend(await self.client.get_schedule_month(
-                        self.rc, self.sc, cur.year, cur.month))
-                except Exception:
-                    pass
-                cur = date(cur.year + (1 if cur.month == 12 else 0),
-                           1 if cur.month == 12 else cur.month + 1, 1)
+            try:
+                cal = await self.client.get_schedule_range(
+                    self.rc, self.sc, sy_start, sy_end)
+            except Exception as err:  # noqa: BLE001
+                _LOGGER.debug("NEIS school calendar fetch failed: %s", err)
 
-            # Timetable per grade-class combo
             timetables = {}
             for gc in self.grade_classes:
                 g, cl = gc.split("-")
                 tt = []
-                for mon in mondays:
+                for s, e in _semester_ranges(sy_start, sy_end):
                     try:
                         tt.extend(await self.client.get_timetable(
-                            self.rc, self.sc, self.level, int(g), cl,
-                            mon, mon + timedelta(days=6)))
-                    except Exception:
-                        pass
+                            self.rc, self.sc, self.level, int(g), cl, s, e))
+                    except Exception as err:  # noqa: BLE001
+                        _LOGGER.debug("NEIS timetable fetch failed (%s %s~%s): %s", gc, s, e, err)
                 timetables[gc] = parse_timetable(tt)
 
             # Use first grade for calendar filtering

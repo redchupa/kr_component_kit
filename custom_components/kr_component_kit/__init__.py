@@ -199,7 +199,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     elif etype == ENTRY_SCHOOL:
         from .school.coordinator import SchoolCoordinator
         c = SchoolCoordinator(hass, entry)
-        await c.async_config_entry_first_refresh()
+        # First fetch runs in the background (below) so a slow NEIS refresh
+        # never blocks Home Assistant startup (issue #19).
         store = {"coordinator": c}
 
     elif etype == ENTRY_DISASTER:
@@ -389,6 +390,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         entry.async_create_background_task(
             hass, store["coordinator"].async_refresh(),
             f"{DOMAIN}_disaster_first_refresh",
+        )
+    elif etype == ENTRY_SCHOOL:
+        entry.async_create_background_task(
+            hass, store["coordinator"].async_refresh(),
+            f"{DOMAIN}_school_first_refresh",
         )
     elif etype == ENTRY_MART_HOLIDAY:
         entry.async_create_background_task(

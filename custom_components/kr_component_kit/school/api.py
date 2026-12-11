@@ -12,6 +12,8 @@ from . import NEIS_BASE, ENDPOINTS
 _LOGGER = logging.getLogger(__name__)
 KST = ZoneInfo("Asia/Seoul")
 _TIMEOUT = ClientTimeout(total=15)
+_PAGE_SIZE = 1000  # NEIS maximum rows per page
+_MAX_PAGES = 5
 
 
 class NeisApiError(Exception):
@@ -27,8 +29,8 @@ class NeisApiClient:
         self.session = session
         self.api_key = api_key
 
-    async def _req(self, ep: str, params: dict | None = None) -> dict[str, Any]:
-        p = {"KEY": self.api_key, "Type": "xml", "pIndex": 1, "pSize": 1000, **(params or {})}
+    async def _req_page(self, ep: str, params: dict, page: int) -> tuple[list[dict], int]:
+        p = {"KEY": self.api_key, "Type": "xml", "pIndex": page, "pSize": _PAGE_SIZE, **params}
         async with paced_request(self.session, "GET", f"{NEIS_BASE}/{ep}", params=p, timeout=_TIMEOUT) as r:
             if r.status != 200:
                 snippet = (await r.text())[:200].strip()
@@ -44,9 +46,26 @@ class NeisApiClient:
             code = res.findtext("CODE", "")
             if code != "INFO-000":
                 raise NeisApiError(f"NEIS {code}: {res.findtext('MESSAGE','')}")
-        rows = []
-        for row in root.findall(".//row"):
-            rows.append({c.tag: c.text for c in row})
+        rows = [{c.tag: c.text for c in row} for row in root.findall(".//row")]
+        try:
+            total = int(root.findtext(".//list_total_count", "") or len(rows))
+        except ValueError:
+            total = len(rows)
+        return rows, total
+
+    async def _req(self, ep: str, params: dict | None = None) -> dict[str, Any]:
+        """Fetch all rows. Long ranges (a semester of timetable) can exceed one
+        1000-row page, so follow pIndex. Every page still goes through
+        paced_request (one at a time, same spacing)."""
+        params = dict(params or {})
+        rows, total = await self._req_page(ep, params, 1)
+        page = 1
+        while len(rows) < total and page < _MAX_PAGES:
+            page += 1
+            more, _ = await self._req_page(ep, params, page)
+            if not more:
+                break
+            rows.extend(more)
         return {"row": rows}
 
     async def search_school(self, name: str):
@@ -67,6 +86,14 @@ class NeisApiClient:
         return (await self._req(ENDPOINTS["calendar"], {
             "ATPT_OFCDC_SC_CODE": rc, "SD_SCHUL_CODE": sc,
             "AA_YMD": f"{y:04d}{m:02d}"
+        })).get("row", [])
+
+    async def get_schedule_range(self, rc, sc, s: date, e: date):
+        """School calendar for a whole date range in one request (issue #19:
+        was 12 monthly requests)."""
+        return (await self._req(ENDPOINTS["calendar"], {
+            "ATPT_OFCDC_SC_CODE": rc, "SD_SCHUL_CODE": sc,
+            "AA_FROM_YMD": s.strftime("%Y%m%d"), "AA_TO_YMD": e.strftime("%Y%m%d"),
         })).get("row", [])
 
     async def get_timetable(self, rc, sc, level, grade, cls, s: date, e: date):
