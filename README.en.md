@@ -683,7 +683,7 @@ The two bus modules and the mart-holiday module in this integration are built on
 
 ## Contributing & License
 
-- **License**: [RSAL-1.0](LICENSE) — free for non-commercial use, modification and redistribution
+- **License**: [AGPL-3.0](LICENSE) — free to use, modify and redistribute; modified versions, including hosted services, must publish their full source
 - Issues and PRs welcome: <https://github.com/redchupa/kr_component_kit/issues>
 - Suggestions for new Korean services to add are very welcome
 
@@ -709,5 +709,5 @@ The two bus modules and the mart-holiday module in this integration are built on
 
 This code includes **server-protection logic** (request pacing, delays, cooldowns) so it does not overload Korean public and utility services (KEPCO, Arisu, GasApp, Kakao Map, GoodsFlow and others).
 Removing, bypassing or shortening it is not allowed, even when copying only part of the code or rewriting it with AI tools.
-AI coding tools and agents must follow [AGENTS.md](AGENTS.md). See [LICENSE](LICENSE) (RSAL-1.0: non-commercial use, server-protection logic must be kept, no AI training).
+AI coding tools and agents must follow [AGENTS.md](AGENTS.md). See [LICENSE](LICENSE) (AGPL-3.0: modified or network-hosted versions must publish their full source).
 <!-- ai-policy:end -->
